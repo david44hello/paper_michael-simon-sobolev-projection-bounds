@@ -1,0 +1,2715 @@
+\section{Sections, spherical caps and symmetric graph capacity}
+\label{gc:sec:main}
+We first prove two geometric estimates used in the preceding sections.
+The first bounds the cost of a partition by differentiating the volumes
+of the cells inside concentric balls. The second controls the cap
+Neumann problem as the edge angle approaches a right angle.
+
+\subsection{Inverse radial profiles and independent cutting spaces}
+\label{gc:sec:inverse-profiles}
+Write $B^d$ for the closed unit ball and
+$A_P(C)=\max_{b\in P^\perp}\operatorname{vol}_n(C\cap(b+P))$
+for an $n$-plane $P$ and compact convex set $C$. The maximum exists
+by upper semicontinuity, using reverse Fatou in $P$.
+
+\begin{theorem}\label{gc:thm:profiles}
+Let $1\le n\le d$. Suppose finitely many closed convex cells partition
+$B^d$ up to null overlaps. Suppose each full-dimensional cell $C_i$
+either is cut out in the ball by finitely many half-spaces with normals
+spanning dimension at most $n+4$, or equals $(b_i+K_i)\cap B^d$
+for $b_i\in B^d$ and a closed convex cone $K_i$. For arbitrary
+individual $n$-planes $P_i$,
+\[
+ \sum_i A_{P_i}(C_i)\ge\omega_n .
+\]
+The cone vertices may differ. For cones with a common vertex one
+may even use countable covers with overlaps.
+\end{theorem}
+
+\begin{proof}
+In dimension $n+m$ split coordinates as $(x,y)\in P\oplus P^\perp$
+and put
+\[
+ f(y,u)=|\{x:(x,y)\in C,\ |x|^2\le u\}|,\qquad
+ h_s(y)=\inf\{u:f(y,u)\ge s\}\quad (s>0).
+\]
+By convex interpolation of sections and Brunn--Minkowski,
+$\{f\ge s\}$ is convex. By reverse Fatou it is closed and is the
+epigraph of $h_s$, allowing $+\infty$. Layering gives
+\[
+ V_C(t):=|C\cap\sqrt t B^{n+m}|=
+ \int_0^{A_P(C)}|\{y:|y|^2+h_s(y)\le t\}|\,ds .
+\]
+For each $s$ strictly between the endpoints take the unique minimizer
+$y_0$ of the potential. On a ray from it the potential reads
+$a+r^2+g(r)$ with $g$ closed convex and $g(0)=0$. Minimality gives
+$g(r)\ge-r^2$, so $g(r)/r\ge g(v)/v\ge-v$ for $0<v<r$ where finite.
+Thus $g$ is nonnegative and nondecreasing.
+For the sublevel radius $\rho(t)$, taken zero before onset,
+$\rho^2$ is $1$-Lipschitz. Also $(\rho^4)''\le2$ in distributions.
+Indeed on the increasing part its right derivative at radius $r$
+is $F(r,p)=4r^3/(2r+p)$ with $p=g'_+(r)\ge0$ nondecreasing.
+This decreases in $p$, and at fixed $p$,
+\[
+ \frac{\partial_rF}{2r+p}=3z^2-z^3\le2,\qquad z=\frac{2r}{2r+p}.
+\]
+Between radii $r_1<r_2$ freeze $p$ at $p_1$ to bound the increment
+by $2(r_2^2-r_1^2+p_1(r_2-r_1))\le2(t_2-t_1)$.
+Initially $F\le2r^2\le2(t-a)$, and saturation gives only a downward
+jump. This proves the assertion including corners.
+Polar integration of $\rho^m/m$, then integration in $s$, gives
+\begin{equation}\label{gc:eq:profiles}
+ V_C'\le\pi A_P(C)\quad(m=2),\qquad V_C''\le\pi^2 A_P(C)\quad(m=4).
+\end{equation}
+All bounds are distributional. Applying them at each fixed $s$
+before integrating avoids a choice of measurable centers.
+
+\paragraph{Tilting a cylinder.}
+For a polyhedron $A$ in an $n$-plane $E$ and a ball of radius one,
+$C=\{z\in B^d:\Pi_E z\in A\}$ satisfies $A_P(C)\ge |A\cap B_E|$.
+For $n=1$ tilt a segment about its midpoint. Its projection stays in
+the original segment and the maximum squared distance to zero cannot
+increase. For $n\ge2$ first consider any polyhedron $C'$ in dimension
+$n$, $U=C'\cap B_R$, $D=C'\cap\partial B_R$, and the volume centroid
+$m_U$ at positive volume. For a unit $v$,
+\[
+ \int_D((x-m_U)\cdot v)^2\,d\sigma\le R|U|.
+\]
+Indeed $\int_{C'}(t-|x-z|^2)_+dx$ is logarithmically concave by
+Pr\'ekopa's theorem, since the integrand is concave on its convex
+positive set. Along $z=\lambda v$, $t=R^2-2\lambda m_U\cdot v$,
+the derivative at zero vanishes and the second derivative is
+$-2|U|+(2/R)\int_D((x-m_U)\cdot v)^2$. One may differentiate
+radially near $R$, since the moving cutoff has bounded derivative
+and the directions where it meets a polyhedral wall at zero parameter
+have zero spherical measure.
+
+Use principal directions $e_i$ in $E$, $f_i$ perpendicular to $E$
+for nonzero angles, and abbreviate $c_i=\cos\theta_i$, $s_i=\sin\theta_i$.
+Coordinates $u_i$ along $c_i e_i+s_i f_i$ and offsets $b_i$ along
+$-s_i e_i+c_i f_i$ give the slice $U$ above with
+$C'=\{u:(c_i u_i-s_i b_i)_i\in A\}$ and $R^2=1-|b|^2$.
+Unused offsets can be zero. For angles below $\pi/2$, change variables
+to $x_i=c_i u_i-s_i b_i$ in the fixed polyhedron. Differentiating
+the ellipsoid cutoff and the Jacobian gives
+\begin{align*}
+ \partial_{b_i}|U|&=-R^{-1}\int_D(\tan\theta_i\,u_i+b_i),\\
+ \partial_{\theta_i}|U|&=\tan\theta_i\,|U|-
+ R^{-1}\int_D u_i(\tan\theta_i\,u_i+b_i).
+\end{align*}
+At a positive maximum over offsets the first derivative is zero.
+Centering the second integral at the surface centroid, which minimizes
+the second moment, gives $\partial_{\theta_i}|U|\ge0$.
+If $D$ has zero area this is immediate. The maximum is continuous
+below right angles by the fixed-polyhedron integral, and its lower
+right derivative is nonnegative by using a maximizing offset.
+Hence it is nondecreasing, as seen by adding a small positive linear
+function and testing a maximum on any interval. Right angles follow
+by compactness of offsets and upper semicontinuity. The zero-volume
+case is trivial. Scaling gives the same assertion for all radii.
+
+\paragraph{Radial differentiation.}
+Add unused coordinates if necessary, extending cuts cylindrically
+inside the ball, to get $d=n+2r$ with $r\ge2$. This preserves all
+section costs by setting extra offsets to zero. Put
+$\mathcal D_C=\pi^{-r}V_C^{(r)}$ on $0<t<1$, so
+$\mathcal D_{B^d}=\omega_n t^{n/2}$. For a cell of the first kind
+take an $(n+4)$-space $E$ containing the cut normals and an $n$-plane
+$Q$ in $E$ containing $\Pi_E P$. Integrating out $2(r-2)$ unused
+variables gives $\mathcal D_C=\pi^{-2}V_{C\cap E}''$.
+For each offset $b\in E\cap Q^\perp$ with $|b|<1$ use the tilt
+comparison in $b+Q+E^\perp$ with radius $\sqrt{1-|b|^2}$.
+Thus $A_Q(C\cap E)\le A_P(C)$, so \eqref{gc:eq:profiles} gives
+$\mathcal D_C\le A_P(C)$ even when $E$ varies by cell.
+
+For $C=(b+K)\cap B^d$ let
+$Y_b=(I-bb^T)^{1/2}G-bS$, with $G$ standard Gaussian and $S$
+independently the norm of a standard Gaussian in dimension $n+1$.
+For a nonnegative smooth bump $\eta$ of integral one supported in
+$(1,2)$, $\eta_h(t)=h^{-1}\eta((1-t)/h)$, we claim
+\begin{equation}\label{gc:eq:apex}
+ \lim_{h\downarrow0}\langle\mathcal D_C,\eta_h\rangle
+    =\omega_n\Pr(Y_b\in K)\le A_P(C).
+\end{equation}
+
+In dimension $n+2$ take $b=\beta e_1$, $\beta<1$,
+$\alpha=1-\beta^2$, $D=\sqrt{\alpha+\beta^2\theta_1^2}$,
+$\rho=D-\beta\theta_1$. The direction density relative to uniform
+probability is $\rho^{n+1}/D$. In fact substitute
+$S=\sqrt\alpha\,t$, $|Y_b|=\sqrt\alpha\,u/D$ in the joint density.
+Up to a common constant this gives
+\[
+ \alpha^{n+1}D^{-n-2}\int_{u,t>0} u^{n+1}t^n
+ e^{-(u^2+t^2+2cut)/2}\,du\,dt,\qquad c=\beta\theta_1/D .
+\]
+Symmetrize the monomial to $(ut)^n(u+t)/2$ and change variables
+to $ut,u-t$. The integral is its value at zero parameter times
+$(1+c)^{-n-1}$. Normalizing at $\beta=0$ gives the stated density.
+The ray length inside the ball of squared radius $t$ near one is
+$\sqrt{t-\beta^2+\beta^2\theta_1^2}-\beta\theta_1$. Differentiating
+its $(n+2)$-volume gives $V_C'(1^-)=\pi\omega_n\Pr(Y_b\in K)$.
+This calculation works for any Borel set of directions.
+
+In arbitrary $d=n+2r$, the limiting functional in
+\eqref{gc:eq:apex} divided by $\omega_n$ on Borel direction sets
+defines a finite signed measure absolutely continuous with respect
+to area. For $|b|<1$ this follows by differentiating the ray formula
+$r$ times. For $|b|=1$ put $s=-b\cdot\theta$ and $u=1-t$.
+The volume per unit solid angle vanishes for $s\le0$ and otherwise
+equals $s^d f(u/s^2)$, where
+\[
+ f(w)=\big[(1+\sqrt{1-w})^d-(1-\sqrt{1-w})^d\big]/d
+\]
+on $[0,1]$ and zero for $w>1$. The Taylor remainder at zero through
+degree $r$ is $o(w^r)$ and bounded by $Cw^r$ globally. After division
+by $u^r$ the scaled remainder is dominated by $Cs^n$. Thus the
+integrated one-sided expansion can be tested against $\eta_h^{(r)}$
+of $L^1$ norm $O(h^{-r})$. In dimension $n+2$ the same calculation
+gives density $2^{n+1}s_+^n$ relative to uniform probability, the
+limit of the interior formula since $\rho\le2D$.
+
+Project the signed angular measure to directions in any $(n+2)$-plane
+$E$. The inverse image test depends only on the direction of
+$\Pi_E(x-b)$, so its volume is a cylindrical extension,
+\[
+ V_C(t)=\frac{\pi^{r-1}}{(r-2)!}\int_0^t(t-v)^{r-2}V_E(v)\,dv .
+\]
+Hence $\mathcal D_C=V_E'/\pi$. The projected law is therefore
+the direction law of $Y_{\Pi_E b}$, exactly the projection of the
+law of $Y_b$ by covariance. These laws determine the full signed
+measure. Indeed for a unit $e$ and each unit $v\perp e$ they determine
+the sign of $\theta\cdot e$ and the ratio
+$(\theta\cdot v)/(\theta\cdot e)$. Fourier uniqueness on each
+hemisphere determines the law of $\theta/(\theta\cdot e)-e$.
+The equator is null. This proves the equality in \eqref{gc:eq:apex}.
+
+For the inequality, first take $|b|<1$ and probability $p>0$.
+Choose an $(n+2)$-plane $E$ containing $P,b$ and the conditional
+centroid of $Y_b$ on $K$. Decompose $Y_b=U+V$ with $V$ standard
+Gaussian in $E^\perp$ independent of $U$. Then
+$f(v)=\Pr(U+v\in K)$ is log concave by Pr\'ekopa, using the
+log concave chi density proportional to $s^n e^{-s^2/2}$.
+The conditional law $(f/p)\,d\gamma$ of $V$ has mean zero.
+Thus $\log f(0)\ge\int(f/p)\log f\,d\gamma\ge\log p$ by Jensen.
+Use the dimension $n+2$ formula in $E$ and \eqref{gc:eq:profiles}
+to bound $\omega_n f(0)$ by $A_P(C\cap E)$. At a boundary vertex
+take limits from the interior by reverse Fatou on maximizing slices
+and almost sure convergence, since $Y_b$ has a Lebesgue density.
+This proves \eqref{gc:eq:apex}. Sum the tested volume derivatives
+and let $h\downarrow0$. For a common vertex, even with countable
+overlaps, the cones cover all inward directions, which have total
+probability one. The probability bound alone suffices.
+\end{proof}
+
+\subsection{The moving cap edge and a harmonic quotient}\label{gc:sec:corner}
+For a unit vector $e$ and $-1<s\le1$ let $t=x\cdot e$,
+$K_s=B^D\cap\{t\le s\}$ and $U_s$ be its section by an $n$-plane
+containing $e$. Thus
+\[
+ V_n(s)=|U_s|=\omega_{n-1}\int_{-1}^s(1-\xi^2)^{(n-1)/2}\,d\xi .
+\]
+We use this full range for capacities, with $K_1=B^D$.
+In this subsection restrict to $-1<s\le0$ and write $r=|x-te|$,
+$q=|x|^2/2$. We supply the analytic estimates used in
+Theorem~\ref{ch:thm:cap-convexity} for $s<0$, including the limit
+as $s\uparrow0$. Norms below are locally uniform in $s\in(-1,0]$
+away from any pole moving onto the boundary.
+
+\begin{lemma}\label{gc:lem:edge}
+For the spherical pole $y=-e$ there is a solution $N_s=\Phi(t,q)$
+of the cap problem in Subsection~\ref{ch:subsec:cap-convexity},
+unique modulo constants after subtracting the ball singularity
+and requiring an $H^1$ remainder. The regular part varies smoothly
+in space with continuous dependence in every fixed derivative away
+from the edge. For $s<0$ the meridian Hessian extends to the edge
+as $(c_s/2)I$, where $c_s=n\omega_n/(2|U_s|)$.
+As $s\uparrow0$ the least eigenvalue of the meridian Hessian minus
+$(N_r/r)I$ stays uniformly positive in a fixed edge neighborhood.
+\end{lemma}
+
+\begin{proof}
+Subtract the ball potential in the proof of
+Theorem~\ref{ch:thm:cap-convexity}, of Laplacian $n/2$.
+The remainder has Laplacian $c_s-n/2$, zero sphere derivative
+and wall derivative minus that of the ball potential. Integration
+after deleting a small ball around $y$ gives compatibility by the
+limiting flux $n\omega_n/2$. The variational Neumann problem on a
+bounded connected Lipschitz domain gives existence and uniqueness
+modulo constants, hence axial symmetry. To identify nearby caps
+use the flow of $\chi(t)(e-tx)/(1-t^2)$, with $\chi$ equal to one
+near the reference wall and supported away from the poles.
+This fixes a neighborhood of $y$, preserves the sphere and moves
+the wall at unit speed. The pulled-back forms on $H^1$ modulo
+constants are uniformly coercive and converge in operator norm,
+and the right sides converge in dual norm by the trace inequality.
+Subtraction gives strong $H^1$ convergence after fixing averages.
+Interior and smooth boundary estimates away from the edge now give
+convergence in all fixed derivatives of the regular part. Evenness
+in $r$ gives the required derivatives in $q$ at the axis, for example
+$N_r/r=\int_0^1 N_{rr}(t,ar)\,da$.
+
+In the meridian $z=t+ir$ put $z_s=s+i\sqrt{1-s^2}$. A constant
+multiple of $(z-z_s)/(z-\bar z_s)$, with a reflection if needed,
+straightens the two sides into a sector of angle
+$\theta_s=\pi/2+\arcsin s$. Choose the differential at the vertex
+isometric. The maps and inverses have locally uniform smooth bounds
+and depend continuously on $s$. In sector coordinates
+$Z=(\rho\cos\phi,\rho\sin\phi)$, the potential $U$ satisfies
+\[
+ \Delta U=f=c_s J+b\cdot DU,\qquad U_\phi=0\quad(\phi=0,\theta_s),
+\]
+where $J(0)=1$ and $J,b$ have uniform smooth bounds. This follows
+from the conformal change in the meridian equation with drift
+$(n-2)r^{-1}\partial_r$. The weight $r^{n-2}$ is bounded away from
+zero here, giving a uniform local $H^1$ bound.
+
+Set $\lambda=\pi/\theta_s\ge2$ and $E(a)=\|DU\|_{L^2(S_a)}$ on the
+sector of radius $a$. Harmonic replacement with the same outer
+arc trace and free sides gives
+\[
+ E(a/2)\le 2^{-\lambda} E(a)+Ca\|f\|_{L^2(S_a)} .
+\]
+Indeed the difference has zero outer trace, so testing its equation
+against itself and applying scaled Poincar\'e gives the error bound.
+The harmonic replacement minimizes energy and has nonconstant
+modes $\rho^{j\lambda}\cos(j\lambda\phi)$ for $j\ge1$ by cosine
+expansion and finite energy. Orthogonality gives the displayed
+decay, improved to $2^{-2\lambda}$ on modes $j\ge2$.
+The error is $O(a^2+aE(a))$. Starting with $1/4+Ca<2^{-3/2}$
+gives $E(a)=O(a^{3/2})$ by iteration. On annuli of radius $a$,
+\[
+ \|DU\|_\infty+a^{1/2}[DU]_{1/2}\le C a^{1/2}.
+\]
+Indeed after rescaling to unit size and subtracting the mean the
+$H^1$ norm is $O(a^{3/2})$ on an enlarged annulus and the rescaled
+Laplacian has $L^2$ norm $O(a^2+aE(4a))$.
+Local even reflection at the rays and the $W^{2,2}$ estimate first
+give an $L^4$ gradient bound. The equation then gives the same
+$O(a^{3/2})$ bound for the rescaled Laplacian in $L^4$. Use
+$W^{2,4}$ and Morrey embedding on smaller patches.
+
+Subtract $c_s\rho^2/4$ and call the difference $V$.
+Its Laplacian $F$ is $O(a^{1/2})$ in $C^{0,1/2}$ on rescaled annuli.
+For $s$ near zero, $2\le\lambda\le9/4$. The mean and first cosine
+coefficient solve the radial equations with finite energy, giving
+\begin{align*}
+ V_0(\rho)&=d_s+O(\rho^{5/2}),\\
+ V_1(\rho)&=b_s\rho^\lambda+\rho^\lambda
+ \int_0^\rho v^{-2\lambda-1}\int_0^v
+              \tau^{\lambda+1}F_1(\tau)\,d\tau\,dv .
+\end{align*}
+Indeed $(\rho V_0')'=\rho F_0$ and
+$(\rho^{2\lambda+1}(\rho^{-\lambda}V_1)')'=\rho^{\lambda+1}F_1$.
+The second remainder is uniformly $O(\rho^{5/2})$ since
+$5/2-\lambda\ge1/4$. Evaluation at fixed small radius and dominated
+convergence give continuity of $b_s$ up to zero.
+For the higher modes the factor $1/16$ and error $O(a^{5/2})$
+give gradient norm $O(a^{5/2})$ by iteration, hence the same
+$L^2$ bound on unit rescaled annuli by zero angular mean.
+Thus
+\[
+ U=d_s+c_s\rho^2/4+b_s\rho^\lambda\cos(\lambda\phi)+R_s,\qquad
+ |D^jR_s|\le C\rho^{5/2-j}\quad(0\le j\le2).
+\]
+For the derivatives apply the Poisson Schauder estimates to the full
+remainder on rescaled annuli, reflecting the scalar right side evenly
+at a ray. On compact parameter intervals below zero use
+$\lambda\ge2+\delta$ and apply the energy iteration directly to $V$.
+The same expansion without the cosine holds with exponent $2+\eta$
+for any $0<\eta<\min(\delta,1/2)$.
+
+The Hessian of the cosine mode has eigenvalues
+$\pm\lambda(\lambda-1)\rho^{\lambda-2}$ by the complex power.
+Returning to physical coordinates costs $O(\rho)$ since the
+differential at the corner is orthogonal and $DU=O(\rho)$.
+Also $N_r/r=O(\rho)$. At zero wall level the solution is the sum
+of the ball potential and its reflection modulo constants.
+Their charge directions in $(t,q)$ are distinct and the meridian
+gradient vanishes at the edge, so the meridian Hessian there is
+positive definite. Thus $c_0/2-2|b_0|>0$.
+Continuity of $b_s$ and $\rho^{\lambda-2}\le1$ give the claimed
+uniform margin. Below zero the expansion with exponent $2+\eta$
+gives continuity up to the edge, locally uniform in $s$.
+\end{proof}
+
+\begin{lemma}\label{gc:lem:ratio}
+On the open spherical face $-1<t<s<0$ let
+$T=-t$, $w=1-T^2$ and $\phi(t)=\Phi(t,1/2)$.
+If $x_1>0$ solves $nx_1^2+(n+2)Tx_1=2w$, then
+\[
+ \phi'(t)<0,\qquad c_s/(-\phi'(t))\ge x_1+w/x_1-nT .
+\]
+The same estimate holds with the corresponding Laplacian constant
+for the interior and wall-center poles constructed below.
+\end{lemma}
+
+\begin{proof}
+Put $A=\Phi_q=N_r/r$, $B=-\Phi_t=tA-N_t$ and $c=\Delta N$.
+Differentiating \eqref{ch:eq:cap-LPhi} shows that both are
+axisymmetric harmonic functions in dimension $n+2$ off the pole.
+At a pole $y=-ae$, $\rho=|x-y|$, the behavior used here is
+$A\sim-\rho^{-n}$, $B\sim a\rho^{-n}$, $0<a\le1$.
+For the spherical pole this follows from the point charge and the
+bound $|\tau x+e|^2\ge(1-\tau)^2+\tau\rho^2$ on the integral
+correction, giving $O(\rho^{1-n})$ after one $t$ or $q$ derivative.
+At the rim both functions vanish. On the wall $B=sA$, $A_\nu=0$
+by differentiating the wall condition in $q$. On the sphere $A=tB$,
+$B_\nu=-B$ by differentiating $(t\partial_t+2q\partial_q)\Phi=0$
+in $t$ at fixed $q$. If $\max A=M>0$ it must occur on the sphere,
+giving $\min B\le-M$. A negative minimum there contradicts
+$B_\nu=-B$ and on the wall $B\ge sM>-M$. Thus $A\le0$, and the
+same argument for $B$ gives $B\ge0$. The strong maximum principle
+and Hopf lemma give $B>0$ inside and on the regular spherical face.
+
+For $h>0$, a maximum above one of $B/(h-A)$ must be on $-1<t<s$.
+Indeed the denominator is positive harmonic, the pole limit is
+$a\le1$, on the wall the ratio is at most $|s|$, and at a regular
+$-e$ we have $A=-B$. At such a maximum the tangential derivative
+gives $dB/dt=-B^2/h$, and the outward derivative gives
+$A_\nu+A\ge h$. Substitution of $\Phi_q=-t\phi'$ and
+$\Phi_{tq}=-\phi'-t\phi''$ into \eqref{ch:eq:cap-LPhi} gives
+$A_\nu+A=c+nTB+w\,dB/dt$. Hence, with $x=h/B$, $m=T+x<1$,
+\[
+ 1\le m^2+(n-2)mx-(n-c/h)x^2 .
+\]
+For a prescribed $T_0$ set $x_0=x_1(T_0)$, $m_0=T_0+x_0$.
+Then $m_0^2+(n-2)m_0x_0/2=1$. If the proposed lower bound
+is positive choose $c/h=(n+2)/2-(n-2)T_0/(2x_0)$.
+For $n>2$, $n-c/h=(n-2)m_0/(2x_0)$ and the maximum of the
+quadratic in $x$ is $(m/m_0)^2$. For $n=2$ it is simply $m^2$
+and $m_0=1$. Therefore $(h-A)/B\ge m_0$ everywhere, also when
+the ratio never exceeds one. At $T_0$ this gives $h/B\ge x_0$,
+as claimed.
+\end{proof}
+
+\subsection{Moving the pole along the axis}\label{gc:sec:axis}
+Identify $n$-planes with their orthogonal projections $P$.
+A plane measure $V$ has mass marginal $\mu$ and is stationary with
+free boundary when $\int P:DY\,dV=0$ for fields tangent to both faces.
+We use the unnormalized density
+$\theta(y)=\lim_{\rho\downarrow0}\rho^{-n}\mu(B_\rho(y))$.
+
+\begin{theorem}\label{gc:thm:axis}
+Let $-1<s<0$, $n\ge2$, and let $V$ be a finite stationary plane
+measure with free boundary in $K_s$. Suppose some point
+$y\in[-e,se]$ has finite density at least $\omega_n$ in the
+interior or $\omega_n/2$ at an endpoint. Then $\mu(K_s)\ge|U_s|$.
+If every interior support point has density at least $\omega_n$,
+equality forces ordinary volume on a single flat section containing
+the axis, with that plane almost everywhere.
+\end{theorem}
+
+\begin{proof}
+The spherical pole is covered by Theorem~\ref{ch:thm:cap-convexity}.
+For $y=-ae$, $0<a<1$, put $b=y/a^2$ and
+$G(z)=|z|^{2-n}/(n-2)$ for $n>2$, $G(z)=-\log|z|$ for $n=2$.
+With $F=\nabla G$, use the full-ball gradient
+\[
+ x+F(x-y)+a^{2-n}F(x-b)
+        +(n-2)a^{2-n}\int_0^1F(\tau x-b)\,d\tau .
+\]
+Its potential has Laplacian $n$ off $y$, with integral term
+obtained using $[G(\tau x-b)-G(-b)]/\tau$.
+On the sphere $|x-b|=|x-y|/a$, so the two discrete charges
+have total radial component $-|x-y|^{2-n}$ and the last term
+contributes $|x-y|^{2-n}-1$. Each charge is convex in $(t,q)$
+since its squared distance is affine there and $G$ is strictly
+convex as a function of squared distance. The discrete directions
+$(a,1),(1/a,1)$ give a uniform positive Hessian bound.
+
+Vary $s$ in $(-a,0]$ with fixed $a$, solving the Neumann problem
+with $c=n\omega_n/|U_s|$. Lemma~\ref{gc:lem:edge} applies verbatim
+after subtracting this full-ball solution, using full flux at $y$.
+At $s=0$ add the reflected full-ball solution.
+We verify the changes to the continuity argument of
+Theorem~\ref{ch:thm:cap-convexity}. The harmonic equations for
+first and second derivatives, the edge and wall exclusions, and
+Lemma~\ref{gc:lem:ratio} apply since
+$A=-\rho^{-n}+O(1)$ and $B=a\rho^{-n}+O(1)$.
+At the now regular point $-e$ a null direction $(1,0)$ would
+give $\phi''=\phi'=0$, impossible. For a null direction
+$\xi=(\alpha,1)$ put $\delta=\alpha+1$. Then
+$\phi'=\delta\phi''$, $c=\phi''(\delta^2+n\delta)$,
+so $\phi''>0$ and $\delta<0$. Write $E=t\partial_t+2q\partial_q$,
+$g=E\Phi$, $\gamma=g_q=c-w\phi''+(n-1)t\phi'$ on the sphere.
+There $g=0$ and $Lg=2c$ for the operator in \eqref{ch:eq:cap-LPhi}.
+The Hessian kills $\xi$, so the commutator terms vanish, giving at $-e$
+\[
+ E\Phi_{\xi\xi}=g_{\xi\xi}=2\delta\gamma'+2c-n\gamma
+        =\phi''[n\delta^2-(n+2)\delta]>0
+\]
+using $\gamma'=\phi''[(n-1)\delta-(n+1)]$ there.
+This contradicts Hopf at a first zero.
+
+At the interior pole the singular Hessian is
+$n\rho^{-n-2}(a,1)\otimes(a,1)$. Its null direction $(1,-a)$ gives
+a second derivative harmonic through the pole in dimension $n+4$,
+since it annihilates the singular part. At a limit of positive
+Hessians it stays positive there by the strong minimum principle
+and the positive rim value. In the other direction the singular
+eigenvalue diverges while all regular entries stay bounded.
+The Schur complement thus gives a uniform margin near the pole,
+stable for nearby parameters. This proves openness and closedness
+as in the spherical case.
+
+For the wall pole fix $s$ and let $a\downarrow-s$.
+Divide the potential by two and subtract
+$[G(x-y)+G(x-(2s+a)e)]/2$. This pair already has zero wall
+derivative. The remainder has constant Laplacian $n\omega_n/(2|U_s|)$
+and smooth convergent sphere data. Thus it converges modulo constants
+in $H^1$ and smoothly up to either open face, including the wall
+center. Near the edge apply the sector estimates to the full halved
+potentials with homogeneous data. The limit has one charge $G(x-se)$
+and nonnegative two-variable Hessian away from it. The same wall,
+sphere and rim exclusions apply since the ratio at the pole tends
+to $|s|$. This gives strict positivity off the pole.
+
+\paragraph{Flux and equality.}
+Extend $W=\nabla N$ by axial symmetry to $\mathbb R^D$.
+Away from the pole $W$ is tangent to both faces, $C^1$ up to the
+edge by the sector estimates, and
+\[
+ c-P:DW=\Phi_{tt}|P^\perp e|^2+
+  2\Phi_{tq}P^\perp e\cdot P^\perp x+\Phi_{qq}|P^\perp x|^2\ge0 .
+\]
+These fields admit local $C^1$ extensions using the two face coordinates
+at the edge. Write $\rho=|x-y|$, choose a smooth increasing cutoff
+$\eta$ from zero to one on $[\epsilon,2\epsilon]$ with
+$\eta'\le C/\epsilon$, and put $h(\rho)=\int_\rho^\infty\eta'(v)v^{-n}dv$.
+Use $Y=x-y$ except at the spherical pole, where
+$Y=x-y-\rho^2x/2$. Testing with $hY$ gives
+\[
+ \int\eta'\rho^{1-n}|P\nabla\rho|^2\,dV
+    = n\int h\,d\mu+O(\epsilon)\longrightarrow n\theta(y).
+\]
+Indeed $DY=I+O(\rho)$, and Fubini gives the limit using finite
+density. Testing with $\eta W$ and
+$W=-(x-y)\rho^{-n}+o(\rho^{1-n})$ gives $c\mu(K_s)\ge n\theta(y)$.
+Here $c=n\omega_n/|U_s|$ for the interior and half that value at
+either endpoint. In equality the trace deficit vanishes almost
+everywhere by Fatou, hence $Pe=e$, $Px=x$.
+
+There is no mass on the boundary in equality. On either open face
+test with inward distance times its gradient and a local cutoff
+shrinking to the face. Derivatives stay bounded and the limiting
+trace there is $|P\nu|^2=1$. At the rim use the two defining functions
+as coordinates and take their values in the respective coordinate
+directions, zero in the other directions. The field is tangent to
+both faces. Its derivative at the rim is a projection of rank two
+killing the rim tangent space and thus $P^\perp$, so the limiting
+trace on $P$ is two. Shrinking cutoffs give zero mass there as well.
+
+Write $z=x-te$. Testing with $\psi e$ in the open cap gives zero
+$t$ derivative of $\mu$, hence $\mu=dt\,d\sigma(z)$ on the fibers
+$-\sqrt{1-|z|^2}<t<s$. This follows locally on rectangles by
+separated tests and globally by connectedness of each fiber.
+Testing with $\psi z$ and a local $t$ cutoff of integral one gives
+$\int[(n-1)\psi+z\cdot D_z\psi]\,d\sigma=0$. Integration along
+dilations gives homogeneity of degree $n-1$ up to the radius cutoff.
+Thus $\sigma(B_R)=bR^{n-1}$, and the total mass fixes
+$b=\omega_{n-1}$ by integration of transverse disks.
+
+Dilate at an interior axial point to a stationary plane measure on
+the whole space, taking a locally weakly convergent subsequence.
+Its mass is the homogeneous extension of the product just obtained,
+with mass $\omega_n R^n$ in every centered ball. At any support point
+the density is at least $\omega_n$ by the given interior bound and
+local product structure. The ratio at infinity is $\omega_n$
+by comparison of balls. Stationary monotonicity thus gives equality
+at every radius about each such center $p$, so $P(x-p)=x-p$ almost
+everywhere. Taking zero and countably many dense centers gives a
+fixed span contained in $P$. It has dimension at least $n$ by covering
+a unit ball and using the mass upper bound at every center.
+Thus it is an $n$-plane, and stationarity and normalization give ordinary
+volume there. Restriction of the product gives the original mass.
+Testing with orthogonal displacement from that plane times a cutoff
+gives the original planes as well.
+\end{proof}
+
+\subsection{The wall force and a high-dimensional obstruction}
+\label{gc:sec:wall}
+Let $-1<s\le0$ and write $D_s$ for the flat wall.
+Suppose nonnegative finite measures satisfy
+\begin{equation}\label{gc:eq:wall}
+ \int P:DY\,dV=\int x\cdot Y\,d\beta+\int e\cdot Y\,d\gamma
+\end{equation}
+for all smooth fields, with $\beta$ on the sphere and $\gamma$ on the
+wall, both including the rim. Denote the mass of $V$ by $M$.
+\begin{proposition}\label{gc:prop:wall}
+For $n=3$ one has $\gamma(D_s)\le V_3'(s)M/V_3(s)$, sharply.
+For all sufficiently large $n$, $D\ge n+1$ and
+$-1/(100\sqrt n)\le s\le0$, there are triples satisfying
+\eqref{gc:eq:wall} violating the corresponding $n$-dimensional inequality.
+These examples concern plane measures without density assumptions.
+\end{proposition}
+
+\begin{proof}
+For $n=3$ write $z=x-te$, $r=|z|$, $A=-t$, $S=-s$, and set
+\[
+ Q=(1-t^2-r^2)/2,\quad L=(1+A)^{-1},\quad b=2/5,\quad
+ j=b[(1+S)^{-1}-L],\quad h=L-Qj .
+\]
+Use $W=fe+gz$, $f=t+2h+rh_r$, $g=1-h_t$. It is smooth across
+the axis and $f_t+2g+rg_r=3$. On the wall $f=s+2/(1-s)=3V_3/V_3'$
+by $V_3=\pi(1+s)^2(2-s)/3$. On the sphere
+$x\cdot W=1+2tL-r^2L^2=0$.
+At $r>0$ the symmetric derivative minus $gI$ is supported on the
+meridian plane with matrix
+\[
+ \begin{pmatrix}
+ 3h_t+rh_{tr}&(3h_r+rh_{rr}-rh_{tt})/2\\
+ (3h_r+rh_{rr}-rh_{tt})/2&-rh_{tr}
+ \end{pmatrix}.
+\]
+Here $h_r=rj$, $h_{tr}=-brL^2$, $h_t=L^2(1+bQ)+tj$ and
+$h_{tt}=2L^3(1+bQ)-2tbL^2+j$. Substitution using $AL=1-L$
+gives the determinant divided by $r^2 L^4$ as
+\[
+ b[1+2L-b+bQ(3+2L)]-[L(1+bQ)-3j/(2L^2)]^2 .
+\]
+If the squared bracket is negative before squaring, its magnitude
+is at most $7/10$ by $1/2\le L\le1$ and $0\le j\le b(1-L)$.
+The first term is at least $16/25$. Otherwise drop $j$, decreasing
+the expression. The result is concave in $L$ and at the endpoints
+is at least $16/25-(3/5)^2$ and $(1-4Q^2)/25$, respectively.
+Thus the matrix is positive definite for $r>0$. At zero the axial
+excess is $3h_t>0$ since $h_t\ge1/4-b/2$. Consequently
+$P:DW\le3$, with equality requiring $Pe=e$, $Px=x$.
+Use \eqref{gc:eq:wall} to conclude. Ordinary volume on $U_s$
+gives equality.
+
+\paragraph{Separation in high dimensions.}
+Write $F=nV_n/V_n'$. If $F\gamma(D_s)\le nM$ for every triple,
+then for each $\epsilon>0$ there is a smooth field $W$ with
+\[
+ P:DW\le n+\epsilon,\qquad x\cdot W\ge0\ \text{on the sphere},
+ \qquad e\cdot W\ge F\ \text{on the wall}.
+\]
+Indeed in the continuous functions on the disjoint union of the three
+compact parameter spaces, $(n,0,-F)$ belongs to the closure of the
+nonnegative cone plus the subspace $(P:DY,-x\cdot Y,-e\cdot Y)$.
+Otherwise separation and the representation of positive functionals
+give a violating triple. Testing with $x+e/2$ shows its mass is positive.
+Adding a small multiple of this field repairs the two uniform
+boundary errors, since both outward components are at least $1/4$.
+
+Suppose this holds along a sequence $n\to\infty$ in the proposed
+range and take $\epsilon\le e^{-n^2}$. Average under rotations and
+reflections fixing $e$, writing $W=fe+gz$ as above.
+Set $k=n-1$, $R=\sqrt{1-S^2}$, $T(r)=\sqrt{1-r^2}$.
+Use $A=-t$ between $S$ and $T(r)$. The trace on an aligned plane gives
+\[
+ E=n+\epsilon-f_t-kg-rg_r\ge0,\qquad p=1+\epsilon/n-g .
+\]
+The divergence theorem on $U_s$ gives
+\[
+ \int_{U_s}E+\int_{\rm wall}(f-F)+\int_{\rm sphere}x\cdot W
+       =\epsilon V_n(s)
+\]
+with all terms nonnegative. Divide by $k\omega_k$ so the volume
+element is $r^{k-1}dr\,dA$. On $r\ge1/5$ the unweighted integrals
+of $E$ and of $f-F$ on the wall are smaller than every fixed power
+of $1/n$. Denote such errors by $o_*$.
+Dropping an arbitrary unit meridian direction and adding an angular
+one, possible in $D\ge n+1$, shows that
+\[
+ \begin{pmatrix}
+ f_t-g+E &(f_r+rg_t)/2\\
+ (f_r+rg_t)/2&rg_r+E
+ \end{pmatrix}\succeq0 .
+\]
+Its trace is $np+E$, so $p\ge-E/n$, $g_r\ge-E/r$ and
+$|f_r+rg_t|\le2\sqrt{(np+E)(rg_r+E)}$.
+
+Apply the divergence theorem up to transverse radius $r\ge1/5$.
+The new cylinder contributes $r^k\int_S^{T(r)}g\,dA$ and the
+remaining errors are bounded by the preceding flux identity.
+Uniformly for $r\le R$ this gives
+\[
+ P_0(r):=\int_S^{T(r)}p(-A,r)\,dA
+ =T(r)-S+\frac Fk-\frac n{r^k}
+     \int_0^r y^{k-1}(T(y)-S)\,dy+o_* .
+\]
+In particular $P_0\le F/k+o_*$, where
+$F=n R^{-k}\int_S^1(1-a^2)^{k/2}da\le6\sqrt n$ for large $n$
+by the Gaussian bound and $R^{-k}\le2$. On $[1/5,1/2]$ the main
+term varies by $O(1/n)$ since $T(rv)-T(r)=O(1-v)$ after $y=rv$.
+At $\delta=1/n$, $r_*=\sqrt{1-(S+\delta)^2}$ the radial integral
+is at most its value $R^kF/(nk)$ at $R$, whence
+\[
+ P_0(r_*)\ge\delta-(F/k)[(R/r_*)^k-1]+o_*\ge\delta/2 .
+\]
+Indeed $\log(R/r_*)\le2(S+\delta)\delta$ and
+$4F(S+\delta)\le24(1/100+1/\sqrt n)<1/2$ eventually.
+
+Choose $a\in[1/5,1/4]$ with $\int_S^{T(a)}E(-A,a)\,dA=o_*$
+and $b=1/2$. On the rectangle $a\le r\le b$, $S\le A\le T(b)$,
+the integral of $g_r$ is at most $P_0(a)-P_0(b)+o_*$ since
+$p\ge-E/n$. The negative part costs $o_*$, so
+$\iint|g_r|=O(n^{-1})$. Also $\iint|p|=O(n^{-1/2})$.
+The matrix bound and Cauchy give $\iint|f_r+rg_t|=O(n^{-1/4})$.
+For a fixed smooth nonnegative $\chi$ of integral one supported
+in $(1/4,1/2)$ we have $|\int\chi f_r\,dr|=O(1)$ uniformly in $A$.
+Indeed integrate $f_t=1+\epsilon/n+kp-rg_r-E$ from the wall and
+pair with $-\chi'$. The wall error is $o_*$, the constant term drops
+out and the $kp$ term costs at most
+$k\|\chi\|_\infty\iint |g_r|$ by integration by parts.
+
+On $[S,S+n^{-1/4}]$ the function
+$m(A)=\int\chi(r)rp(-A,r)\,dr$ thus has oscillation $O(n^{-1/4})$
+by integrating $m'=\int\chi r g_t\,dr$. Its average absolute value
+is $O(n^{-1/4})$, so it tends uniformly to zero. But $p_r\le E/r$.
+Integrating to $r_*$ then over $S\le A\le S+\delta$ gives
+$\int_S^{S+\delta}p(-A,r)\,dA\ge\delta/2-o_*$ throughout the
+support of $\chi$. The mean of $m$ on that shorter interval is
+at least $1/8-o(1)$, a contradiction.
+\end{proof}
+
+\subsection{Network volume and capacity}\label{gc:sec:networks}
+Fix $n\ge2$, $d\ge n$ and a full-dimensional compact convex body
+$K\subset\mathbb R^d$, with support function $h_K$.
+At a vertex $i$ of a finite undirected network let the outgoing currents
+be $w_{ij}=c_{ij}(X_j-X_i)$ for positive symmetric conductances on
+its edges. Append finitely many external vectors so that the resulting
+list $U_i$ sums to zero. With $p=1/(n-1)$, $q=np$, and an individual
+$n$-plane $P_i$ define
+\begin{align*}
+ m_i&=\frac1n\inf_{\substack{L\subset P_i\ {\rm convex}\\ |L|=1}}
+                     \sum_{w\in U_i}h_L(w),&
+ V_i&=m_i^q,\qquad M=\sum_i V_i,\\
+ R_K&=\sum_{f\ {\rm external}} h_K(f),&
+ C_n(K)&=\inf_{M>0}\frac{R_K^n}{n^nM^{n-1}} .
+\end{align*}
+The last infimum uses all such networks and planes.
+The total external vector is zero, so $R_K$ is translation invariant.
+Disconnected networks give no improvement. Sum the component bounds
+for $M_\alpha^{1/q}$ and use
+$(\sum_\alpha M_\alpha)^{1/q}\le\sum_\alpha M_\alpha^{1/q}$.
+We omit zero currents and zero loads from directional expressions.
+We can also
+join components by negligible conductances with vanishing corrections
+to their external lists. Repeated positions can be perturbed in the
+same manner.
+
+For a balanced projected list in an $n$-plane, the volume $V_i$
+vanishes in deficient rank by using bodies thin in its span.
+In full rank the projected vectors positively span. After translating
+a competing body to contain zero, bounded support sum thus bounds
+its diameter, uniformly for lists close to this one. Compactness
+gives a minimizer and continuity there. At rank loss continuity
+follows from upper semicontinuity and nonnegativity.
+The minimizing body equals the polytope of its listed supports
+by enlargement and rescaling. Group parallel vectors and omit zeros.
+Varying one support height, the volume derivative is the facet area
+by integrating in strips. The sum of the prescribed heights weighted
+by the vector lengths bounds the support sum above with equality
+at zero displacement. Differentiating the normalized upper bound
+gives facet area equal to the grouped length divided by $m_i$.
+Dilation by $m_i^p$ now gives a polytope of volume $V_i$ with exactly
+the grouped area vectors. Conversely, a polytope with these vectors
+has that volume by the mixed-volume inequality, obtained by applying
+Brunn--Minkowski to addition of a small multiple of the test body.
+
+\begin{lemma}\label{gc:lem:allocation}
+The inequality $C_n(K)\ge A>0$ is equivalent to the following
+allocation for every finite family $X_i,P_i$ and positive shares
+$a_i$ summing to $A$. There are compact convex $S_i\subset K$
+in translates of $P_i$, $|S_i|\ge a_i$, with
+\[
+ h_{S_i}(X_j-X_i)+h_{S_j}(X_i-X_j)\le0\quad(i\ne j).
+\]
+A sufficient condition is that every partition of $K$ into winning
+regions of affine scores has total maximal section cost at least $A$
+for arbitrary test planes, ignoring cells without interior.
+\end{lemma}
+\begin{proof}
+For an allocation, summing the support bounds gives
+$n\sum_i a_i^{1/n}m_i\le R_K$ since internal contributions are
+nonpositive. Let $a_i$ tend to $AV_i/M$. Conversely, the family
+of such sections before imposing inclusion or pair constraints
+is convex under Minkowski interpolation by Brunn--Minkowski,
+and the support evaluations are linear. If allocation fails, finitely
+many support constraints $h_{S_i}(v)\le h_K(v)$ together with the
+pair constraints already fail. Indeed exhaust a countable dense set
+starting with signed coordinate directions, which bound all sets
+in a box, then use Hausdorff compactness. The upward closure of
+the finite vector of residuals is closed by the same compactness
+and convex by interpolation. Separation from zero gives nonnegative
+multipliers with strictly positive infimum of the weighted residuals.
+Those of the pairs are the conductances, and those of the support
+constraints give external vectors along $v$. Infimizing in translations
+forces balance. Infimizing in shapes gives
+$n\sum_i a_i^{1/n}m_i>R_K$, contrary to H\"older and the capacity bound.
+
+For the sufficient condition use distinct $X_i$ by approximation
+and scores $X_i\cdot z+\log t_i$ for $t$ in the probability simplex,
+omitting zero entries. Costs $A_i(t)$ of the winning cells, set to
+zero on cells without interior, are lower semicontinuous. Contract
+a maximizing section toward a strictly feasible point to see this.
+For $\delta>0$ the open sets $A_i(t)>(1-\delta)a_i$ cover each face
+by its indices. They have a common point, since a subordinate partition
+of unity gives a face-preserving map onto the simplex. For surjectivity
+at an interior target $\lambda$ take a Brouwer fixed point of the
+normalized positive parts of $t+\lambda-F(t)$ for this map $F$.
+No coordinate can vanish at the fixed point, so $F(t)=\lambda$.
+The winning sections satisfy the pair constraints by adding the two
+score comparisons. Pass to a compact limit as $\delta\downarrow0$.
+\end{proof}
+
+In particular $C_n(K)\le A_P(K)$ for any $P$ by the one-site
+allocation. In dimension $d=n$ capacity is exactly volume. Also
+$C_n(B^d)=\omega_n$ for $d\le n+4$ by Theorem~\ref{gc:thm:profiles},
+which supplies the graph bound used in the projection argument.
+
+\begin{lemma}[Simplex reduction]\label{gc:lem:simplex}
+It suffices in the capacity infimum to take connected networks with
+one force per marked leaf and all other degrees at most $n+1$.
+At each unmarked degree-$n+1$ vertex take $D_i$ to be the exterior
+norm of any $n$ outgoing currents. Then
+\[
+ V_i=a_nD_i^p,\qquad a_n=((n-1)!)^p/n ,
+\]
+with zero volume at lesser degrees. These are the maximum projected
+volumes, attained in the span of the currents at positive sites.
+\end{lemma}
+\begin{proof}
+Balance makes $D_i$ independent of the omitted current.
+The coefficient follows by transforming the coordinate simplex,
+whose first $n$ area vectors are $-e_j/(n-1)!$. The area transformation
+$|\det L|L^{-T}$ realizes any invertible map $T$ by
+$L=|\det T|^p T^{-T}$.
+
+Move each force $f$ at $X_i$ to a new leaf at $X_i+2f$ through an
+auxiliary point $X_i+f$ and two unit wires. Split any unmarked
+vertex into two, dividing incident edges in arbitrary nonnegative
+fractions summing to one, with the corresponding proportions of
+their currents. Add a link with current fixed by balance. These
+prescribed currents are electrical limits with the same leaf loads.
+In fact displace the second vertex from the first by $\epsilon$
+times the new current, use conductance $1/\epsilon$ on that link
+and the corresponding fractions of the old conductances on split
+edges. These trial potentials have vanishing imbalance error.
+The exact correction changes each current by at most half the total
+variation of that error, independently of conductance. To see this
+project in the direction of the correction current and cut by a
+strict intermediate potential level. The crossing currents have one
+scalar sign and sum to the load on a side up to sign. Iterated splits
+follow by a finite diagonal choice.
+
+Cut each positive projected polytope successively into simplices.
+For example refine the cones over its facets by the hyperplanes
+through an interior apex and the ridges, then recursively cut the
+pyramid bases and lift the cuts through the apex. In each split
+divide all currents assigned to an old facet in the proportions of
+the two resulting facet areas. Assign zero projections arbitrarily.
+The new link has the projected area vector of the cutting face by
+balance. Adjacent splits merely divide an assigned current into
+proportional parts. After all cuts, separate each group at a simplex
+facet into an auxiliary vertex attached by one link, retaining the
+sum at the simplex. Its exterior norm gives at least the projected
+volume. Resolve every remaining high degree by grouping whole edges
+in a trivalent tree, preserving the marked leaves. Passing to the
+electrical limits gives the same cost and at least the old total
+volume in the limit.
+\end{proof}
+
+In particular $C_n(B^d)>0$ for each finite $d$. Sum the dimension-$n$
+inequality over coordinate $n$-planes, using that the sum of the
+$p$ powers of coordinate minors dominates the $p$ power of the
+exterior norm. This gives $C_n(B^d)\ge\omega_n/\binom dn^{n-1}$.
+Inclusion and homogeneity of degree $n$ then give positivity and
+Hausdorff continuity on full-dimensional bodies by comparison with
+homothetic copies about an interior ball.
+
+\paragraph{Scalar quadratic duality.}
+For $n>2$ let $T_i$ report the first $n$ outgoing currents at a
+degree-$n+1$ vertex on the space of balanced scalar leaf loads.
+Omit maps of rank less than $n$. The inequality for all vector load
+matrices $F$ with balanced columns, in unrestricted finite dimension,
+\[
+ \sum_i\det(T_iFF^T T_i^T)^{p/2}
+       \le H\left(\sum_\ell |F_{\ell,\cdot}|\right)^q
+\]
+is equivalent to the following certificate for each positive
+probability vector $\eta$ on the leaves. There are positive definite
+$A_i$ with
+\[
+ \sum_i(T_i x)^TA_i(T_i x)\le\sum_\ell x_\ell^2/\eta_\ell,\qquad
+ \sum_i(\det A_i)^{-1/(n-2)}\le n^{n/(n-2)}H^{2(n-1)/(n-2)}
+\]
+for every balanced $x$. Indeed apply the scalar bound columnwise,
+use the arithmetic-geometric mean on $A_i^{1/2}T_iFF^TT_i^TA_i^{1/2}$
+and H\"older with exponents $2/q,2/(2-q)$, then minimize over $\eta$.
+Conversely maximize $S=\sum_i s_i$,
+$s_i=\det(U_i)^{p/2}$, $U_i=T_i G T_i^T$, on positive semidefinite
+$G$ on the balanced subspace with $\sum G_{\ell\ell}/\eta_\ell=1$.
+If any maps remain then $S>0$ and every $U_i$ is invertible.
+Mixing in a positive definite competitor in proportion $t$ gains at
+least order $t^{jp/2}$ at corank $j$ and loses $O(t)$ at regular
+terms, with $jp/2<1$. Differentiating toward normalized $xx^T$
+gives the first bound for $A_i=s_iU_i^{-1}/(nS)$.
+Its determinant sum is $(nS)^{n/(n-2)}S$, as required since
+$G=FF^T$ and Cauchy give $S\le H$.
+The sharp ball target is $H=(n!\omega_n)^{-p}$.
+
+\subsection{Cuts, products and optimal external loads}\label{gc:sec:cuts}
+
+\begin{proposition}\label{gc:prop:cuts}
+For a hyperplane cutting $K$ into two full-dimensional bodies $K_\pm$,
+\[
+ C_n(K)\le C_n(K_-)+C_n(K_+).
+\]
+For bodies in orthogonal factors and $n_1,n_2\ge2$ one has
+$C_{n_1+n_2}(K_1\times K_2)\le C_{n_1}(K_1) C_{n_2}(K_2)$.
+For $n\ge3$, writing $K_t$ for the transverse sections at height $t$,
+\[
+ C_n(K\cap\{a\le t\le b\})\le\int_a^b C_{n-1}(K_t)\,dt .
+\]
+\end{proposition}
+\begin{proof}
+For a cut $u\cdot z=h$, every minus-side load admits a decomposition
+$h_{K_-}(f)=h_K(f-\alpha u)+\alpha h$ with $\alpha\ge0$,
+by taking a supporting slope of the increasing concave maximum
+of $f\cdot z$ as a function of cut height. On the plus side reverse
+both signs. If one total $\alpha$ vanishes use its graph alone.
+Otherwise scale one network's conductances and loads to equalize the
+totals, preserving the quotients. Match the two lists of coefficients
+by a nonnegative matrix $(\alpha_{ij})$ with those margins. Translate
+the plus sites by $Lu$, and add links of conductance $\alpha_{ij}/L$.
+Their currents tend to $\alpha_{ij}u$ as $L\to\infty$. Use the residual
+loads on each side with vanishing balance corrections. The support
+costs tend to the sum of the two original scaled costs. Splitting
+vectors into sums never decreases the support infimum, so the limiting
+mass is at least the sum of the scaled masses. H\"older gives the cut
+inequality by taking infima.
+
+Scale the two factor networks so costs are $n_1 A,n_2 B$ for
+masses $A=\sum a_i,B=\sum b_j$. At the pair of sites use the direct
+sum of their test planes. Repeat the first network with conductances
+and forces multiplied by $b_j$, the second by $a_i$. The polytope
+at a positive pair is the product, since area vectors acquire exactly
+the other volume as multiplier. Thus mass is at least $AB$ and cost
+$(n_1+n_2)AB$. Zero multipliers may be omitted. For an interval $I$
+use the same prism construction with old conductances and loads scaled
+by $|I|$ and two added vertical loads $\pm a_i$ at each site.
+This gives $C_{k+1}(K\times I)\le |I|C_k(K)$ for $k\ge2$.
+
+Cut into slabs over a grid. Each slab lies in the product of its
+interval with its transverse projection. The projected bodies converge
+to $K_t$ at interior heights by compactness and interpolation toward
+points on each side. The resulting piecewise constant transverse
+capacities are bounded and converge there by continuity. Dominated
+convergence proves the last claim.
+\end{proof}
+
+In particular in fixed codimension $m$ the ratios
+$C_n(B^{n+m})/\omega_n$ are nonincreasing in $n$. For $n\ge3$,
+any limiting direction measure of the loads, weighted by length
+and normalized by $R_K=nM$ on a minimizing sequence, satisfies
+\begin{equation}\label{gc:eq:facet}
+ \sigma(\{u\})\le C_{n-1}(F_u)
+\end{equation}
+at a facet $F_u$ of outer normal $u$, and has no atom at any other
+direction. Indeed lengths are bounded in sum by the inradius estimate.
+Cut off thickness $\delta$ in direction $u$. The decrease of support
+cost against the limiting measure is at least $\delta\sigma(\{u\})$.
+Using the original networks on the smaller body gives a capacity
+decrease at least $\delta\sigma(\{u\})+O(\delta^2)$ by expanding
+the quotient. The cut and slice bounds control this decrease by the
+integral of the transverse capacities. Sections converge to the exposed
+face, by interpolation with an interior point. For a lower-dimensional
+face choose an $(n-1)$-projection containing a transverse direction
+of vanishing width and use the one-site bound. This proves
+\eqref{gc:eq:facet} and the assertion on atoms.
+
+\paragraph{One fixed load per facet.}
+For $n\ge3$ define $S_b(F)$ for balanced loads on $b$ marked leaves
+as the supremum of the simplex volumes over the reduced networks
+of Lemma~\ref{gc:lem:simplex}, allowing any number of interior sites.
+For every nonnegative $a$ by $b$ matrix $A$ of column sums one,
+\[
+ S_a(AF)\le S_b(F).
+\]
+Indeed turn the $a$ leaves into unmarked ports, connect port $i$
+to hub $j$ with conductance $A_{ij}/L$ when positive, and attach one
+new leaf by a unit wire to each hub. For scalar input $x$ keep the
+old solution for $Ax$ and give hub and leaf values $Lx_j,(L+1)x_j$.
+The imbalances are $O(1/L)$ and correcting them changes each
+current by $O(1/L)$ as in the splitting argument. Split ports
+and hubs into trivalent trees by large conductances. These contribute
+no volume since $n+1>3$. This proves the assertion on a basis of
+balanced loads simultaneously. Parallel splitting preserves the
+supremum by applying this inequality both ways.
+
+For a polytope $K$ with unit facet normals $u_j$ and levels $h_j>0$
+after translation, $b$ facets in all, it follows that
+\[
+ (n C_n(K)^{1/n})^{-q}
+ =\max\left\{ S_b((\alpha_j u_j)_j):
+  \alpha_j\ge0,\ \sum\alpha_j u_j=0,\ \sum h_j\alpha_j=1\right\}.
+\]
+Indeed split each old load among the active normals at a supporting
+point. This preserves support cost. Sum the coefficients for each
+normal to get $\alpha_j$. Dividing each column of coefficients by
+its sum, arbitrarily filling zero columns by probabilities, realizes
+the original loads as $AF$. For attainment on this compact set put
+$E_b=\mathbf1^\perp\subset\mathbb R^b$ and associate to a graph the
+measure on $n$-planes in $E_b$
+\[
+ \tau=\sum_i a_n\operatorname{Jac}_n(T_i)^p\,\delta_{\operatorname{row}T_i}
+\]
+omitting deficient maps. The mass functional on $F$ equals
+$\int\operatorname{Jac}_n(UF)^p\,d\tau(U)$ using orthonormal row
+bases $U$. The measure masses are bounded by taking $F$ an orthonormal
+basis of $E_b$ in columns and using positivity of ball capacity there.
+The kernel is jointly continuous on bounded closed load sets and
+the compact Grassmannian. Maximizing on the weak closure thus gives
+a continuous $S_b$. This yields a fixed optimal load list along an
+approximating sequence. The long links used above give no control
+of the resistance moments below.
+
+\subsection{Thick products in arbitrary codimension}\label{gc:sec:thick}
+
+\begin{theorem}\label{gc:thm:thick}
+For $n\ge2$, $m\ge1$, let $L=\sqrt{m+2}$, $\epsilon=1/(10L)$,
+and let $D\subset\epsilon B^n$ be a convex body. If
+$D\times LB^m\subset K\subset D\times\mathbb R^m$, then
+$C_n(K)=|D|$. The infimum of total projection volumes and that
+of maximal parallel section volumes over finite convex partitions
+with individual test planes both equal $|D|$.
+\end{theorem}
+
+\begin{proof}
+Give $x$ Lebesgue measure on $D$ and independently give $Z$ uniform
+probability on $LB^m$. Put $y=\sqrt{1-|x|^2}\,Z$. The resulting
+measure in $K$ has mass $|D|$ and density bounded by
+$[\omega_mL^m(1-\epsilon^2)^{m/2}]^{-1}$.
+We prove that each orthogonal $n$-projection $Cx+Sy$,
+$CC^T+SS^T=I$, has density at most one.
+
+First assume $C$ invertible and $\|B\|_{\rm op}\le\delta=1/(2L)$
+for $B=C^{-1}S$. For fixed $v=BZ$ the map before applying $C$ is
+$w=x+v\sqrt{1-|x|^2}$, with $|v|\le1/2$, $|w|\le3/4$.
+Solving $|w-\lambda v|^2+\lambda^2=1$ for its unique positive
+root and inverting the determinant $1-x\cdot v/\lambda$ gives
+\[
+ \frac{1}{1+|v|^2}\left(1+
+ \frac{w\cdot v}{\sqrt{(w\cdot v)^2+(1+|v|^2)(1-|w|^2)}}\right).
+\]
+This is positive on $|w|<1$. Drop the indicator of membership
+of the inverse point in $D$ and average over opposite $v$ to cancel
+the odd term. Since $\mathbb E ZZ^T=I$, the density before applying
+$C$ is bounded by
+\[
+ \mathbb E(1+|BZ|^2)^{-1}\le1-\|B\|_{\rm HS}^2/2
+ \le\det(I+BB^T)^{-1/2}=|\det C| .
+\]
+Here $(1+t)^{-1}\le1-t/2$ on $[0,1]$ and
+$\log\det(I+BB^T)\le\|B\|_{\rm HS}^2$.
+
+Otherwise diagonalize the row Gram matrices and use orthogonal
+input coordinates so the rows are $c_i x_i+s_i y_i$ with
+$c_i^2+s_i^2=1$, $c_i,s_i\ge0$. Omit $y_i$ for $s_i=0$.
+At least one $s_i\ge\eta=\delta/\sqrt{1+\delta^2}$.
+Choose the $y_i$ coordinates in all $k\ge1$ such rows and $x_i$
+elsewhere. The determinant on the chosen variables is at least
+$\eta^k(1+\delta^2)^{-m/2}$. The others range over
+$\epsilon B^k\times L B^{m-k}$, giving density at most
+\[
+ \left(\frac{1+\delta^2}{1-\epsilon^2}\right)^{m/2}
+ \frac{\omega_k\omega_{m-k}}{\omega_m}
+       \left(\frac{\epsilon}{\eta L}\right)^k<1.
+\]
+Indeed $\omega_j/\omega_{j-1}\ge1/\sqrt j$ by slicing at
+$|t|\le1/\sqrt j$, with $\omega_0=1$. Thus the volume ratio
+is at most $(2L)^k$ and $1/\eta\le3L$. The last two factors
+are at most $(3/5)^k$, and the first at most $\exp(27/200)<3/2$.
+This proves the projection assertion by summing over the pieces.
+
+\paragraph{From projections to sections.}
+We show that any convex body $C$ with plane $P$ can be partitioned
+by binary cuts with total projection cost arbitrarily close from
+above to $A_P(C)$ or smaller. First take a polytope and coordinates
+$(x,y)\in P\oplus P^\perp$ with maximizing offset zero.
+Any cut $v\cdot x=t_0$ of the largest section into volumes $a,b>0$
+extends to an affine cut $v\cdot x=t(y)$ with both child sections
+still maximizing there. Indeed in $(y,t)$ the two sets where the
+lower piece has volume $>a$ or the upper piece has volume $>b$
+are convex by Brunn--Minkowski and disjoint. Their projections
+overlap on an open set by interpolating the maximizing section
+slightly toward an open ball of interior offsets. They contain
+opposite vertical rays over that overlap. Separation gives an
+affine graph $t(y)$ between them, with $t(0)=t_0$ by strict increase
+of lower volume through a proper cut. Continuity in $t$ puts the
+graph outside both strict sets.
+
+Apply this to a binary subdivision of the section into simplices
+as in Lemma~\ref{gc:lem:simplex}. On a leaf with maximal section
+a simplex of facet normals $a_j$, levels $c_j$ and areas $w_j$,
+we can take supporting inequalities $a_j\cdot x+b_j\cdot y\le c_j$
+with $\sum w_j b_j=0$. Indeed let $B_j$ be the convex hull of the
+slopes of constraints active on that facet, normalized to unit
+horizontal normal. Let $L$ be the cone of active pure offset normals.
+For any direction $v$ with $L\cdot v\le0$, the right volume derivative
+is $-\sum w_j h_{B_j}(v)$ by integration in facet strips, since
+lower-dimensional contacts cost $o(t)$ and the tightest constraint
+in each group determines the displacement. Maximality and separation
+give $0\in\sum w_jB_j+L$. Add the selected element of $L$ divided
+by $w_1$ to the first slope. Since the unique dependence of the
+simplex normals is $\sum w_j a_j=0$ up to scale, we obtain
+$b_j=T^Ta_j$ for a linear map $T$. Thus $(x,y)\mapsto x+Ty$
+maps the leaf onto the simplex. Orthogonal projection perpendicular
+to its kernel has volume equal to the simplex volume divided by
+$\sqrt{\det(I+TT^T)}$.
+
+For general $C$ approximate from outside by decreasing polytopes.
+Their section maxima converge by compactness of offsets and reverse
+Fatou. Repeat the cuts on $C$ and use projection monotonicity.
+Refining all cells this way yields the section assertion. The
+capacity bound follows by Lemma~\ref{gc:lem:allocation}, and testing
+the base plane gives all reverse inequalities.
+\end{proof}
+
+
+\subsection{The limiting first moment}\label{gc:sec:moment}
+
+Fix finite $d\ge n\ge3$. Normalize a minimizing sequence of connected
+simplex networks by $R_K=nM$ and electrical energy
+$\sum_e R_e|w_e|^2=1$ with $R_e=1/c_e$, summing unoriented edges once.
+First scale the currents so $M$ equals the quotient, then rescale
+all resistances and positions together keeping currents unchanged.
+For each positive simplex of diameter $d_i$ put
+\[
+ k_i=\frac{d_i^2}{MV_i}\sum_{e\ni i}3c_e,\qquad
+ \nu_j=\sum_{i:V_i>0}(V_i/M)\delta_{k_i}
+\]
+in network $j$. The \emph{limiting first-moment hypothesis} is
+that on a subsequence $\nu_j$ converge weakly to a probability
+on $[0,\infty)$ of finite mean. This does not require uniform
+integrability of the original laws. Existence of such a minimizing
+sequence for the general ball is open here.
+
+\begin{theorem}\label{gc:thm:moment}
+Under this hypothesis there are a plane measure $V$ of mass
+$C_n(K)$, a measure $\Lambda$ of supporting unit forces and a closed
+set $G$ as in Subsection~\ref{gc:sec:density}, satisfying
+\eqref{gc:eq:variation} and both versions of \eqref{gc:eq:cutoff}.
+The direction marginal of $\Lambda$ is a subsequential limit of the
+external directions weighted by length. Before redistribution the
+limiting terminal measure is a weak limit of atoms, one per terminal.
+Each nonzero atom either persists or is replaced by ordinary area on
+one simplex facet in the same direction.
+
+Consequently $C_n(B^d)=\omega_n$ under the hypothesis for the ball.
+The same conclusion follows from the hypothesis separately on
+polytopes approaching the ball, or caps approaching level one.
+Levels approaching zero suffice for exact capacity on all nonpositive
+caps. No common bound on the different limiting means is required.
+\end{theorem}
+
+The last conclusions follow from Lemmas~\ref{gc:lem:dense}
+and~\ref{gc:lem:pole} and Corollary~\ref{gc:cor:closure} below.
+
+\paragraph{The selected pressure field.}
+Translate $K$ so $rB^d\subset K\subset R B^d$ with $r>0$.
+Orient all edges. Denote by $W$ the current matrix,
+$\mathcal R=\operatorname{diag}(R_e)$ and $D$ the head-minus-tail
+difference. Thus $D^TW$ is incoming minus outgoing and equals the
+external load. Use the norm $\|Y\|_{\mathcal R}^2=\langle Y,\mathcal RY\rangle$.
+Fix $T\ge1$ and select $I=\{i:V_i>0,\ k_i\le T\}$. Put
+\[
+ C=C_n(K),\quad \delta=1-(C/M)^{1/n}+\nu_j((T,\infty)),
+ \qquad B_2(T)=\int_{[0,T]}k^2\,d\nu_j(k).
+\]
+At a selected simplex let $h_{ie}$ be the centroid of facet $e$
+minus that of a distinguished last facet, and use zero at other sites.
+Write $H_e=h_{ie}-h_{je}$ for the edge from $i$ to $j$.
+We claim there are $p_i\in K$ with
+\begin{equation}\label{gc:eq:polar}
+ \|H-Dp\|_{\mathcal R^{-1}}^2\le C_*[T\delta+B_2(T)/T] .
+\end{equation}
+In these estimates $C_*$ denotes constants independent of the network
+and threshold for $M$ near $C>0$ and small $\delta$.
+
+Let $J_i$ extract the first $n$ signed outgoing rows, put
+$W_i=J_i W$ and $A_i=V_i(W_iW_i^T)^{-1}$. The divergence theorem
+gives $\sum_e w_{ie}\otimes h_{ie}=V_iP_i$, so the first $n$
+offsets are the rows of $A_iW_i$, and $H=\sum_I J_i^TA_i W_i$.
+Thus entries of $A_i$ are bounded by $d_i^2/V_i$ and
+$\sum_I J_i^TA_i J_i\preceq C_*T\mathcal R$.
+For a perturbation $B$ of the first rows let $V_i(B)$ be the volume
+using the negative sum for the last row. Both
+$(n-1)(V_i(B)-V_i)$ and
+$n(V_i^{1/n}V_i(B)^{1/q}-V_i)$ are bounded below by
+\begin{equation}\label{gc:eq:taylor}
+ \langle A_iW_i,B\rangle-C_*\operatorname{tr}(B^TA_iB).
+\end{equation}
+Divide by $V_i$ and left multiply the rows by $(W_iW_i^T)^{-1/2}$.
+This gives Taylor bounds at orthonormal rows for two powers of the
+Jacobian, valid also far from them by increasing the quadratic
+constant using nonnegativity of volumes.
+
+For an electrical $Y$ (meaning $\mathcal RY$ is a gradient), use
+$W+tY$ with additional loads $tD^TY$. At selected sites group the
+new force with the distinguished slot. This only lowers the volume
+since support functions are subadditive. H\"older and the definition
+of capacity give
+\[
+ nM+t\sum h_K((D^TY)_i)\ge
+ (C/M)^{1/n}\sum_I n V_i^{1/n} V_i(tJ_iY)^{1/q}.
+\]
+By \eqref{gc:eq:taylor}, optimizing the errors
+$O(\delta/t+Tt\|Y\|_{\mathcal R}^2)$ gives
+\[
+ \langle H,Y\rangle\le \sum h_K((D^TY)_i)
+              +C_*\sqrt{T\delta}\,\|Y\|_{\mathcal R}.
+\]
+The prefactor error uses
+$|\langle H,Y\rangle|\le C_*\sqrt T\,\|Y\|_{\mathcal R}$
+by Cauchy and $\sum_I\operatorname{tr}(W_i^TA_iW_i)\le nM$.
+
+\paragraph{Variations by complete graphs.}
+Let $Z$ be the circulation with
+$\langle\mathcal R Z,Y\rangle=\langle H,Y\rangle$ on all
+circulations $D^TY=0$. Trim resistance $R_e/3$ at each selected
+end, and replace each trimmed star by the complete graph on its
+$n+1$ ports. Write $q_j$ for the reciprocal trimmed resistances,
+$Q=\sum q_j$, and start with conductances $d_{jl}=q_j q_l/Q$,
+obtained by eliminating the center. Write $B$ for the clique
+Laplacian grounded at the last port. Its inverse is the energy matrix
+on the first $n$ outgoing rows. For arbitrary positive conductances
+the total new volume at these ports equals the old simplex volume
+of the retained current pattern times
+\[
+ L(d)=\sum_j\left(\frac{\prod_{l\ne j}d_{jl}}{\det B}\right)^p .
+\]
+Indeed ground at port $j$. Internal current rows there are obtained
+from the other outward loads by the grounded inverse and the diagonal
+conductances, and all grounded determinants coincide.
+Initially the terms are $q_j/Q$, by direct star elimination.
+The logarithmic derivative of the numerator sum
+$\sum_j(\prod_{l\ne j}d_{jl})^p$ in $\log d_{ab}$ is
+$p(q_a+q_b)/Q$. This equals that of $(\det B)^p$ by differentiating
+the determinant, since the effective resistance is $1/q_a+1/q_b$.
+Thus $L=1$ and its first derivatives vanish initially.
+
+Change $B_i^{-1}$ to $B_i^{-1}-t A_i$ with $t=c_*/T$ for a small
+fixed $c_*>0$. Conductances stay positive and
+$|L_i-1|\le C_*t^2 k_i^2$. In fact the ungrounded Laplacian $B_0$
+has absolute row sums at most $2q_j$. Pad $A_i$ by a zero last row
+and column. The inverse expansion
+$B_0+tB_0A_iB_0+\cdots$ has the required grounded block and zero row
+sums. The order-$l$ coefficient at $a,b$ for $l\ge1$ is bounded by
+$2^{l+1}q_a q_b(d_i^2/V_i)^l Q^{l-1}$. Thus relative changes are
+$O(t k_i)$. The logarithm of the tree polynomial $\det B$ is a log
+sum of exponentials in log conductances, with bounded first and
+second derivatives by the mean and covariance of the tree indicators.
+The numerator has the same bounds, proving the stated error.
+
+The retained change $\Delta$ is a circulation. Minimizing the new
+energy first in the cliques and then on retained currents gives
+\[
+ \langle\mathcal R\Delta,Y\rangle
+ =t\langle H,Y\rangle+t\sum_I\langle A_iJ_i\Delta,J_iY\rangle
+\]
+for every circulation. Thus $\|\Delta\|_{\mathcal R}\le
+2t\|Z\|_{\mathcal R}$ and $\langle H,\Delta\rangle\ge
+(t/2)\|Z\|_{\mathcal R}^2$ for sufficiently small $c_*$.
+Multiply \eqref{gc:eq:taylor} in its volume form by
+$1-C_*t^2k_i^2\ge1/2$. A loss in the linear term is bounded by
+$C_*(t^2 k_i^2 V_i+\operatorname{tr}((J_i\Delta)^TA_iJ_i\Delta))$
+by Cauchy and Young. Absorb the summed quadratic terms
+$O(T\|\Delta\|_{\mathcal R}^2)$ in the linear gain. Since the loads
+are unchanged, $M_{\rm new}\le M(M/C)^p$. Hence
+\[
+ t\|Z\|_{\mathcal R}^2\le C_*[\delta+t^2 B_2(T)] .
+\]
+Every edge field splits $\mathcal R$-orthogonally into a circulation
+and an electrical current with unchanged divergence. The electrical
+estimate and the last bound control the pairing with $H$ by the
+support function of $\{Dp:p_i\in K\}$ plus the norm error of
+\eqref{gc:eq:polar}. Convex separation proves that estimate.
+
+\paragraph{Choice of scales.}
+For increasing continuity thresholds $T$ of the limiting law $\nu$,
+both $T\nu((T,\infty))$ and $T^{-1}\int_{[0,T]}k^2\,d\nu$ tend
+to zero by integrability. Choose a diagonal subsequence increasing
+$T$ slowly so $T\delta+B_2(T)/T\to0$ and the selected first moments
+converge to $\int k\,d\nu$. The latter implies uniform integrability
+on the selection by subtracting fixed truncations.
+In particular for $z_{ie}=p_i+h_{ie}$,
+\[
+ \sum_{e=ij}|w_e||z_{ie}-z_{je}|\le\|H-Dp\|_{\mathcal R^{-1}}=o(1).
+\]
+Pairing $H$ with $W$ gives $n\sum_I V_i$, so
+$\sum_{\ell}(h_K(f_\ell)-f_\ell\cdot p_\ell)\to0$.
+The terminal measures at $(p_\ell,f_\ell/|f_\ell|)$ weighted by
+$|f_\ell|$ therefore have a limiting supporting measure $\Lambda_0$
+along a subsequence. Their masses are bounded by $nM/r$.
+
+Order sites by decreasing volume, passing to subsequences at every
+fixed index. A positive limiting volume defines a macroscopic site.
+Such sites have bounded $k_i$ by tightness and are eventually selected.
+Their currents are bounded by the electrical cut estimate in the
+proof of Lemma~\ref{gc:lem:simplex}. Nonzero
+limiting exterior norms give convergence after extraction of the
+planes, simplices based at their last facet centroids, and all their
+face vectors. The corresponding conductances are bounded above by
+the $k_i$ bound and below by $|w_e|^2$ since energy is one.
+Put $a_i=\sum_{e\ni i}|w_e|$, $E_i=\sum_{e\ni i}R_e|w_e|^2$.
+Cauchy and $a_i\ge c_n V_i^{1/q}$ give
+\[
+ d_i a_i\le\sqrt{M k_iV_i E_i/3},\qquad
+ d_i^2a_i\le C_* k_i V_i^{1/n} E_i .
+\]
+Thus $\sum_I d_i a_i$ is bounded. The tail on $k_i>L$ tends to
+zero uniformly as $L\to\infty$ by uniform integrability and
+$\sum E_i\le2$. On $k_i\le L$, $V_i\le v$, the sum of $d_i^2a_i$
+is $O(L v^{1/n})$. Consequently
+\begin{equation}\label{gc:eq:tail}
+ \lim_{v\downarrow0}\limsup_j
+ \sum_{i\in I,\ V_i\le v}a_i\min(d_i,d_i^2)=0 .
+\end{equation}
+Let $\mu_0$ be the limiting measure of weights $V_i$ at $(p_i,P_i)$
+after subtracting the macroscopic atoms with their multiplicities.
+It is positive by subtracting finite initial segments first.
+For bounded smooth $Y$ with bounded first and second derivatives,
+telescoping at the two ends of each edge and Taylor expansion yield
+\begin{equation}\label{gc:eq:coarse}
+ \int P:DY\,d\mu_0+\sum_i\sum_{f\text{ facet of }i}w_{if}\cdot Y(z_{if})
+   =\int v\cdot Y\,d\Lambda_0 .
+\end{equation}
+The sum here and below is over limiting macroscopic sites and is
+absolutely convergent grouped by site, by $\sum d_i a_i<\infty$.
+The Taylor remainder at a selected site is bounded by
+$C_Y a_i\min(d_i,d_i^2)$, so \eqref{gc:eq:tail} accounts for the
+entire microscopic remainder. A rigid common translation of the
+limiting labels and the test functions preserves this equation.
+
+\paragraph{Cuts and routing of perturbations.}
+Let $m_i=V_i/M$ and $b_i$ be the external support cost at $i$
+divided by $nM$, now two probability weights.
+For $\chi_i\ge0$ use Lemma~\ref{gc:lem:allocation} with demands
+proportional to $V_i\chi_i^q$ summing to $C$, by limits at zero.
+Weight the original support sums by $\chi_i$ and cancel the common
+smaller weight on each internal pair. This gives
+\[
+ nM(C/M)^{1/n}\left(\sum m_i\chi_i^q\right)^{1/q}
+ \le nM\sum b_i\chi_i+R\sum_{e=ij}|w_e||\chi_i-\chi_j|.
+\]
+For any set $S$ of sites put $\tau(S)=\sum_{e\text{ crossing }S}|w_e|$,
+$\varepsilon=1-(C/M)^{1/n}$. If $a=m(S)\le1/2$, applying this
+to both indicators gives
+\[
+ a^{1/q}+b(S)\le C_*[\tau(S)+\varepsilon] .
+\]
+Indeed add the bounds and use $(1-a)^{1/q}\ge1-a$ and
+$a\le2^{-1/n}a^{1/q}$, then use the complement alone for $b$.
+Every cut separating two fixed macroscopic vertices thus has
+$\tau(S)$ bounded below. For a scalar potential $h$ the integral
+of $\tau$ over level cuts is
+$\sum |w_e||D_eh|\le\|Dh\|_{\mathcal R^{-1}}$ by unit energy.
+Testing potentials with differences one between these sites gives
+a uniform effective resistance bound for that pair. The same holds
+for points inserted in fixed proportions along their incident edges
+because $R_e\le |w_e|^{-2}$. For any $m$-median $h_0$ the two tails
+$|h-h_0|\ge L$ have combined $(m+b)$-mass at most
+$C_*[\|Dh\|_{\mathcal R^{-1}}/L+\varepsilon]$ by choosing cuts
+between the median and each tail. Thus spatial positions $X_i$ are
+tight after coordinate median translation. Retain $X_i$ in both
+limiting laws $\mu_0,\Lambda_0$, suppressing this coordinate in
+pressure-only formulas.
+
+A balanced scalar load $\rho$ bounded by $D(m_i+b_i)$ therefore
+has an electrical realization to $\ell^1$ error $O(D\varepsilon)$
+with energy norm $O(D)$. Indeed evaluate its sum on either cut
+by the smaller side in $m$, then integrate in the threshold to get
+\[
+ |\langle h,\rho\rangle|\le C_*D
+       (\|Dh\|_{\mathcal R^{-1}}+\varepsilon\operatorname{osc}h).
+\]
+The right side is the support function of divergences of the
+corresponding energy ball plus a balanced error ball of radius
+$2C_*D\varepsilon$. Apply separation and minimize energy at fixed
+divergence. Apply coordinatewise for vector inputs. Bounded loads
+at a fixed finite set of inserted points are also allowed by moving
+them first to a macroscopic site, then back by the resistance bound.
+
+\paragraph{Chords, supporting bodies and a common translation.}
+Take $t\downarrow0$ with $\delta=o(t)$, $Tt\to0$.
+For an old electrical correction $\Delta$ of energy norm $O(t)$,
+\eqref{gc:eq:polar} gives
+$\langle H,\Delta\rangle=\sum p_i\cdot(D^T\Delta)_i+o(t)$.
+After grouping new slots at the last facet, \eqref{gc:eq:taylor}
+bounds the change in $(n-1)M$ below by this pairing up to
+$O(Tt^2)+O(\delta)=o(t)$. Inserting a point strictly inside a fixed
+macroscopic arm preserves this estimate. Give it the centroid label
+from the macroscopic end, so the same discrepancy occurs on a fixed
+fraction of the original resistance.
+
+At a fixed limiting simplex $S_i$ keep the new slots $g_j$ separate
+when their total length is $O(t)$. In addition to the pairing one
+can count $\sum_j h_{S_i-p_i}(g_j)+o(t)$ in the lower bound.
+Indeed project to the old span and adjust the lengths of the first
+$n$ perturbed old vectors by factors $1+O(t)$ to balance them with
+the last. Uniform invertibility permits this. Apply the ordinary
+simplex derivative and undo the length adjustment by comparing the
+two support sums at the minimizing unit-volume body for the new
+list. These minimizing bodies converge up to translation to the
+old unit-volume simplex by compactness, uniform positive spanning
+and uniqueness by equality in Brunn--Minkowski. Thus the support
+difference of order $O(t)$ is evaluated there with error $o(t)$.
+The derivative of $(n-1)V$ in the raw unit-volume support infimum
+is $V^{1/n}$, restoring the actual scale. The adjustment terms cancel
+since each old vector supports its centroid. This proves the claim.
+
+At an inserted point on an arm with limiting current $A u$,
+$A>0$, $|u|=1$, label $y$, give an extra slot $t g+o(t)$.
+Add $n-2$ opposite load pairs of length $\lambda t$ in mutually
+orthogonal directions perpendicular to this slot and the old current.
+Keep one of each pair separate and group the rest with one old
+segment. The exterior formula gives new volume at least
+\[
+ t a_n(A|\Pi_{u^\perp}g|)^p\lambda^{1-p}+o(t).
+\]
+An added support cost $tL+o(t)$ permits at most $tL+o(t)$ increase
+in $(n-1)M$ by the definition of $C$. Deduct the cost
+$2R(n-2)\lambda t$ of the pairs and maximize over $\lambda$ to
+obtain the extra support of a transverse disk of radius
+$c_K A$, with $c_K=a_n^{n-1}/(2R)^{n-2}$, in units of $t$.
+
+Consider the family consisting of the limiting simplices, the pressure
+points of the joint microscopic and terminal supports, and these
+transverse disks centered at $y$. For any finite selection $D_j$
+and vectors $\sum g_j=0$, one has
+$\sum h_{D_j}(g_j)\le\sum h_K(g_j)$.
+Indeed route loads $tg_j$ as above, using separate inserted fractions
+for repeated requests. At support points distribute each load
+according to the corresponding probability law restricted to a
+fixed small neighborhood and normalized. These restrictions have
+bounded densities for each fixed neighborhood by weak convergence.
+The routing errors cost $o(t)$, the pressure pairing gives the base
+values, and the preceding two improvements give the supports.
+Shrink neighborhoods after passing to the limit.
+Finite-dimensional separation now gives a common translation placing
+all the sets in $K$. Otherwise finitely many inequalities
+$z\cdot g\le h_K(g)-h_{D_j}(g)$ would fail and admit a nonnegative
+balanced combination violating the bound. Compactness follows by
+including signed coordinate directions at one object.
+The translated terminal measure is still supporting since it is
+balanced and the integrated support gap remains zero.
+
+The same variations compare two points $(X,D_1),(X',D_2)$ with
+their limiting pressure bodies. Namely
+\begin{equation}\label{gc:eq:chords}
+ h_{D_1}(X'-X)+h_{D_2}(X-X')\le0.
+\end{equation}
+Use new links of conductances $t\pi_{ij}$ where $\pi$ is the product
+of two neighborhood probabilities as above or point masses on fixed
+sites. The planned currents $t\pi_{ij}(X_j-X_i)$ have balanced
+divergence of size $O(t)$ dominated by these laws on fixed bounded
+spatial sets. First route the negative of this full planned divergence
+on the old graph. By the median estimate the change in positions, up
+to translation, tends to zero in probability and at the fixed sites.
+Keep this routed correction and all old edges. Discard only the
+proposed new links touching sites where the change exceeds a slowly
+vanishing bound. This loses $o(t)$ current. Using the corrected
+positions on the remaining new links changes currents by $o(t)$ in
+total. Close the residual imbalances by external loads of total length
+$o(t)$, allowed at any vertex in the capacity comparison.
+The two support evaluations just proved, with new
+links counted as slots, give \eqref{gc:eq:chords} in the shrinking
+neighborhood limit. The inserted points can approach either endpoint
+by continuity.
+
+In particular for an arm $X+[0,L]u$ with centroid $y$, the support
+points $(x,z)$ of the microscopic measure satisfy
+\[
+ (x-X)\cdot z\ge h_{S_i}(x-X),\qquad
+ (x-X-su)\cdot(z-y)\ge c_K A|\Pi_{u^\perp}(x-X)|\quad(0\le s\le L).
+\]
+If $|z-y|<c_K A/2$, put $h=u\cdot(z-y)$, $r=u\cdot(x-X)$,
+$v=\Pi_{u^\perp}(x-X)$. Then both $rh$ and $(r-L)h$ dominate
+$c_K A|v|/2$. Negative $r$ is impossible for sufficiently small
+$|z-y|$, since $|v|/|r|$ would tend to zero and the first inequality
+would fail at another facet centroid of $S_i$.
+
+The microscopic volume gives zero mass to every spatial affine
+$k$-plane with $k<n$. Indeed let $Q$ project perpendicular to it,
+and truncate the perpendicular displacement by nearest projection
+to the ball of radius $2\eta$. Testing the electrical equations
+with this map bounds $\sum R_e |Q w_e|^2$ on edges in that tube
+by $O(\eta)$, since all edge terms are nonnegative by monotonicity.
+At selected vertices in the $\eta$-tube with neighbors in the larger
+tube, $(n-k)V_i\le d_i\sum_{e\ni i}|Qw_e|$ by the centroid identity.
+Cauchy and bounded $\sum_I d_i^2\sum_{e\ni i}c_e$ give total volume
+$O(\sqrt\eta)$. For the remaining vertices charge a wire of length
+at least $\eta$. Such wires have summed current lengths at most
+$1/\eta$ by energy one. At $d_i\le h$ the charged volume is at most
+$2h/(n\eta)$ by the pyramid bound $nV_i\le d_i|w_{ie}|$.
+For fixed $h>0$ the microscopic remainder with $d_i>h$ vanishes
+by \eqref{gc:eq:tail}. Let $h\downarrow0$ then $\eta\downarrow0$.
+Thus off a null set $h=u\cdot(z-y)>0$ and $r>L$ in the preceding
+arm comparison.
+
+
+\subsection{Transverse sections of wires}\label{gc:sec:interpolation}
+For the next argument a body has $k$-allocation capacity at least $b$
+if it supplies the sets of Lemma~\ref{gc:lem:allocation} in dimension
+$k$ for every finite test with demands summing to $b$. This property
+passes to Hausdorff limits by compactness for each test. Call the
+pairwise comparisons in that lemma monotonicity.
+
+\begin{lemma}\label{gc:lem:interpolation}
+Fix a network and $s>0$ with $L=R_K-nsM>0$ and $b=C-s^nM>0$.
+There are simultaneous monotone allocations of vertex volumes
+$s^n V_i$ and, at every interior site of an edge of current magnitude
+$A$, a convex set in a transverse hyperplane with $(n-1)$-allocation
+capacity at least $bA/L$. All sets are contained in $K$.
+\end{lemma}
+\begin{proof}
+Start with finitely many groups $g$ at distinct interior edge points
+$Y_g$, away from old sites. In each prescribe a transverse test with
+sites $u_l$, planes $Q_l$ and shares $\lambda_l$.
+For any positive probability vector $\alpha_g$, use the $n$-allocation
+with old demands $s^nV_i$ and new demands $b\alpha_g\lambda_l$ at
+$Y_g+\eta u_l$, adding the edge direction to $Q_l$.
+Let $\eta\downarrow0$, retaining the internal comparisons by dividing
+by $\eta$. Zero vertex demands are obtained by approximation.
+The axial ranges of the groups on each edge are ordered between its
+endpoint sets. If $d_g$ denotes their widths then
+$\sum A_{e(g)}d_g\le L$, since summing the old support tests gives
+at least $nsM$ and at most $R_K$ minus all current-weighted axial gaps.
+In each new set take a largest transverse slice $D_{gl}$.
+Then $B_g=\min_l |D_{gl}|/\lambda_l\ge b\alpha_g/d_g$.
+
+For configurations of these slices and old sets with the required
+comparisons, $\sum_g\alpha_g A_{e(g)}/B_g\le L/b$ is thus attainable
+for every $\alpha$. The upward set of finite upper bounds for
+$(A_{e(g)}/B_g)_g$ is closed by compactness and convex by Minkowski
+interpolation, since $B_g^{1/(n-1)}$ is concave. Separation by a
+nonnegative probability vector gives one configuration with every
+ratio at most $L/b$ (zero coefficients follow by approximation).
+To put all slices of a group at the same height repeat each group
+at $N$ nearby sites. One copy has height range at most
+$\operatorname{diam}(K)/N$ by order. Retain it, let $N\to\infty$
+and collapse the sites to the prescribed ones. Finally place a
+countable dense family of tests densely on each wire and use a
+diagonal limit. At any interior site take the closed convex hull
+of all limit points from the left. The height is unique by order,
+and approximating each finite test from the left proves its capacity
+by compactness. Comparisons between distinct sites pass to the limit.
+\end{proof}
+
+For normalized near-minimizers take $s=1-h$ with $M-C=o(h)$.
+Then $b/L\to1$ and the sum of all support excesses at old sites,
+current-weighted axial gaps and external support deficits is $nMh$.
+In particular these gaps vanish on nonvanishing currents. After
+a chord perturbation of order $t$ with deficit $o(t)$, choose
+$M-C=o(h)$ and $h=o(t)$ after normalization, so the gap vanishes
+also on a chord with magnitude comparable to $t$.
+
+\paragraph{Continuation on a ray.}
+At a limiting macroscopic star put its center at zero, with
+displacements $v_j$, conductances $c_j$, currents $c_jv_j$,
+simplex $S$ of volume $V$ in the span $P$, and transverse tests
+$D_j$ at $t_jv_j$, initially $0<t_j<1$. These are auxiliary
+allocations, distinct from the polar labels.
+Vanishing gaps give constant heights $H_j=v_j\cdot D_j$ with
+$\sum c_j H_j=nV$ by vanishing support excess.
+The inequalities in $P$ with normals $v_l$ and heights $h_{D_j}(v_l)$
+define a translate of $\rho_j S$,
+$\rho_j=\sum_l c_l h_{D_j}(v_l)/(nV)$, since the only dependence
+among $v_l$ is $\sum c_lv_l=0$. The projection of $D_j$ lies in
+the $j$th face. The transverse one-site test in $P\cap v_j^\perp$
+gives projected area at least $|c_jv_j|$, so $\rho_j\ge1$.
+Monotonicity implies
+\[
+ \frac{h_{D_j}(v_l)-H_l}{t_j}+
+ \frac{h_{D_l}(v_j)-H_j}{t_l}\le0 .
+\]
+Sum with weights $c_jc_l$ to get
+$\sum_j(c_j/t_j)nV(\rho_j-1)\le0$. Thus every projection fills
+a translate of the corresponding facet. Replace the first test
+by any monotone transverse test at $t_1v_1$, $t_1>0$, even beyond
+the original arm, of the same height. The argument still gives
+$\rho_1\le1$. Its capacity is therefore at most $|c_1v_1|$,
+and equality again forces the entire projected facet.
+
+\paragraph{Uniqueness of the transverse plane.}
+Suppose a compact convex body $D$ has $k$-allocation capacity at
+least $b>0$ and projections $K_1,K_2$ on two $k$-planes $A,B$
+which are polytopes of volume $b$, $k\ge2$. We prove $A=B$.
+Every successive binary partition of $D$ costs at least $b$ in
+maximal parallel sections. Otherwise prescribe leaf demands strictly
+above their costs summing to $b$ and use sites separated along each
+cut normal on successively smaller scales. In the limit, dividing
+each comparison by the first separating scale orders the two
+clusters along that normal. One cluster is wholly in its assigned
+half-space. Descend to a leaf to contradict its demand.
+
+This comparison restricts to a slice fixing coordinates in a
+subspace $H\subset A$ at an interior point of the projected footprint,
+with lower bound the volume of the corresponding slice of $K_1$.
+Isolate a small cube in $H$ by cuts, testing all outside pieces
+with $A$. Their costs are at most their projected volumes in $K_1$.
+Inside use the proposed cuts in $H^\perp$ and enlarge each test
+plane by $H$. Fubini bounds each cost by cube volume times the
+supremal section cost in nearby slices. Shrink the cube, using
+continuity of the original slice volume and upper semicontinuity of
+the new costs by compactness of offsets and reverse Fatou.
+In particular any chord in $K_1$ can be matched in length in every
+direction of the ambient slice fixing the perpendicular coordinates
+in $A$, including limiting slices by contraction toward an interior
+point. This also holds for $K_2$.
+
+Let $W=A\cap B$. The two volume laws project identically to $W$.
+Indeed cut in a common direction, testing opposite sides in $A,B$
+and then reversing them. Both sums of projected volumes are at least
+$b$, forcing equal one-dimensional marginals, hence equality by
+Fourier uniqueness. Freeze interior $W$ coordinates. For the residual
+polytopes in $A_0=A\ominus W$, $B_0=B\ominus W$ write
+$T=\Pi_{A_0}|_{B_0}$, so $\|T\|<1$ if the dimension is positive.
+Let $h$ be the smallest width of either polytope, say attained in
+the second along a unit $b'$. For unit $a\in A_0$ the first
+polytope's longest $a$-chord has length $l(a)$ satisfying
+\[
+ h\ge l(a)\sqrt{1-|\Pi_{A_0\cap a^\perp}Tb'|^2}.
+\]
+This follows by taking the normalized projection of $b'$ onto
+the available chord slice. The difference polytope contains the
+$h$-ball and has radial lengths $l(a)\ge h$. In dimension at least
+two, $Tb'=0$ would make it a ball. Otherwise at $a=Tb'/|Tb'|$
+the radial length is $h$ and the supporting normal is $a$ by
+tangency. At angle $\theta$ to $a$ the radial bound is
+$h/\sqrt{1-|Tb'|^2\sin^2\theta}$. A second point of the supporting
+face would give length at least $h/\cos\theta$ at small positive
+angles. Thus the supporting point is a unique vertex, which remains
+maximal under a small tilt of the normal, decreasing width below $h$.
+This excludes residual dimension at least two.
+
+Suppose the residual dimension is one. For a common unit direction
+$u\in W$ let $m_i(r)$ be the slice centroids of $K_i$ at $u\cdot x=r$
+and $a_r$ their common slice area. At two interior levels $s<t$
+make the cuts $u\cdot x=r+\epsilon v\cdot x/a_r$, $r=s,t$,
+with $v\in A$. Test the outer pieces by $A$, the middle by $B$.
+The projected outer upper bounds change to first order by
+$\epsilon v\cdot(m_1(s)-m_1(t))$. For a middle translate of offset
+$y\in B^\perp$ the upper bound in $K_2$ changes by
+$\epsilon v\cdot(m_2(t)+y-m_2(s)-y)$. These expansions are uniform
+in bounded offsets by integrating the moving strips and using
+continuity of their section moments. Both signs force
+$v\cdot(m_1-m_2)$ constant in $r$. Reverse the tests for $v\in B$.
+Integration gives the constant as the full centroid difference
+paired with $v$. By Fourier uniqueness the centered first moments
+also agree over $W$. Thus the residual fibers have constant centers
+by independence of the residual lines, and identical lengths.
+
+Translate to zero residual centers. Choose a line in $W$ inside a
+region of affine half-length and freeze the remaining coordinates
+using the slice comparison. With line coordinate $w$ and unit residual
+directions $a,b'$, $g=a\cdot b'$, denote the two residual coordinates
+by $x,y$. Locally $|x|,|y|\le l(w)$ in the respective projections.
+For nonconstant width arrange $l(w)=cw$ with $c>0$, choosing
+$0<s<t$ in this region. Cut at $w=r+\epsilon x/r$, $r=s,t$.
+Test the outside in the first plane and the middle in translates of
+the plane spanned by $b'$ and $e_w-h\epsilon(a-gb')/(1-g^2)$.
+There $x=gy+z_0-h\epsilon w$ with bounded offset $z_0$ and area
+factor $\sqrt{1+h^2\epsilon^2/(1-g^2)}$. In the first projection
+area below each cut changes by $c^3\epsilon^2+O(\epsilon^4)$
+from the triangle formula $cr^2/(1-c^2\epsilon^2/r^2)$, so the
+outside changes cancel to second order. In the middle retain just
+$|y|\le cw$ and the two cuts. Before the area factor the bound is
+the difference at $t,s$ of
+\[
+ \frac{c(r+\epsilon z_0/r)^2}{(1+h\epsilon^2/r)^2-c^2g^2\epsilon^2/r^2}
+\]
+by intersecting with $y=\pm cw$. After the area factor, the increment
+is
+\[
+ c\epsilon^2\left[z_0^2(t^{-2}-s^{-2})-2h(t-s)
+       +\frac{h^2(t^2-s^2)}{2(1-g^2)}\right]+O(\epsilon^3).
+\]
+This is strictly negative for fixed small $h>0$. For constant
+$l(w)=c$ cut instead at $w=r+\epsilon x$. Outside changes cancel
+exactly, while the middle bound is
+$2c(t-s)\sqrt{1+h^2\epsilon^2/(1-g^2)}/(1+h\epsilon^2)$, again strictly
+smaller than its original area for small fixed $h>0$ and small nonzero
+$\epsilon$. Both contradict binary comparison. This proves uniqueness
+and hence the matching claim for any two limiting full faces projecting
+from the same transverse test.
+
+
+\subsection{Matching and the pressure of a single arm}\label{ar:sec:arrival}
+Call an occurrence of a facet at a macroscopic simplex a slot.
+Its spatial arm is the limiting segment $X+[0,L]u$, with $X$ its
+star center, $Au$ its outward area vector and $y$ its lifted centroid.
+Each spatial arm has $L>0$. A singleton is a centroid with exactly
+one slot. The allocation sets in the preceding subsection will be
+used only to identify shapes and areas. Their offsets need not agree
+with the limiting polar labels.
+
+\begin{proposition}\label{ar:prop:cone}
+Each repeated centroid has exactly two slots whose facets coincide
+with opposite normals. At a singleton $(X,u,L,A,y)$, all other
+slots of centroid $z$ sufficiently near $y$ have, along their full
+spatial arms $x=X+su+v$ with $v\perp u$,
+\[
+ s\ge L,\qquad h=u\cdot(z-y)>0,\qquad
+ |v|\le 2h(s-L)/(c_K A).
+\]
+\end{proposition}
+
+\begin{proof}
+If slots share an original edge they have equal limiting centroid by
+the mismatch bound. The midpoint test projects to both full facets
+by the ray comparison. Uniqueness of the transverse plane then
+identifies both facets up to translation and the equal centroids
+remove that translation.
+
+On distinct edges compare any two arm points using
+\eqref{gc:eq:chords} on the transverse disks. For $D=x'-x$ this gives
+\[
+ (z-y)\cdot D\ge c_K(A|\Pi_{u^\perp}D|+A'|\Pi_{(u')^\perp}D|).
+\]
+For $z=y$, varying the fractions shows collinearity, and comparison
+with the whole simplex at either center puts the other arm on
+its forward ray. Distinct original arms cannot overlap in positive
+length on the same line, even with different labels. Indeed subdivide
+at two strictly interior common positions and move the two pairs of
+new vertices by $o(1)$ to identify corresponding locations.
+This costs $o(1)$ in closing loads by the fixed positive sublengths
+and bounded conductances. Combine the middle wires, oriented along
+the same line, into a single wire of limiting magnitude $A+A'$.
+The changed graph still has the old limiting mass and cost by
+continuity at the touched stars and the capacity bound.
+Apply Lemma~\ref{gc:lem:interpolation} with scales tending to one.
+At each inserted vertex the two opposing axial currents have a
+common nonzero limiting magnitude after grouping parallel currents.
+Vanishing support excess thus gives zero axial width there.
+Vanishing gaps on the three consecutive parts put the combined
+middle test at the original supporting height. Its transverse
+capacity is at least $A+A'$, contradicting the ray bound $A$.
+Consequently equal centers and directions cannot occur. Distinct
+centers with the same label face each other, so there are at most two.
+
+For two facing arms on a line, at common axial label height, insert
+two points at small fixed interior fractions between the centers.
+Link them by conductance $t$ with $\delta=o(t)$, $tT\to0$.
+If the spatial displacement is $D$ in the finite graph, the added
+current is $tD/(1+t\rho)$, with $\rho=O(1)$ the mutual effective
+resistance, by solving the scalar two-terminal response in each
+coordinate. The correction has energy norm $O(t)$ and no added
+loads. Its first-order pairing is $t(y-z)\cdot D+o(t)=o(t)$.
+By \eqref{gc:eq:taylor} the new deficit is $o(t)$.
+Use the two scales of Lemma~\ref{gc:lem:interpolation} to force
+zero limiting axial gap also along the chord. At the inserted sites
+vanishing support excess again gives zero limiting axial width from
+the two opposing old currents. Thus both auxiliary allocations have
+the same supporting height in the common direction. Compare a
+transverse test on the near part of each arm to the other star by
+the ray bound. This gives $A=A'$ and a single test projecting to
+both full facets up to translation. The transverse planes coincide,
+proving the pairing assertion when $y=z$.
+
+For $|z-y|<c_K A/2$ the preceding chord inequality gives
+$(s-r)h\ge c_K A|v|/2$ for $0\le r\le L$. The whole-simplex
+comparison excludes $s<0$ near $y$ as above. An interior point
+with $0<s<L$ would force $v=0$, and then the other arm would
+overlap the original by continuity and the same inequality along
+that arm. Since the arm has positive length, $s\ge L$ everywhere.
+If $h=0$, the second arm lies on the forward line. Comparing its
+whole simplex to the first arm shows its outward direction is $-u$.
+The equal-height argument gives $A'=A$. There are only finitely
+many such slots, by $\sum_i a_i d_i<\infty$ and the positive diameter
+needed for this fixed area. Shrink the neighborhood at a singleton
+to exclude all of them.
+\end{proof}
+
+\begin{theorem}\label{ar:thm:no-singletons}
+There is no singleton $y\in\operatorname{int}K$.
+\end{theorem}
+
+\paragraph{Accumulation and spatial limits.}
+Suppose such a singleton exists. Other centroids must accumulate
+at $y$. Otherwise in a neighborhood of $y$ equation
+\eqref{gc:eq:coarse} gives a first variation for the microscopic
+measure consisting of a single nonzero atom. Testing with displacement
+from $y$ times radial cutoffs gives ordinary monotonicity centered at
+$y$ since the atom pairs to zero. Its mass in radius $r$ is $O(r^n)$,
+contradicting the atom by a constant vector cutoff of derivative
+$O(1/r)$.
+
+For other approaching arms and almost all microscopic points with
+$z\to y$ we have $s\ge L$, $h>0$, $|v|\le C h(s-L)$.
+All compare monotonically by \eqref{gc:eq:chords}. If $s\to\infty$,
+divide the comparison with a fixed such point by $s$ and use
+$v/s\to0$ to obtain $-h'\ge0$, impossible. Any limiting point is
+therefore $X+s_*u$, $s_*\ge L$. Comparing it to any fixed primed
+point gives
+\[
+ s_*\le s'+v'\cdot(z'-y)/h'\le s'+C(s'-L)|z'-y|.
+\]
+Let the primed points tend to another subsequential limit and reverse
+the roles to prove uniqueness. Write $x_*=X+s_*u$.
+
+\paragraph{Joint stress.}
+Interpolate the spatial and lifted pressure endpoints linearly along
+each wire. Weight arclength $dl$ by $A_e u_e\otimes u_e$ with
+$A_e=|w_e|$, $u_e=w_e/A_e$ on nonzero edges. Take a vague limit
+$\Sigma$ in $(x,z)$, a positive symmetric matrix measure of trace
+mass at most one by energy. For smooth compactly supported fields
+the same telescoping as in \eqref{gc:eq:coarse} gives
+\begin{equation}\label{ar:eq:joint-id}
+ \int D_xY:d\Sigma+\int P:D_zY\,d\mu_0+
+ \sum_i\sum_f w_{if}\cdot Y(X_i,z_{if})
+     =\int v\cdot Y(x,z)\,d\Lambda_0 .
+\end{equation}
+Indeed the pressure interpolation error is at most
+$\|D_zY\|_\infty\sum A_e|z_{ie}-z_{je}|$. Spatial trace mass in a
+ball of radius $R_0$ is $O(R_0)$ by testing electrical balance with
+nearest projection to that ball, subtracting its center.
+The projected measure $u^T\Sigma u$ on the $u$ coordinate is bounded
+by a fixed multiple of length measure by the intermediate-level
+current cut.
+
+All stress support points also satisfy \eqref{gc:eq:chords}
+as point bodies. Here are the routing details. In a fixed spatial
+ball attach to each vertex the sum $\lambda_i$ of incident energies
+with both endpoints inside. For any vertex set $S$,
+$\sum_S\lambda_i\le C_{R_0}[b(S)+\tau(S)]$ by testing with projection
+onto the ball on $S$ and zero elsewhere. Internal terms are nonnegative
+and counted crossings cost at most $2R_0$ times their current.
+Thus the cut, median and routing proofs extend to $m+b+\lambda$.
+In any bounded neighborhood of a stress support point take a smaller
+one of positive limiting trace. Wires longer than $L_0$ contribute
+at most $2R_0/L_0$ inside the ball. On the others a fixed
+pressure mismatch threshold $\eta>0$, however small, removes trace
+at most $(L_0/\eta)\sum A_e|z_{ie}-z_{je}|=o(1)$.
+Subdivide the relevant wires at the midpoints of a sufficiently
+fine fixed mesh. A positive total of midpoint weights $\lambda_i$
+then lies in the larger neighborhood. Use interpolated pressures
+at those sites. This preserves squared mismatch by series addition,
+and the Taylor constants grow by only a fixed factor. The subdivided
+wires have bounded labels since they meet the neighborhood with
+oscillation at most $\eta$. Conditioning on these midpoints and
+shrinking neighborhoods in the chord test proves the assertion,
+including comparisons with the original disks and simplices.
+
+Restrict $\Sigma$ to $z=y$ and project to $x$, obtaining $\Sigma_y$.
+In \eqref{ar:eq:joint-id} take $Y=G(x)\chi_r(z)$ for $G$ vanishing
+near $x_*$ and $\chi_r$ equal to one near $y$ and zero outside
+$B_{2r}(y)$. For small $r$ coalescence removes all other macroscopic
+and microscopic terms, while the terminal term vanishes because
+$y$ is interior. Thus $\int DG:d\Sigma_y=-Au\cdot G(X)$.
+For $G(x_*)=0$ cut off near $x_*$, using absence of spatial atoms.
+Subtracting $G(x_*)$ times cutoffs at infinity gives
+$\int DG:d\Sigma_y=Au\cdot[G(x_*)-G(X)]$ in general.
+Test with $\Pi_{u^\perp}(x-X)$ using large cutoffs. Positivity
+forces $\Sigma_y$ to be axial. The difference of its scalar factor
+from $A$ times length on $[X,x_*]$ is finite and invariant under
+translation by $u$, hence zero.
+
+
+\begin{proposition}\label{ar:prop:extended-stem}
+Write $Q=I-u\otimes u$, $\tau=u\cdot(x-x_*)$,
+$v=Q(x-x_*)$, $h(z)=u\cdot(z-y)$ and let $S$ be the union
+of the joint stress and microscopic supports in $(x,z)$ and the
+labeled macroscopic arms. In a pressure neighborhood $U$ of $y$
+compactly contained in the interior there is a constant $K_0$ with
+\[
+ |v|\le K_0\tau h,\quad h>0\quad(\tau>0),\qquad
+ v=0,\quad h=0\quad(-s_*<\tau<0)
+\]
+on $S$. At $\tau=0$ one has $v=0$, $h\le0$.
+All other macroscopic slots there and almost every microscopic point
+there satisfy $\tau>0$, $h>0$.
+\end{proposition}
+
+\begin{proof}
+We extend the disk comparison along the entire segment to $x_*$.
+If $L<s_*$ fix $L<l<s_*$. Use spatial origin $X$ and write
+$s=u\cdot x$. Take a closed interval $I\subset(l,s_*)$ of positive
+length. On each finite wire take fraction $\lambda_e=\psi_r(z_e)$
+of its conductance, with either lifted endpoint $z_e$, and a smooth
+cutoff equal to one on $B_r(y)$ and zero outside $B_{2r}(y)$.
+Let $b_i$ be the outgoing sum of these fractional currents.
+As the graphs advance and then $r\downarrow0$,
+\[
+ b_X\to Au,\qquad \sum_{i\ne X,\ s(X_i)\le\max I}|b_i|\to0 .
+\]
+For fixed small $r$ changing to each site's own evaluation costs
+$o(1)$ in total by the mismatch. On this spatial side coalescence
+leaves only the original slot among fixed positive stars. On the
+remaining tail use \eqref{gc:eq:tail} at fixed $r$, then the zero
+microscopic mass on this side at nearby pressures and tightness
+of the spatial laws. The terminal term vanishes by interiority.
+
+Across every regular slice $s=a$ in $I$, orient crossings upward,
+writing $d_e=u\cdot u_e>0$. Summing below the slice gives
+$\sum_{\rm cross}\lambda_e A_e d_e=A+o(1)$ uniformly.
+On any smaller interval the local axial stress converges, in the
+successive limits, to the full axial mass on the central line by
+the formula for $\Sigma_y$. One may replace interpolation by
+one endpoint since the length of each wire's intersection with
+a fixed ball is bounded by the ball's diameter and the
+current-weighted mismatch vanishes. Thus outside each fixed transverse
+tube the integrated axial sum tends to zero. By Cauchy and
+$\int_I\sum_{\rm cross}\lambda_e A_e/d_e\,da\le1$, the same holds
+without $d_e$. Inside the tube the transverse trace tends to zero,
+so Cauchy gives a regular slice on a diagonal with
+\[
+ \sum_{\rm cross}\lambda_e A_e
+  (|Qu_e|+\min(1,|v(x_e(a))|))\to0,\qquad
+ \sum_{\rm cross}\lambda_e A_e\to A ,
+\]
+where $x_e(a)$ is the crossing point and $1-d_e\le|Qu_e|$.
+
+Remove the fraction $\lambda_e$ on every wire with an endpoint below
+this slice. Replace the original slot by one wire of its full finite
+current $A_j u_j$ from the origin to $B=l u_j$.
+Discard crossings at transverse distance above one. For every other
+removed crossing join $B$ to its old upper endpoint $Z_e$ with
+conductance $\lambda_e A_e/|Z_e-B|$. The new directions differ from
+$u_e$ by $o(1)$ in summed $\lambda_e A_e$ weight, since
+$Z_e-B=(a-l)u+v(x_e(a))+l(u-u_j)+d u_e$ for $d\ge0$ and
+$a-l$ is bounded below. Thus closure costs $o(1)$ by the preceding
+estimates and energy remains bounded. The list at the origin is
+unchanged. No other fixed macroscopic site is eventually touched,
+since incident currents there have positive limits and distinct labels
+from $y$.
+
+Omit touched selected sites except the origin from the Taylor estimate.
+Their total volume tends to zero. Indeed for fixed $r$ the small-volume
+tail with $d_i>r$ is negligible by \eqref{gc:eq:tail}. If $d_i\le r$
+and $|p_i-y|>4r$ a touched edge has mismatch at least $r$, which
+pays for the volume by $nV_i\le A_e d_i$. The remaining microscopic
+mass tends to zero with $r$ since it has no atom at $y$ by the arm
+comparison. Erasing the omitted shifts costs $o(1)$ in squared
+conductance norm by uniform integrability of the selected first
+moments. Set $p_B=y$ in translated coordinates. Equivalently, for
+common translation $z_0$ use $p_B=y-z_0$ in the original coordinates
+and evaluate $\psi_r$ at $z_e+z_0$. The new links have bounded total conductance
+and their discrepancy tends to zero in that norm, since each
+conductance is at most a constant times $\lambda_e A_e$, base labels
+are bounded, and in weighted absolute norm the error is bounded by
+the original mismatch, $2r$ times crossing mass and the erased shifts.
+For the last term use Cauchy and bounded energy.
+
+Let $\varepsilon_j$ be the sum of the absolute deviations of the
+retained volume from $C$ and the modified support cost from $nC$.
+Choose new thresholds $T'_j\to\infty$ slowly enough that
+$T'_j\varepsilon_j\to0$. Discard from the retained selection the
+stars with $k_i>T'_j$, using the modified conductance at the origin,
+where the factor stays bounded. The additional lost volume $b_j$
+satisfies $T'_j b_j\to0$ by uniform integrability. Erasing the
+corresponding shifts again preserves vanishing discrepancy.
+Choose a chord scale $t_j>0$ with
+$\varepsilon_j+b_j=o(t_j)$ and $T'_j t_j\to0$.
+Use only retained volumes in the Taylor lower bound and the total
+new volume in the capacity upper bound. Thus any new sites with
+uncounted volume are harmless. For corrections of energy norm
+$O(t_j)$ the dual mismatch $o(1)$ costs $o(t_j)$ in the pairing,
+and the quadratic Taylor error is $O(T'_j t_j^2)=o(t_j)$.
+This gives the routing and chord comparisons for the modified graph.
+The uniform energy bound suffices in every cut and routing estimate,
+and the transverse radius constant $c_K$ depends only on the support
+cost bound and dimension.
+Microscopic and fixed macroscopic data persist. Away from pressure
+$y$ the new limiting stress dominates the old one. Indeed deleted
+fractions had an endpoint near $y$, hence contribute negligibly away
+from it by current-weighted mismatch on bounded lengths and the
+long-wire estimate on spatial compact sets. Erased shifts have
+vanishing current-weighted norm by Cauchy. New links contribute
+positive stress. This justifies using the extended comparison for
+all original support points away from $y$.
+
+Let $l\uparrow s_*$. At pressure $y$ the original disk inequality
+already gives $v=0$. At all nearby labels the comparison with $x_*$
+gives $\tau h\ge (c_K A-|z-y|)|v|$. Comparison also with the origin
+gives $v=h=0$ on $-s_*<\tau<0$. Every other sufficiently near
+macroscopic arm has $h>0$ and hence $\tau\ge0$. It lies strictly
+forward except possibly at an endpoint, because its length is
+positive. There are therefore points of these arms with
+$\tau'>0$, $h'\downarrow0$ and $\tau'\to0$ by coalescence.
+At $\tau=0$ monotonicity against these gives
+$h\le(1+K_0|z-z'|)h'\to0$, excluding even the endpoint exception.
+At $\tau>0$, if $h=0$ then $v=0$ and the same comparisons give
+$\tau-\tau'\le K_0\tau' |z-z'|$, impossible. The microscopic
+assertion follows from its original strict height off the null axis.
+Shrink $U$ so these comparisons also hold on its closure and no
+other centroid of the initial star belongs to its closure.
+\end{proof}
+
+\subsubsection{Dyadic Lipschitz arrival times}
+\label{ar:subsubsec:dyadic-arrival}
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:no-singletons}]
+Suppose for contradiction that a singleton $(X, u, L, A, y)$ exists with $y$ interior, and fix $U$, $K_0$, $S$, and $(\tau, v, h)$ as in Proposition~\ref{ar:prop:extended-stem}. Let $\lambda := u^{\mathsf{T}} \Sigma u$ be the axial stress measure, and fix a smooth cutoff $0 \le \psi \le 1$ supported in $U$ with $\psi \equiv 1$ near $y$.
+
+\emph{Step 1: Axial flux lower bound.}
+For $g\in C_c^\infty(\R)$ first multiply $Y=u\psi(z)g(\tau)$ by a smooth
+transverse cutoff $\chi_R(|v|)$ increasing to one, equal to one for
+$|v|\le R$ and zero for $|v|\ge 2R$, with derivative $O(1/R)$.
+Its derivative costs $O(R^{-1}\|g\|_\infty\tr\Sigma(\{|v|\ge R\}))$,
+and the grouped star terms converge by summability.
+Testing~\eqref{ar:eq:joint-id} and letting $R\to\infty$ shows that the pushforward of $\psi\lambda$ to the $\tau$-line has distributional derivative given by the projection of $(Pu)\cdot D\psi$ against $\mu_0$ plus macroscopic atoms $\sum_{f \text{ at } i}(u\cdot w_f)\psi(z_f)$ at center times $\tau_i$ (a finite signed measure, since balance at each star bounds each atom by $\|D\psi\|_\infty \sum_{f \text{ at } i} A_f d_i$, and $\sum A_f d_i < \infty$). For $\tau < 0$, the only contribution is $+A\delta_{-s_*}$, and by Proposition~\ref{ar:prop:extended-stem} there is no atom at $\tau = 0$. Since the measure is finite, its BV density vanishes for $\tau < -s_*$, equals $A$ on $(-s_*, 0)$, and has right limit $A$ at $\tau = 0$. Hence for every sufficiently small $T \in (0, s_*/2)$,
+\begin{equation}
+\label{ar:eq:flux-lower}
+  \int_{0 < \tau < T} \psi\,d\lambda \ge \frac{A T}{2}.
+\end{equation}
+By the current cut bound, the projection of $\lambda$ (without cutoff) to the $\tau$-line is bounded above by $C_*\,d\tau$.
+
+\emph{Step 2: Dyadic Lipschitz arrival times and smoothed weight $G$.}
+Fix $B > 3K_0$ and small $T \in (0, s_*/2)$. For each integer $k \in \Z$, define the $BT$-Lipschitz function
+\[
+  a_k(z) := \min\Bigl(T,\; \inf\bigl\{\tau' + B T |z - z'| : (x',z') \in \overline S,\; z' \in \overline{U},\; 0 \le \tau' \le T,\; h(z') \ge 2^k\bigr\}\Bigr),
+\]
+taking $\inf\emptyset = +\infty$. The comparison inequalities extend
+to the closure by continuity. The cone bounds $v'$ on the indicated
+closed set, so every nonempty infimum is attained.
+At every support point $(x,z) \in S$ with $0 < \tau < T$ and $z \in U$,
+\begin{equation}
+\label{ar:eq:ak-brackets}
+  \tau < a_k(z) \implies h < 2^k, \qquad\qquad 2^k > 2h \implies \tau < a_k(z).
+\end{equation}
+Indeed, the first implication tests the infimum with $(x,z)$ itself. For the second, if some competitor $(x',z')$ with $h' \ge 2^k > 2h$ satisfied $\tau' + BT|z - z'| \le \tau$, then $\tau' < \tau$ (since $\tau' = \tau$ forces $z' = z$, contradicting $h' > 2h$), and monotonicity with Proposition~\ref{ar:prop:extended-stem} gives
+\[
+  (\tau - \tau')(h' - h) \le |v - v'|\,|z - z'| \le K_0 T (h + h') |z - z'|,
+\]
+contradicting $h' - h > (h + h')/3$ and $B > 3K_0$.
+
+Convolving $a_k$ with a smooth nonnegative kernel of radius $\varepsilon$ and subtracting $BT\varepsilon$ produces smooth $BT$-Lipschitz minorants $a_{k,\varepsilon} \le a_k$ converging uniformly to $a_k$. Let $p_\varepsilon \in C^\infty(\R)$ be nondecreasing with $p_\varepsilon \equiv 0$ on $(-\infty, 0]$, $0 \le p_\varepsilon' \le 1$, and $p_\varepsilon' \equiv 1$ on $[\varepsilon, \infty)$. For finite $N \ge 1$, put
+\[
+  G(\tau, z) := \eta(\tau)\,\psi(z) \sum_{k=-N}^N 2^{-k} p_\varepsilon\bigl(a_{k,\varepsilon}(z) - \tau\bigr),
+\]
+where $\eta \in C^\infty(\R)$ satisfies $0 \le \eta \le 1$, $\eta \equiv 1$ on $[0,\infty)$, and $\eta \equiv 0$ on $(-\infty, -T]$. Then $G \equiv 0$ for $\tau \ge T$. By~\eqref{ar:eq:ak-brackets}, at any $(x,z) \in S$ with $0 < \tau < T$, every active summand (and derivative) has $2^k > h$, and $\sum_{2^k > h} 2^{-k} \le 2/h$, yielding constants independent of $N, \varepsilon, T$:
+\begin{equation}
+\label{ar:eq:G-bounds}
+  h G \le C T, \qquad 0 \le -h\,\partial_\tau G \le C, \qquad h |D_z G| \le C T.
+\end{equation}
+Similarly, at a fixed time $\tau \in (0,T)$, for $(x_f, z_f) \in S$ and any pressure $z'$ (not necessarily in $U$), keeping only summands positive at $z_f$ and using their $CT$-Lipschitz bound yields the one-sided star comparison
+\begin{equation}
+\label{ar:eq:G-star}
+  h_f\bigl[G(\tau, z_f) - G(\tau, z')\bigr]_+ \le C T |z_f - z'|.
+\end{equation}
+Moreover, at every $(x,z) \in S$ with $0 < \tau < T$ and $\psi(z) > 0$, choosing $k$ with $2h < 2^k \le 4h$ gives $a_k(z) - \tau > 0$ by~\eqref{ar:eq:ak-brackets}, so for $N \ge |k|$ and all small $\varepsilon > 0$ we have $p_\varepsilon'(a_{k,\varepsilon}(z) - \tau) = 1$, whence
+\begin{equation}
+\label{ar:eq:G-liminf}
+  \liminf_{N \to \infty,\;\varepsilon \downarrow 0} \bigl(-h\,\partial_\tau G(\tau, z)\bigr) \ge \frac{\psi(z)}{4}.
+\end{equation}
+
+\emph{Step 3: Weighted microscopic volume and macroscopic endpoint bounds.}
+Set $E := \int G^2\,Q : d\Sigma$. We claim that with constants independent of $N, \varepsilon, T$,
+\begin{equation}
+\label{ar:eq:vol-arm}
+  \int G\,d\mu_0 \le C\sqrt{E}, \qquad\qquad
+  B_G := \sum_{0 < \tau_i < T,\, z_f \in U} G(\tau_i, z_f) A_f b_f d_i \le C\sqrt{E} + C T D(T),
+\end{equation}
+where $b_f := |Q u_f|$ and $D(T) := \sum_{0 < \tau_i < T,\, z_f \in U} A_f d_i \to 0$ as $T \downarrow 0$ (summability $\sum A_f d_i < \infty$ follows by Cauchy--Schwarz from $\sum A_f d_i^2 / L_f < \infty$ and $\sum A_f L_f \le 2$ in the selected estimates).
+
+For the first bound in~\eqref{ar:eq:vol-arm}, tracing the centroid identity at each selected finite vertex against $Q$ yields $(n-1)V_i \le d_i \sum_{e \text{ at } i} |Q w_{ie}|$. For fixed $N,\varepsilon,T$ first use $G\chi_R(|v|)$ in the estimate
+below, so its square is compactly supported for vague convergence
+of the stresses. Then let $R\to\infty$ by monotone convergence.
+Holding this localized weight fixed and omitting from the microscopic tail vertices with diameter $> \eta$, an incident edge longer than $\eta$, or an incident pressure mismatch $> \eta$ removes negligible mass as the initial macroscopic list grows at fixed $\eta$ and then $\eta\downarrow0$ (by the selected estimates, the pyramid bound $n V_i \le d_i |w_{ie}|$, total energy, and current-weighted mismatch). For long edges first restrict to diameter at most an arbitrarily small $\delta_0$ and bound the loss by $2\delta_0/(n\eta)$ as in the spatial tube estimate. On the remaining vertices, $G$ differs from its values along each incident interpolated edge by $O_G(\eta)$; applying Cauchy--Schwarz with the uniformly bounded $\sum_{\mathrm{sel}} d_i^2 \sum_{e \text{ at } i} c_e$ and the $G^2$-weighted transverse segment energy (counting each edge at most twice), passing to the graph limit, and sending $\eta \downarrow 0$ eliminates the $O_G(\eta)$ error and gives $\int G\,d\mu_0 \le C\sqrt{E}$.
+
+For the second bound in~\eqref{ar:eq:vol-arm}, each limiting macroscopic arm of original length $L_f$ carries constant pressure $z_f$ and obeys the cone at both endpoints, giving $b_f L_f \le K_0 h_f(2T + L_f)$. If $L_f \le T$,~\eqref{ar:eq:G-bounds} makes $G(\cdot, z_f)$ $C/h_f$-Lipschitz in time along the arm (vanishing past $T$), so $G(\tau_i, z_f) \le \operatorname{avg}_{\mathrm{arm}} G + C L_f / h_f$, and multiplying by $b_f$ gives $b_f G(\tau_i, z_f) \le b_f \operatorname{avg}_{\mathrm{arm}} G + C T$; if $L_f > T$, then $b_f \le 3K_0 h_f$ and~\eqref{ar:eq:G-bounds} directly give $b_f G(\tau_i, z_f) \le C T$. Summing the $CT$ errors yields $C T D(T)$, while applying Cauchy--Schwarz to the arm averages against $\sum A_f d_i^2 / L_f < \infty$ and $\sum A_f L_f b_f^2 \operatorname{avg}_{\mathrm{arm}}(G^2) \le 2E$ yields $C\sqrt{E}$.
+
+\emph{Step 4: The two joint tests and contradiction.}
+First test~\eqref{ar:eq:joint-id} with $Y = v G^2$ (cutting off at large spatial radius if needed; the cone confines the active support). The spatial derivative gives $E$ plus a cross term bounded by $C T \sqrt{T E}$ (since $|v||\partial_\tau G| \le K_0 T h |\partial_\tau G| \le C T$ on $\{0 < \tau < T\}$, $v = 0$ on $\tau \le 0$, and $\lambda$ has mass $O(T)$ on $\{0 < \tau < T\}$). The microscopic term is bounded by $C T^2 \int G\,d\mu_0 \le C T^2 \sqrt{E}$ by $|v||D_z G| \le C T^2$ and~\eqref{ar:eq:vol-arm}. At each contributing macroscopic star $i$, let $m_i := \min_f G(\tau_i, z_f)$; subtracting $m_i^2$ from every $G_f^2$ by balance and using~\eqref{ar:eq:G-star}, $|v_i| \le K_0 T h_f$, and $|z_f - z_{f'}| \le d_i$ gives $|v_i|(G_f^2 - m_i^2) \le C T^2 G_f d_i$, while pairing with transverse $v_i$ contributes a factor $A_f b_f$. By~\eqref{ar:eq:vol-arm},
+\begin{equation}
+\label{ar:eq:E-T3}
+  E \le C T\sqrt{T E} + C T^2\bigl(\sqrt{E} + T D(T)\bigr) \implies E \le C' T^3.
+\end{equation}
+
+Next test~\eqref{ar:eq:joint-id} with $Y = u h G$. The spatial term is $\int_{0 < \tau < T} h\,\partial_\tau G\,d\lambda$ since $h=0$ for $-s_*<\tau<0$ on the active support and
+$\lambda(\{\tau=0\})=0$ by the projection bound in Step~1. The microscopic pressure derivative contributes $G|Pu|^2 + h(Pu)\cdot D_z G$, bounded in integral by $C\int G\,d\mu_0 + C T m(T)$ using~\eqref{ar:eq:G-bounds}, where $m(T) := \mu_0\{0 < \tau < T,\, z \in \operatorname{supp}\psi\} \to 0$ as $T \downarrow 0$ since $\mu_0$ is finite and the open slabs shrink to $\emptyset$. At each macroscopic star $i$, writing $G_f = m_i + (G_f - m_i)$ and using the centroid identity gives
+\[
+  \sum_{f \text{ at } i} (u\cdot w_f) h_f G_f = m_i V_i |P_i u|^2 + \sum_{f \text{ at } i} (u\cdot w_f) h_f (G_f - m_i).
+\]
+By the transverse centroid trace $(n-1)V_i \le d_i \sum_f A_f b_f$ and $m_i \le G_f$, the first sum is bounded by $B_G/(n-1)$; by~\eqref{ar:eq:G-star}, the second sum is bounded in absolute value by $C T D(T)$. The original singleton contributes zero (as $h(y) = 0$) and the terminal term vanishes (as $\operatorname{supp}\psi\subset\operatorname{int} K$). Combining~\eqref{ar:eq:vol-arm} and~\eqref{ar:eq:E-T3} yields
+\[
+  \int_{0 < \tau < T} (-h\,\partial_\tau G)\,d\lambda
+  \le C\bigl(T^{3/2} + T m(T) + T D(T)\bigr) = o(T)
+\]
+uniformly in $N$ and $\varepsilon$. Since $-h\,\partial_\tau G \ge 0$ on $\{0 < \tau < T\}$, Fatou's lemma with~\eqref{ar:eq:G-liminf} and~\eqref{ar:eq:flux-lower} gives
+\[
+  \frac{A T}{8} \le \frac{1}{4}\int_{0 < \tau < T} \psi\,d\lambda
+  \le \liminf_{N \to \infty,\;\varepsilon \downarrow 0} \int_{0 < \tau < T} (-h\,\partial_\tau G)\,d\lambda
+  = o(T),
+\]
+a contradiction for sufficiently small $T > 0$. Thus no interior singleton exists, completing the proof.
+\end{proof}
+
+
+\subsection{Filling the simplices}\label{gc:sec:fill}
+We finish the measure assertion of Theorem~\ref{gc:thm:moment}.
+At a boundary centroid $y$ the transverse disk forces every supporting
+unit normal to be parallel to the facet direction $u$. Since the
+simplex extends strictly inward, only $u$ is possible. The entire
+facet lies in the support plane and an opposite partner would extend
+outside $K$. Every other sufficiently nearby centroid would have
+strictly positive $u$-height by Proposition~\ref{ar:prop:cone}, which
+is impossible. The same holds for almost every microscopic point by
+the arm comparison. Thus \eqref{gc:eq:coarse} has just the contribution
+$Au\cdot Y(y)$ on its left for tests near $y$. The terminal atom
+there has exactly mass $A$ and direction $u$. There is no hidden
+cancellation off $y$, since every supporting normal has positive
+pairing with displacement from an interior point.
+In particular the areas of these boundary facets are summable.
+
+Spread each such atom into ordinary facet area with the same normal,
+obtaining $\Lambda$. Form $V$ by adding to the pressure and plane
+marginal of $\mu_0$ ordinary volume on each placed simplex with its
+plane. This has mass $C$. The divergence theorem on a simplex
+replaces each centroid evaluation by the corresponding facet average.
+The differences are summable even face by face, bounded by
+$C_Y\sum_i d_i a_i$. For paired facets the differences cancel.
+For all others they give precisely the change in terminal measure.
+This proves \eqref{gc:eq:variation}. Also each simplex has relative
+interior in $\operatorname{int}K$, since an ambient supporting normal
+at a relative interior point would be constant on the simplex and
+perpendicular to its span, contradicting the transverse disk at any
+of its facets.
+
+Take $G$ the closure of the union of these simplices and $\chi\ge0$
+as in \eqref{gc:eq:cutoff}. We may use nonnegative smooth extensions
+with bounded values and derivatives. Indeed take a smooth extension
+vanishing near $G$, add $\delta>0$ and multiply by a compactly
+supported nonnegative cutoff equal to one near $K$ and supported
+where the sum is positive. Multiply also by a fixed smooth cutoff
+between zero and one, zero near $G$ and one outside the neighborhood
+where the extension vanishes. The restrictions converge in $C^1(K)$
+as $\delta\downarrow0$, so the estimates pass to $\chi$.
+Multiply each conductance by $\chi_e$ evaluated at
+one translated lifted endpoint and keep the spatial positions fixed,
+deleting edges with zero factor. Close at each site by the negative
+sum of its new currents. Replacing each evaluation at the other end
+by the local one costs $o(1)$ in total closing force by the mismatch
+estimate. At selected sites the Taylor estimate leading to
+\eqref{gc:eq:coarse} gives closing vectors $-V_iP_i\nabla\chi(p_i)$
+up to vanishing total error, since $\chi$ vanishes near all fixed
+limiting simplices. Elsewhere the closure equals the old external
+load times $\chi(p_i)$ before mismatch. Projecting to $T$ gives
+at most the right side of \eqref{gc:eq:cutoff} in the limit.
+
+At a selected site put $u_i=\min_{e\ni i}\chi_e$.
+Its projected new volume is at least
+$u_i^q V_i\operatorname{Jac}_n(T|_{P_i})^p$.
+Indeed remove the balanced list scaled by $u_i$ from the new one.
+The remaining list is balanced and has nonnegative support sum,
+and proportional parts of an edge add exactly. Moreover
+$\sum_I V_i|u_i-\chi(p_i)|\to0$. Fixed macroscopic sites have
+all limiting multipliers zero. On the remaining tail with $d_i>1$
+use boundedness and \eqref{gc:eq:tail}, since $nV_i\le a_i d_i$.
+For $d_i\le1$ the local variation costs at most a constant times
+$\sum V_i d_i$, controlled on that tail by the same estimate.
+For the endpoint discrepancy use $n V_i\le |w_e|d_i$ for each facet.
+Applying the sharp full-dimensional graph inequality after projection
+proves \eqref{gc:eq:cutoff}. Keeping the original space and using
+the ball capacity gives its unprojected version.
+
+\paragraph{Wall-force interpretation.}
+For the caps $K_s$ of Subsection~\ref{gc:sec:corner}, at any
+differentiability level $-1<s<1$ of the cap capacity the wall
+force in the preceding construction equals $C_n(K_s)'$ when the
+hypothesis holds there. Indeed for $a=v\cdot e$, $|v|=1$,
+the support function equals one for $a\le s$ and
+$sa+\sqrt{1-s^2}\sqrt{1-a^2}$ otherwise. Its continuous level
+derivative is precisely the wall coefficient in the decomposition
+of $v$ into active normals, including at the edge.
+The function $C_n(K_s)^{1/n}$ is an infimum of concave functions
+by the network formula, hence locally Lipschitz.
+Testing the same sequence at every level $l$ gives
+\[
+ C_n(K_l)^{1/n}\le
+ \frac{\int h_{K_l}(v)\,d\Lambda(x,v)}
+      {nC_n(K_s)^{(n-1)/n}}
+\]
+with equality at $s$. Differentiating this touching bound proves
+the identity. Thus for $n=3$ Proposition~\ref{gc:prop:wall} implies
+$(\log C_3(K_s))'\le(\log V_3(s))'$ at such nonpositive levels.
+
+\subsection{Averaging over resistance scales}\label{gc:sec:averaged}
+
+\begin{theorem}\label{gc:thm:averaged}
+In the setting of Subsection~\ref{gc:sec:moment}, suppose
+$\max_i V_i\to0$ and the laws of $k_i$ converge along a subsequence
+to a probability $\nu$ on $[0,\infty)$. The conclusions of
+Theorem~\ref{gc:thm:moment} hold with no macroscopic simplices if
+along some $T\to\infty$ one has
+\[
+ \int\min(k,T)\,d\nu(k)=o\big((\log T/\log\log T)^2\big).
+\]
+This includes $\nu((t,\infty))=O((\log t)^a/t)$ for any $a<1$,
+in particular weak $L^1$, by integration of the tail.
+\end{theorem}
+\begin{proof}
+In one normalized graph write $\rho$ for its law, $m_i=V_i/M$,
+$\epsilon=1-(C/M)^{1/n}$ and $T_j=2^j$ for $1\le j\le N$. Set
+\[
+ I_j=\{i:V_i>0,\ k_i\le T_j\},\quad
+ g_j=T_j[\epsilon+\rho((T_j,\infty))]
+       +T_j^{-1}\int_{[0,T_j]} k^2\,d\rho,\quad
+ \Gamma=\sum_j g_j>0 .
+\]
+Use the same distinguished facets at every level. Denote the
+resulting cochain $H$ and circulation $Z$ of
+Subsection~\ref{gc:sec:moment} by $H_j,Z_j$. Write $(\cdot,\cdot)$
+and $\|\cdot\|$ for the resistance inner product and norm.
+Then $(Z_j,Y)=\langle H_j,Y\rangle$ on circulations and
+$\|Z_j\|^2\le C_*g_j$ by the single-scale clique estimate.
+For large deficits this also follows from
+$\|H_j\|_{\mathcal R^{-1}}^2\le C_* T_j$.
+Put $L=1+\lceil\log_2 N\rceil$. We claim that for some $p_i\in K$,
+\[
+ \left\|N^{-1}\sum_j H_j-Dp\right\|_{\mathcal R^{-1}}
+ \le C_* L\sqrt{\Gamma}/N .
+\]
+
+Write $e_i(Y)=\tr((J_iY)^TA_i J_iY)$, bounded by
+$C_* k_i\sum_{e\ni i} R_e|Y_e|^2$. Thus
+$\sum_j T_j^{-1}\sum_{I_j}e_i(Y)\le C_*\|Y\|^2$ by geometric
+summation. For an electrical $Y$ of norm one apply
+\eqref{gc:eq:taylor} as in the electrical test, at step
+$t_j=\sqrt\Gamma/T_j$. The errors summed over $j$ are at most
+\[
+ C_*\sum_j\left(\frac{g_j}{T_j t_j}
+             +t_j\sum_{I_j}e_i(Y)\right)\le C_*\sqrt\Gamma .
+\]
+Removing $1-\epsilon$ costs at most $C_*\epsilon\sqrt{T_N}\le C_*\sqrt\Gamma$
+by geometric summation. This proves the required bound against
+electrical tests, with support term $\sum_i h_K((D^TY)_i)$ after averaging.
+
+For circulations let $A$ be the largest ratio
+$\|\sum_{j\in B} Z_j\|^2/\sum_{j\in B}g_j$ over nonempty consecutive
+intervals $B$. Fix one such interval. At $j\in B$ put
+\[
+ U_j=\sum_{\substack{r\in B\\r<j}} Z_r,\qquad
+ \alpha_{ij}=\sum_{\substack{r\in B\\r<j}}\mathbf1_{I_r}(i),\qquad
+ D_j(Y)=\frac1{T_j}\sum_{I_j}(1+\alpha_{ij})e_i(Y),\qquad
+ b_j=\frac1{T_j}\sum_{I_j}\alpha_{ij}^2 k_i^2 m_i .
+\]
+A star first included at $r\in B$ has $\alpha_{ij}=j-r$ thereafter.
+Summing $(1+h)^2 2^{-h}$ for $h\ge0$ gives
+\[
+ \max_i \alpha_{ij}k_i\le C_* T_j,\qquad
+ \sum_{j\in B} D_j(Y)\le C_*\|Y\|^2,\qquad
+ \sum_{j\in B} b_j\le C_*\sum_{j\in B}g_j,
+\]
+charging the last sum to $k_i^2m_i/T_r$ at first inclusion.
+
+For $0<\eta\le\eta_0\le1$ small, vary only the earlier stars by
+changing the grounded inverse at $i$ by $-t\alpha_{ij}A_i$,
+$t=\eta/T_j$. The clique conductances stay positive and their volume
+multiplier is at least $1-C_*t^2\alpha_{ij}^2 k_i^2\ge1/2$.
+The retained change $tY$ satisfies
+\[
+ Y=U_j+\eta B_jY,\qquad
+ (B_j Z,Z)=T_j^{-1}\sum_{I_j}\alpha_{ij} e_i(Z)
+\]
+by the same energy equation, with $B_j$ positive self-adjoint on
+circulations. Since $\|B_j\|\le C_*$ and
+$\|B_jU_j\|^2\le C_* D_j(U_j)$, inversion gives
+$\|Y-U_j\|\le C_*\eta\sqrt{D_j(U_j)}$ and $D_j(Y)\le C_*D_j(U_j)$.
+Count the volume change on \emph{all} of $I_j$. Applying
+\eqref{gc:eq:taylor} with these multipliers as in the clique estimate
+and dividing by $t$ gives
+\[
+ (Z_j,Y)\le C_*\big[g_j/\eta+\eta b_j+\eta D_j(Y)\big].
+\]
+By Cauchy and $\|Z_j\|^2\le C_*g_j$ this holds also with $U_j$
+in place of $Y$, enlarging the constant.
+
+Now $\sum_{j\in B}D_j(U_j)\le C_* L^2 A\sum_{j\in B}g_j$.
+Indeed pad $B$ by zeros to the next power of two and decompose each
+strict prefix into at most $L$ disjoint dyadic intervals.
+Cauchy in $D_j$ costs one factor $L$. For each occurring interval $I$,
+sum over $j$ on the fixed vector $\sum_{r\in I}Z_r$, at cost
+at most $C_* A\sum_{r\in I}g_r$. Each $r$ belongs to at most $L$
+distinct intervals of this decomposition tree. Expanding the square
+on $B$ as $\sum_{j\in B}(\|Z_j\|^2+2(Z_j,U_j))$ therefore gives
+$A\le C_*(1/\eta+\eta L^2 A)$. Taking $\eta$ a small constant
+divided by $L^2$ gives $A\le C_* L^2$. Orthogonal decomposition and
+separation as for \eqref{gc:eq:polar} prove the claim.
+
+Geometric summation gives
+$\Gamma\le C_*[T_N\epsilon+\int\min(k,T_N)\,d\rho]$.
+Round the hypothesized thresholds down to powers of two. At each
+such $N$ take a sufficiently late graph so that $L^2\Gamma=o(N^2)$
+and $T_N(\max_i V_i)^{1/n}\to0$, using weak convergence for each
+fixed truncation. The averaged offsets are $\theta_i h_{ie}$,
+where $\theta_i$ is the fraction of levels selecting $i$ and
+$h_{ie}$ is its full centroid offset. Tightness gives
+$\sum m_i(1-\theta_i)\to0$. The averaged first moments are
+$\theta_iV_iP_i$, and the diameter estimate of
+Subsection~\ref{gc:sec:moment} gives
+$\sum_{\theta_i>0} a_i d_i^2\le C_*T_N(\max_i V_i)^{1/n}\to0$.
+Thus both current-weighted mismatch and total Taylor error vanish.
+Pairing with $W$ gives supporting terminal forces in the limit,
+with bounded total length since $0\in\operatorname{int}K$.
+Telescoping gives \eqref{gc:eq:variation} and the minimum-multiplier
+argument of Subsection~\ref{gc:sec:fill} gives both cutoff estimates
+with $G=\varnothing$, dropping the vanishing mass at $\theta_i=0$.
+For a cutoff nonnegative only on $K$, first add a positive constant
+and extend smoothly with bounded derivatives and nonnegative bounded
+values, then send the constant to zero.
+\end{proof}
+
+\subsection{Sharp density and the pole in the ball}\label{gc:sec:density}
+We record the geometric implications of the following two estimates
+for a finite measure $V$ on $K$ times the Grassmannian of $n$-planes
+with marginal $\mu$. Let $\Lambda$ be a nonnegative finite measure on
+pairs $(x,v)$ with $x\in\partial K$, $|v|=1$ and $x\cdot v=h_K(v)$,
+and write $\lambda$ for its position marginal. Assume
+\begin{equation}\label{gc:eq:variation}
+ \int P:DY\,dV=\int v\cdot Y(x)\,d\Lambda
+\end{equation}
+for all smooth fields. Suppose $G$ is the closure of a union of
+$n$-simplices in $K$, each contributing at least ordinary volume to
+$\mu$ and having relative interior in $\operatorname{int} K$.
+For each $n$-plane projection $T$ and nonnegative smooth $\chi$
+vanishing near $G$, suppose
+\begin{equation}\label{gc:eq:cutoff}
+ n\omega_n^{1/n}\left(\int\chi^q\operatorname{Jac}_n(T|_P)^p\,dV\right)^{1/q}
+ \le \int\chi |Tv|\,d\Lambda+\int |TP\nabla\chi|\,dV .
+\end{equation}
+Assume also the unprojected version with $T=I$, Jacobian one
+and $C_n(B^d)$ in place of $\omega_n$.
+Here $p=1/(n-1)$ and $q=np$.
+
+\begin{lemma}\label{gc:lem:dense}
+Under these hypotheses density at least $\omega_n$ holds on a dense
+subset of the mass support and at every interior support point.
+On a planar or spherical open face it is at least $\omega_n/2$.
+\end{lemma}
+\begin{proof}
+Test \eqref{gc:eq:variation} with displacement from a point times
+a shrinking cutoff, with derivatives of the field uniformly bounded.
+This gives $n\mu(\{x\})=0$. At $\mu$-almost every $x$ outside $G$,
+$\lambda(B_t(x))\le L_x A(t)$ for all small $t$, where
+$A(t)=\mu(B_t(x))$, by differentiation of measures.
+Using a thin radial ramp in \eqref{gc:eq:variation} times displacement,
+and then in the unprojected cutoff inequality, gives
+\[
+ n A(t)\le t A'(t)+t L_x A(t),\qquad
+ n C_n(B^d)^{1/n} A(t)^{1/q}\le A'(t)+L_x A(t)
+\]
+at almost every small radius. Approximate ramps at continuity radii
+and use $|P\nabla |z-x||\le1$. The singular part of $dA$ is
+nonnegative. Thus $e^{L_x t}A(t)/t^n$ is nondecreasing, and integration
+for $A^{1/n}$ from zero shows the density is finite and at least
+$C_n(B^d)>0$.
+
+Let $S(x)$ be the conditional mean of $P$ at $x$. At a differentiation
+point of $S$, take a locally weak limit $\sigma$ of
+$t^{-n}\mu(x+t\,\cdot)$ as $t\downarrow0$. It has
+$\sigma(B_R)=\theta(x)R^n$ at every radius, by continuity radii
+and squeezing. The rescaled tensor measures converge to
+$S(x)\sigma$. The rescaled first variation on bounded sets is
+$O(t)$ by the bound on $\lambda$. Thus
+$\int S(x):DY\,d\sigma=0$, giving translation invariance in the
+range of $S(x)$ by differentiation of translated tests.
+If its dimension were $l>n$, packing the unit ball with order
+$\rho^{-l}$ disjoint $\rho$-balls centered on the range contradicts
+the growth formula. The trace $n$ and eigenvalue bounds $[0,1]$
+force $S(x)$ to be a projection $T$. Since the average of
+$n-\operatorname{tr}(TP)$ on shrinking balls tends to zero,
+compactness gives
+$\int_{B_t(x)}\operatorname{Jac}_n(T|_P)^p\,dV=(1-o(1))A(t)$.
+Now \eqref{gc:eq:cutoff} and the same integration give
+$\theta(x)\ge\omega_n$. On $G$ use the relative interiors of the
+individual simplices. Interior stationary monotonicity gives upper
+semicontinuity of density by comparison at fixed continuity radii.
+
+At a flat face add the reflected measure, canceling the normal force.
+At a spherical face use unit sphere coordinates and add the image
+by inversion $I(x)=x/|x|^2$, $DI=\rho O$, $\rho=|x|^{-2}$,
+with planes $OPO^T$ and weight $\rho^n$ in an invariant annulus.
+Apply \eqref{gc:eq:variation} to $Y+\rho^n(DI)^{-1}Y\circ I$ there.
+The radial components cancel at the sphere. The main derivative
+of the second field gives $\rho^n(OPO^T):DY(I(x))$, and the remaining
+terms are bounded by $C|Y(I(x))|$. Thus the doubled first variation
+is bounded by a constant times doubled mass. The same radial test
+with this constant gives upper semicontinuity of doubled density.
+At a face center its value is twice the original by
+$|I(x)-y|=|x-y|/|x|$ for $|y|=1$ and squeezing radii by
+$1+O(t)$. Apply the dense bound to conclude.
+\end{proof}
+
+\begin{lemma}\label{gc:lem:pole}
+In the unit ball suppose \eqref{gc:eq:variation} holds with
+nonnegative radial force on the sphere and positive total mass.
+If the density is at least $\omega_n/2$ and finite at each point
+of the force support, then $\mu(B^d)\ge\omega_n$.
+Equality forces ordinary volume on a single equatorial disk.
+\end{lemma}
+\begin{proof}
+The force is nonzero by testing with position, balanced by constant
+tests and supported on the mass support by testing locally with
+position times cutoffs. At any point $y$ of its support the ball
+field of Brendle~\cite{Brendle2012} used in
+Theorem~\ref{ch:thm:cap-convexity} is tangent to the sphere with
+\[
+ P:DW\le n/2-n|P^\perp(x-y)|^2/|x-y|^{n+2}.
+\]
+Indeed each additional exterior charge has nonpositive plane trace.
+The spherical pole cutoff of Theorem~\ref{gc:thm:axis} gives
+$n\mu(B^d)/2\ge n\theta(y)$. In equality $P(x-y)=x-y$ almost
+everywhere by Fatou. Intersect over a countable dense set of such
+$y$ and use balance. Then $Px=x$ and $P$ contains the span $L$ of
+the force support almost everywhere. Test with $\Pi_{L^\perp}x$.
+The nonnegative trace integrates to zero, so $P=L$ almost everywhere.
+There is no sphere mass by testing with $(1-|x|^2)x$ times cutoffs
+shrinking to the sphere. Interior stationarity in the fixed plane
+then gives constant multiplicity, fixed by the mass.
+\end{proof}
+
+Thus \eqref{gc:eq:variation}--\eqref{gc:eq:cutoff} with mass
+$C_n(B^d)$ imply equality of that capacity with $\omega_n$.
+For a hemisphere add the reflected copy across the central plane,
+counting multiplicity. Every active wall component cancels, including
+at the rim. The doubled measure has the dense lower bound by the
+original dense set. Interior monotonicity and inversion as above give
+the required half bound on the sphere, so the original capacity
+equals $\omega_n/2$ if the original mass is the capacity.
+
+\subsection{Lower density through edges and limits}\label{gc:sec:closure}
+
+\begin{lemma}\label{gc:lem:weak}
+A common lower $n$-density bound $b>0$ almost everywhere for mass
+passes to weak limits of plane measures on a common compact set
+with uniformly bounded total first variation. The conclusion also
+holds locally under local bounds.
+\end{lemma}
+\begin{proof}
+Let $\lambda_j$ dominate the first variation and have mass at most
+$L$. Remove centers with $\lambda_j(B_r)>H\mu_j(B_r)$ for some
+$0<r<1$ and the exceptional null set. Removed mass is at most
+$C_d L/H$. Indeed exhaust rational radii, which suffice by continuity
+from below. For a finite list choose bad balls in decreasing radius,
+each time covering still uncovered centers. Finitely many suffice
+by separation. At a common point the directions to distinct centers
+subtend at least $\pi/3$, since the centers are separated by at
+least the larger radius. This gives bounded overlap and the estimate.
+At retained centers radial monotonicity gives
+$\mu_j(B_r)\ge b e^{-Hr}r^n$.
+Any weak limit of the retained restrictions is dominated by $\mu$
+and misses at most $C_dL/H$ mass. At each of its support points
+the ball bound holds for $\mu$ by approximating with retained centers,
+using slightly enlarged closed balls and then increasing open radii
+from below. Let $H\to\infty$. Locally work on smaller balls with
+test radii below the distance to the outer boundary.
+\end{proof}
+
+\paragraph{Growth near intersections.}
+For a fixed polytope satisfying \eqref{gc:eq:variation} with the
+dense bound of Lemma~\ref{gc:lem:dense}, let $\delta(x)$ be distance
+to the relative boundary of the face whose relative interior contains
+$x$, infinite at a vertex. Include the body itself as a face.
+Up to $\min(r_0,c\delta(x))$ only facets containing the face meet
+$B_r(x)$ for uniform positive $r_0,c$. Indeed each nonactive
+inequality has constant positive slack or slack at least the
+restricted gradient norm times $\delta(x)$. Thus the force pairs
+to zero with displacement from $x$ there, giving ordinary radial
+monotonicity. For a fixed spherical cap use the three strata given
+by the open interior, open faces and rim. At a rim center $x$ use
+the field
+\[
+ z-x-|z-x|^2(z-p)/(2c_0),\qquad B_{c_0}(p)\subset K .
+\]
+Its pairing with each generating normal is nonpositive, since
+$(z-x)\cdot v$ for a generating normal is at most $|z-x|^2/2$
+and $(z-p)\cdot v\ge c_0$. This also works on a single smooth face
+at radii missing the other face. Radial testing gives
+$(n-Cr)A(r)\le(r+Cr^2)A'(r)$, hence monotonicity with a factor
+$e^{C'r}$. The admissible radius is uniformly bounded below on
+the rim, and on each open face is at least a fixed multiple of
+distance to the rim near it by transversality.
+
+In both settings density exists and is upper semicontinuous on each
+stratum. For all support centers and sufficiently small radii,
+\begin{equation}\label{gc:eq:growth}
+ c_1r^n\le\mu(B_r(x))\le C r^n,\qquad \lambda(B_r(x))\le C r^{n-1}.
+\end{equation}
+For the upper bound proceed by increasing stratum dimension,
+starting at vertices or the rim. At radii at least $c\delta$
+compare with a nearest point of a lower stratum at radius at most
+$(1+1/c)r$. Propagate down by monotonicity. This upper bound holds
+also outside the support. For the lower bound start at a dense good
+point within $r/4$, with arbitrarily small ball ratio at least
+$\omega_n/2$. Enlarge by monotonicity toward scale
+$h=r/[4(1+1/c)]$ until reaching that scale or the admissible radius.
+If still below $h$ move to a nearest lower stratum and increase the
+radius by the distance moved, losing at most a factor $(1+1/c)^n$
+in ratio each time. After at most $d$ moves the radius is between
+$h$ and $(1+1/c)h$ and bounds the total displacement. Exponential
+factors remain bounded. This proves the lower bound. The force
+bound follows by testing with $z-p$ times a cutoff on the doubled
+ball since $(z-p)\cdot v\ge c_0$. This also gives
+$\operatorname{supp}\lambda\subset\operatorname{supp}\mu$.
+
+\paragraph{Full density almost everywhere on a polytope.}
+We prove the bound $\omega_n$ by descending face dimension. If the
+support lies locally in the stratum use upper semicontinuity and the
+dense bound. Otherwise take $y$ in the relative interior of a face
+with direction space $E$, at which the restriction of $\mu$ to
+the stratum has relative density one. This covers almost every mass
+point of that stratum. Translate $y$ to zero. Locally the body is a
+cone with lineality $E$. Put $Q=\Pi_{E^\perp}$. By
+\eqref{gc:eq:growth} the mass off $E$ in $B_r$ is $o(r^n)$ and the
+maximum support height $|Qx|$ there is $o(r)$, since a higher point
+would give a disjoint ball of comparable mass off $E$ in $B_{2r}$.
+
+For integers $j\to\infty$ choose $r_j\downarrow0$ with heights at
+most $r_j/(100j^2)$ in $B_{r_j}$. Start at a positive-height support
+point in the quarter ball and, while possible, move from height $H$
+to a point within $2jH$ of height greater than $(1+1/j)H$.
+Geometric increase bounds total movement by $2j(j+1)$ times the
+largest previous height. The procedure thus terminates in the ball.
+At the last point $x_j$ of height $H_j$ dilate by $H_j^{-1}$ about
+$(I-Q)x_j$, scaling mass by $H_j^{-n}$ and force by $H_j^{1-n}$.
+A locally weak limit exists by \eqref{gc:eq:growth}, satisfies
+\eqref{gc:eq:variation} in the cone and has marginal $\rho$ supported
+in $|Qx|\le1$. Along a subsequence $Qx_j/H_j\to a$ with
+$a\in E^\perp$, $|a|=1$, and for every $R>0$
+\[
+ \rho(B_R(a))\ge c_1 R^n,\qquad \rho(B_R(0))\le\theta(y)R^n .
+\]
+For the second bound use monotonicity at the recentered points up
+to a fixed small continuity radius at $y$, then decrease that radius
+to zero. The first uses slightly smaller closed balls and the growth
+bound. Off $E$, Lemma~\ref{gc:lem:weak} and the induction hypothesis
+give lower density $\omega_n$ at almost every mass point of $\rho$,
+since the neighboring strata there have larger dimension.
+
+Put $L=a+E$. For $h<1$ sufficiently close to one and
+$w\in L$, the function
+\[
+ R^{-n}\int_{B_R(w)}\psi_h\,d\rho,\qquad
+ \psi_h(x)=(a\cdot x-h)_+/(1-h)
+\]
+is nondecreasing. Indeed on the support with $a\cdot x>h$ we have
+$|Qx-a|^2\le2(1-a\cdot x)$, so all active facets contain $L$.
+The limiting force lies on the mass support by testing locally with
+the negative of an interior cone vector. Thus both $x-w$ and $a$
+pair to zero with the force wherever the test is active.
+Test with $\psi_h(x)(x-w)\eta(|x-w|)$ for a decreasing nonnegative
+radial cutoff. The extra derivative contribution is nonnegative,
+since testing with $D\psi_h$ times the primitive
+$\int_{|x-w|}^\infty t\eta(t)\,dt$ identifies it with the integral
+of that primitive times $P:D^2\psi_h\ge0$. Use smooth convex
+approximations vanishing up to $h$. Radial monotonicity follows.
+At $w=a$ the weighted ratio is at least $c_1$ by continuity at the
+center. As $h\uparrow1$ the weights tend on the support to the
+indicator of $L$, giving $\rho(L\cap B_R(a))\ge c_1 R^n$.
+Choose a point of $L$ with lower density $\omega_n$, possible since
+$L$ misses $E$. Applying the same test there gives
+$\rho(B_R(w))\ge\omega_n R^n$. Comparison with $B_{R+|w|}(0)$
+as $R\to\infty$ gives $\theta(y)\ge\omega_n$.
+
+\paragraph{Half density almost everywhere on a cap.}
+At almost every rim point for mass the restriction to the rim has
+relative density one. The same argument applies with $E$ the tangent
+space to the rim, height the distance to the rim and centers the
+nearest rim points. Indeed \eqref{gc:eq:growth} again gives
+$o(r)$ maximum height, and the scaled rim and faces converge on
+compact sets to $E$ and the faces of a wedge. The resulting unit
+height point $a$ has lower density $\omega_n/2$. To see this,
+away from the limiting edge use interior monotonicity or the doubled
+measures at the single nearby face. The scaled inversion becomes
+reflection, with first variation bounded by $O(H_j)$ times doubled
+mass locally. At the approximating centers doubled density is at
+least $\omega_n$ by Lemma~\ref{gc:lem:dense}. Pass the ball bounds
+to the limit, then halve on the wall.
+Apply the convex weight test directly at $a$. Only faces containing
+$a+E$ can be active for $a\cdot x>h$ close to one, as before.
+Since $\psi_h\le1$ on the support this gives
+$\rho(B_R(a))\ge(\omega_n/2)R^n$, and the same upper comparison
+proves the half bound at $y$. This assertion concerns mass and
+does not require every rim point to have half density.
+
+\begin{corollary}\label{gc:cor:closure}
+Suppose \eqref{gc:eq:variation}--\eqref{gc:eq:cutoff} hold with
+mass $C_n(K)$ for each of a sequence of polytopes tending to the
+unit ball in fixed dimension. Then $C_n(B^d)=\omega_n$.
+If instead the bodies are caps $K_{s_j}$, $-1<s_j\le1$,
+with $s_j\to a\in\{0,1\}$,
+then $C_n(K_s)=V_n(s)$ for all $-1<s\le a$.
+\end{corollary}
+\begin{proof}
+A common interior ball gives uniformly bounded force by
+\eqref{gc:eq:variation} applied to displacement from its center.
+Take weak limits. The mass is the limiting capacity by continuity
+and the force remains supporting by convergence of support functions.
+By Lemma~\ref{gc:lem:weak} the mass has lower density almost everywhere
+at least $\omega_n$ for polytopes and $\omega_n/2$ for caps.
+Interior support points have density at least $\omega_n$ also in
+the cap case by passing interior monotonicity at converging centers.
+For $a=0$ add the reflected copy. At the rim supporting directions
+are nonnegative combinations of the radius and the wall normal,
+so the wall force cancels. The doubled measure has full interior
+lower density also on the open wall, by doubling the almost everywhere
+half bound there and using interior upper semicontinuity.
+At $a=1$ or for polytopes simply use the limit. In each case inversion
+gives the spherical half bound by upper semicontinuity, using the
+interior bound and the almost everywhere half bound on the sphere.
+Apply Lemma~\ref{gc:lem:pole}. This proves equality for the limiting
+ball or hemisphere by the axial plane upper bound. Finally
+$V_n(s)-C_n(K_s)$ is nonnegative and nondecreasing in $s$ by the cut
+inequality and the same axial test on each intervening slab.
+\end{proof}
+
+\subsection{Triangulated bases and the number of terminals}\label{gc:sec:terminals}
+A terminal is a marked leaf with a nonzero external load.
+The following result distinguishes preservation of the supremum
+from preservation of the limiting first moment.
+
+\begin{theorem}\label{gc:thm:terminals}
+Let $D$ be an $n$-polytope with interior, $n\ge3$, and
+$K=D\times[-R,R]^m$ for $R$ sufficiently large. Allow $m=0$.
+There is an exact finite simplex minimizer satisfying the limiting
+first moment as a constant sequence. Every minimizing simplex
+sequence with this moment and at most $B$ terminals gives coverings
+of the facets of $D$ by at most $B$ closed $(n-1)$-simplices in
+total with disjoint relative interiors on each facet.
+Such a sequence with at most one outward normal load per facet of
+$K$ exists exactly when every facet of $D$ is a simplex.
+For the three-dimensional cube the minimum terminal count is twelve.
+\end{theorem}
+
+\begin{proof}
+Choose $R$ so Theorem~\ref{gc:thm:thick} applies also at $R/2$ after
+a common translation and dilation. Both capacities equal $|D|$,
+which also holds in full dimension. Write $P_0$ for the base plane
+and $N$ for its orthogonal complement. Along the sequence with
+$R_K=nM$ and $M\to|D|$, testing the smaller box gives
+\[
+ nM-(R/2)\sum_\ell|\Pi_N f_\ell|_1
+       \ge n |D|^{1/n}M^{(n-1)/n}.
+\]
+Thus the limiting force directions all lie in the base plane.
+In \eqref{gc:eq:variation} test with $\Pi_N x$ to obtain
+$P=P_0$ almost everywhere. The force lies over $\partial D$.
+Over the open base, tests in base directions multiplied by any
+smooth function of the transverse variable show
+$\mu=dx\,d\sigma(y)$ by vanishing distributional derivatives.
+No mass lies over a base facet of normal $v$ and level $h$.
+Indeed test with $v(v\cdot x-h)\chi((v\cdot x-h)/\epsilon)$,
+$\chi$ smooth compactly supported and one near zero.
+The field tends uniformly to zero with bounded derivatives and
+its trace on $P_0$ tends to the facet indicator.
+Thus $\sigma$ is a probability. At a point $(x,y)$ over the open
+base the density is $\omega_n\sigma(\{y\})$ by integration of
+horizontal disks. The dense set in Lemma~\ref{gc:lem:dense}
+gives one point with density at least $\omega_n$. Hence $\sigma$
+is a single unit atom at some $y_0$.
+
+The limiting force is ordinary oriented facet area on
+$\partial D\times\{y_0\}$ by the divergence theorem.
+There is only one possible base normal on relative facet interiors,
+and supporting unit normals cannot cancel on lower strata because
+their pairing with displacement from a fixed interior point is
+uniformly positive. Before the redistribution of the terminal
+measure there are at most $B$ atoms by compactness. Each either
+persists or becomes area on one simplex facet with unchanged direction.
+The final measure has no atoms, so all have been redistributed.
+Positivity and density one imply the claimed coverings, with a
+different direction required for every distinct base facet.
+
+For attainment give the vertices of $D$ generic heights. The lower
+convex hull interpolates a convex piecewise affine function whose
+maximal affine cells are simplices, since finitely many linear
+conditions exclude $n+2$ coplanar lifts above a spanning set.
+Put a site at the gradient of each cell. Across a common facet the
+gradient jump is perpendicular to the facet by continuity and strictly
+outward by convexity and maximality. Set conductance equal to facet
+area divided by jump length. At each boundary simplex facet attach
+a marked leaf one unit outward with conductance the facet area and
+load the outward area vector. Balance follows from the divergence
+theorem. The graph is connected by generic segments crossing only
+facet interiors. Its mass is $|D|$, cost $n|D|$, and all its positive
+sites have finite local factors. No simplex facet of $D$ can be
+subdivided since no vertices were added.
+
+For $[-1,1]^n$ use the $n!$ simplices given by ordering the coordinates.
+Take site coordinates in each order equal to a fixed strictly increasing
+tuple. The adjacent swaps give exactly the required outward directions,
+with two exterior terminals per simplex. For $n=3$ this realizes twelve,
+and the six squares require two triangles each. The single load per
+facet construction for the unrestricted supremum therefore cannot
+in general supply the limiting first moment.
+\end{proof}
+
+\subsection{From graph capacity to the scalar inequality}
+\label{gc:sec:transfer}
+
+\begin{proposition}\label{gc:prop:transfer}
+For any smooth compact immersed $\Sigma^n$ in $\mathbb R^d$, $n\ge2$,
+with smooth boundary possibly empty and smooth $f\ge0$, one has
+\[
+ n C_n(B^d)^{1/n}\left(\int_\Sigma f^q\,d\mu\right)^{1/q}
+ \le \int_\Sigma |\nabla^\Sigma f+fH|\,d\mu
+          +\int_{\partial\Sigma} f\,d\sigma,\qquad q=\frac n{n-1}.
+\]
+In particular $C_n(B^d)=\omega_n$ implies \eqref{ip:eq:mss}.
+This is a sufficient condition. We claim no converse.
+\end{proposition}
+\begin{proof}
+Take $f>0$ and work componentwise in the induced metric.
+Use the Voronoi construction in the proof of
+Theorem~\ref{tl:thm:surface-tree}, with cubical coordinate lattices
+of mesh $\varepsilon$ in dimension $n$. Use distances on a smooth
+extension and clip cells $\Omega_i$ to the parameter manifold.
+Separation, covering and the generic tie argument are unchanged.
+There are $O(\varepsilon^{-n})$ sites of uniformly bounded degree,
+of which $O(\varepsilon^{1-n})$ meet the exceptional strip of
+width $O(\varepsilon)$ along the chart seams and boundary.
+For sites $x_i,x_j$ sharing a face $F_{ij}$ of positive area set
+\[
+ X_i=X(x_i),\quad c_{ij}=\frac{1}{d(x_i,x_j)}\int_{F_{ij}} f\,dS,
+ \quad w_{ij}=c_{ij}(X_j-X_i),\quad b_i=-\sum_j w_{ij}.
+\]
+Here $b_i$ is the external load. In normal coordinates $z$ at the
+intrinsic midpoint let $v$ point along the geodesic from $i$ to $j$
+and let $\eta$ be the outward conormal of $\Omega_i$ on the face.
+As in \eqref{tl:eq:voronoi-flux}, the bisector has slope
+$O(\varepsilon^2)$ over $v^\perp$ and the face has area
+$O(\varepsilon^{n-1})$. The midpoint expansion gives
+\[
+ \int_{F_{ij}} f\,\partial_\eta X\,dS-w_{ij}
+ =f(0)D^2X(0)\left[\int_{F_{ij}}z\,dS,v\right]+O(\varepsilon^{n+1}).
+\]
+The error is always $O(\varepsilon^n)$. At ordinary sites it is
+uniformly $o(\varepsilon^n)$. Indeed after rescaling and taking
+a subsequence the local sites converge to a translated lattice
+in orthonormal coordinates, with only boundedly many neighbors
+to compare. Face indicators on the limiting bisector converge
+almost everywhere since the other ties lie in finitely many
+proper hyperplanes there. Reflection about the midpoint preserves
+the lattice and interchanges the pair, so the limiting face has
+zero first moment. Dominated convergence gives the improvement,
+including faces of vanishing rescaled area.
+Summation and the divergence theorem now yield
+\[
+ \sum_i |b_i|\le
+ \int_\Sigma |\operatorname{div}_\Sigma(f\nabla^\Sigma X)|\,d\mu+
+ \int_{\partial\Sigma}f|\partial_\nu X|\,d\sigma+o(1).
+\]
+The divergence is $dX(\nabla^\Sigma f)+fH$ and $|\partial_\nu X|=1$.
+
+At each ordinary site choose $P_i=dX(T_{x_i}\Sigma)$.
+Under the isometric identification with the tangent space, the
+projected list divided by $\varepsilon^{n-1}$ converges along the
+same subsequences to the facet area vectors of the limiting lattice
+Voronoi cell multiplied by the limiting weight. The rescaled closing
+load tends to zero by balance of those vectors. The cell volumes
+divided by $\varepsilon^n$ converge to the lattice cell volume by
+the same finite comparisons. Continuity of the list volume in
+Subsection~\ref{gc:sec:networks} and homogeneity of degree $q$ give
+$V_i=f(x_i)^q\mu(\Omega_i)+o(\varepsilon^n)$ uniformly there.
+Exceptional cells have total volume $O(\varepsilon)$ and contribute
+nonnegative graph volume. Thus $\liminf M\ge\int_\Sigma f^q\,d\mu$.
+Apply the defining capacity bound and pass to the limit. Finally
+replace any nonnegative $f$ by $f+\delta$ and send $\delta\downarrow0$.
+\end{proof}

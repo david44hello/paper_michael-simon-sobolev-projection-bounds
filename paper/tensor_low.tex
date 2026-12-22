@@ -1,0 +1,271 @@
+\section{Sharp Tensor Inequalities in Dimension \texorpdfstring{$n=2$}{n=2} and Codimension \texorpdfstring{$m \le 4$}{m <= 4}, and Equality Rigidity}
+\label{tl:sec:tensor-n2-m4}
+
+This section establishes two sharp, all-rank tensor generalizations of the Michael--Simon--Sobolev inequality together with a complete characterization of equality for nonnegative smooth weights (allowing zeros on the interior and boundary):
+\begin{enumerate}
+  \item \textbf{Dimension $n=2$, arbitrary codimension} (Theorem~\ref{tl:thm:surface-tree}): a sharp tensor inequality for smooth maps $X \colon U \to \mathbb{R}^d$ from any compact smooth surface (possibly nonorientable, disconnected, with smooth boundary, and allowing rank loss) via random spanning-tree projection of graph currents and positive-conductance Voronoi nets.
+  \item \textbf{Arbitrary dimension $n \ge 2$, codimension $m \le 4$} (Theorem~\ref{tl:thm:codim4-tensor}): a sharp coefficient inequality for $H^1$ maps $X \colon U \to \mathbb{R}^{n+4}$ with measurable uniformly elliptic symmetric tensor densities $A$ and $L^1$ force densities, allowing rank loss and requiring no immersion, injectivity, or orientation hypotheses. This tensor form directly supplies the input to our Haar-projection Michael--Simon--Sobolev inequalities in arbitrary $(n,m)$ (Section~\ref{ip:sec:haar-projection}).
+  \item \textbf{Equality rigidity including zeros of the weight} (Theorem~\ref{tl:thm:equality-zeros}): whenever the sharp tensor inequality holds for smooth positive pairs in dimension $n \ge 2$ and target dimension $d$, equality in the Michael--Simon--Sobolev inequality for a smooth nonnegative weight $f \ge 0$ (not identically zero, possibly vanishing on the interior or boundary) characterizes embedded flat round $n$-balls with constant positive weight.
+\end{enumerate}
+
+\paragraph{Relation to prior art.}
+For immersions into $\mathbb{R}^{n+m}$, the sharp Michael--Simon--Sobolev inequality was proved for $m \le 2$ by Brendle~\cite{Brendle2021} and extended to $m \le 4$ by Han and Xu~\cite{HanXu2026} (\texttt{arXiv:2608.27248}, August 2026), whose contact construction holds in all codimensions while their sharp fiber estimate terminates at $m=4$. For $n=2$ in every codimension, Li, Wu, and Zhou~\cite{LiWuZhou2026} (\texttt{arXiv:2612.22244}, December 14, 2026) proved the sharp minimal-surface inequality $4\pi A \le L^2$ and the unweighted curvature inequality $2\sqrt{\pi A} \le L + \int_\Sigma |H|\,d\mu$ on immersed surfaces in arbitrary codimension, as well as the combined square-root gradient--mean-curvature Sobolev inequality for orientable surfaces.
+Our contributions here go beyond both references in three concrete respects: Theorem~\ref{tl:thm:surface-tree} yields the full symmetric positive tensor inequality for $n=2$ in every codimension without orientability or immersion assumptions by an elementary discrete spanning-tree method; Theorem~\ref{tl:thm:codim4-tensor} adapts the contact method of~\cite{HanXu2026} and the four-dimensional radial estimate of Section~\ref{gc:sec:inverse-profiles} to arbitrary measurable uniformly elliptic tensor coefficients $A$ and non-immersed $H^1$ maps (crucial for orthogonal projections $\Pi \circ X$ that lose rank); and Theorem~\ref{tl:thm:equality-zeros} settles equality for nonnegative smooth weights $f \ge 0$ with arbitrary zero sets (including boundary zeros) conditional only on the sharp tensor inequality, hence unconditionally for $n=2$ in every codimension and for $n \ge 3$ with $m \le 4$. The open case $n \ge 3$, $m \ge 5$ remains unresolved.
+
+\subsection{The sharp surface tensor inequality by spanning trees}
+\label{tl:subsec:surface-tree}
+
+Let $U$ be a compact smooth $2$-manifold, possibly nonorientable, disconnected, or with smooth boundary $\partial U$. Let $h$ be a smooth Riemannian metric on $U$, $a \in C^\infty(U)$ a smooth positive function, and $X \colon U \to \mathbb{R}^d$ ($d \ge 2$) a smooth map. Define the total force
+\[
+  R := \int_U \bigl|\operatorname{div}_h(a \nabla_h X)\bigr|\,d\operatorname{vol}_h
+       + \int_{\partial U} a \bigl|\partial_\nu X\bigr|\,ds_h,
+\]
+where $\nu$ is the outward $h$-unit conormal along $\partial U$, and let $\operatorname{Jac}_h X := |dX(e_1) \wedge dX(e_2)|$ be the Euclidean norm of the bivector formed by the derivatives of $X$ in any $h$-orthonormal frame $\{e_1,e_2\}$.
+
+\begin{theorem}[Sharp all-codimension surface tensor inequality]
+\label{tl:thm:surface-tree}
+For every compact smooth surface $U$, smooth metric $h$, smooth $a>0$, smooth map $X \colon U \to \mathbb{R}^d$, and every finite $d \ge 2$,
+\begin{equation}
+\label{tl:eq:surface-tensor}
+  4\pi \int_U a^2 \operatorname{Jac}_h X\,d\operatorname{vol}_h \le R^2.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Equivalence with the full tensor and Michael--Simon--Sobolev forms]
+Taking $h$ to be the induced metric of an immersion $X$ and approximating any smooth $a \ge 0$ from above by $a + \varepsilon$ yields the sharp $n=2$ Michael--Simon--Sobolev inequality with the combined integrand $|\nabla a + a H| = \sqrt{|\nabla a|^2 + a^2 |H|^2}$ in every codimension, including nonorientable surfaces. Conversely, any smooth symmetric positive-definite tensor density $A$ on $U$ can be written as $A = a h^{-1}\,d\operatorname{vol}_h$ (relative to a smooth reference metric, set $a := \sqrt{\det A}$ in reference orthonormal frames and $h := a A^{-1}$, so $d\operatorname{vol}_h$ agrees with the reference volume and the left-hand side of~\eqref{tl:eq:surface-tensor} equals $4\pi \int_U \operatorname{Jac}(DX\,A)$). Equality in the immersed Michael--Simon--Sobolev case is classified by Theorem~\ref{tl:thm:equality-zeros}. For general $(h,a,X)$, equality is strictly wider: e.g., $X(x_1,x_2) = (s x_1, x_2)$ on the unit disk with $A = \operatorname{diag}(s^{-1},1)$ has $DX\,A = I$ and attains equality in~\eqref{tl:eq:surface-tensor} while $X(U)$ is an ellipse.
+\end{remark}
+
+The proof of Theorem~\ref{tl:thm:surface-tree} combines a discrete polygon-area inequality on arbitrary resistor networks (Lemma~\ref{tl:lem:discrete-tree}) with a consistent family of positive-conductance Voronoi discretizations.
+
+\begin{lemma}[Discrete bivector inequality on finite graphs]
+\label{tl:lem:discrete-tree}
+Let $G=(V,E)$ be a finite graph with vertex vectors $X_i \in \mathbb{R}^d$ and positive edge conductances $c_{ij} = c_{ji} > 0$. Set $w_{ij} := c_{ij}(X_j - X_i)$ and $f_i := -\sum_{j \sim i} w_{ij}$. At each vertex $i$, choose an arbitrary cyclic order (independently across vertices) of the outgoing currents $\{w_{ij}\}_{j\sim i}$ together with the closing force $f_i$; denote this ordered list by $u_1,\dots,u_k$ (so $\sum_{p=1}^k u_p = 0$) and form its oriented area bivector
+\[
+  B_i := \frac{1}{2} \sum_{1 \le p < q \le k} u_p \wedge u_q \in \Lambda^2 \mathbb{R}^d.
+\]
+Then
+\begin{equation}
+\label{tl:eq:discrete-bivector}
+  4\pi \sum_{i \in V} |B_i| \le \biggl(\sum_{i \in V} |f_i|\biggr)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because the right-hand side is superadditive over connected components, we may assume $G$ is connected.
+
+\emph{Step 1: Random spanning-tree projection preserving exterior products.}
+Orient each edge of $G$ once, let $W \in \mathbb{R}^{|E| \times d}$ have one row per oriented current $w_e$, let $R_e := \operatorname{diag}(c_e^{-1})$ be the diagonal matrix of edge resistances, and let $D \in \mathbb{R}^{|E| \times g}$ have columns forming a basis of the cycle space (the kernel of the signed vertex-edge incidence matrix), where $g = |E| - |V| + 1$. Because $R_e W$ consists of differences $X_j - X_i$, it is orthogonal to every cycle:
+\[
+  D^{\mathsf{T}} R_e W = 0.
+\]
+If $g=0$, $G$ is already a tree. Otherwise, sample a $g$-element subset $I \subset E$ with probability proportional to $(\det D_I)^2 \prod_{e \in I} (R_e)_{ee}$; by the Cauchy--Binet formula the normalizing sum is $\det(D^{\mathsf{T}} R_e D) > 0$. For every $I$ with $\det D_I \ne 0$, set
+\[
+  U_I := -D_I^{-1} W_I \in \mathbb{R}^{g \times d}, \qquad W' := W + D U_I.
+\]
+Then $W'$ vanishes on $I$ and preserves all vertex sums $f_i$ (as the columns of $D$ are circulations). The complement $E \setminus I$ has $|V|-1$ edges and contains no cycle (a cycle supported in $E \setminus I$ would produce a nonzero null vector of $D_I$), so $E \setminus I$ is a spanning tree of $G$.
+
+We claim that every nonempty square minor of $U_I$ has expectation zero. Fix index lists $J \subset \{1,\dots,g\}$ and $K \subset \{1,\dots,d\}$ of equal length $r \ge 1$ (in increasing order). Let $D' \in \mathbb{R}^{|E| \times g}$ be obtained from $D$ by replacing columns $J$ with columns $K$ of $-W$ in the given order. By Cramer's rule / multilinearity of the determinant, whenever $\det D_I \ne 0$,
+\[
+  \det(D'_I) = \det(D_I) \det\bigl((U_I)_{J,K}\bigr).
+\]
+Multiply by $\det(D_I) \prod_{e \in I} (R_e)_{ee}$ and sum over all $g$-subsets $I \subset E$ (singular $D_I$ contribute zero). By Cauchy--Binet this sum equals $\det(D^{\mathsf{T}} R_e D')$, which vanishes because the replaced columns of $D^{\mathsf{T}} R_e D'$ are columns of $-D^{\mathsf{T}} R_e W = 0$. Dividing by $\det(D^{\mathsf{T}} R_e D) > 0$ gives $\mathbb{E}[\det((U_I)_{J,K})] = 0$.
+
+Consequently, for every vertex $i$, the bivector $B'_i$ computed from $W'$ and the unchanged forces $f_i$ in the original cyclic order satisfies $\mathbb{E}[B'_i] = B_i$: terms linear in $U_I$ have mean zero ($r=1$), and each coordinate of the wedge of two rows of $D U_I$ is a linear combination of $2\times 2$ minors of $U_I$ ($r=2$). By Jensen's inequality, $\sum_i |B_i| \le \mathbb{E}[\sum_i |B'_i|]$, reducing~\eqref{tl:eq:discrete-bivector} to the tree case (after deleting zero-current edges).
+
+\emph{Step 2: Flattening a tree of polygons.}
+Assume $G$ is a tree. At each vertex $i$, triangulate the closed polygon $u_1,\dots,u_k$ (padding with zero boundary edges to at least three slots if $k<3$) by a fan from its first vertex, interpreted as a formal list of Euclidean triangles without requiring planarity or simplicity. Telescoping shows that the triangle bivectors sum to $B_i$, so $|B_i|$ is at most the sum of the ordinary Euclidean areas of the triangles in the fan.
+
+Matching opposite currents $w_{ij} = -w_{ji}$ glues neighboring polygons along their shared edge slots; since both the fan triangulations and $G$ have tree dual graphs, the resulting combinatorial $2$-complex is a triangulated disk built by successive single-edge attachments. Develop it into $\mathbb{R}^2$ sequentially along the tree: each child triangle is placed rigidly on the opposite side of its attachment edge from its parent with reversed orientation on the shared edge and nonnegative signed area (if an attachment edge has zero length, the remaining two equal sides may be placed in any direction with zero area). No further vertex identifications are imposed, and self-overlap is permitted.
+
+In $\mathbb{R}^2$, all interior shared edges cancel in the signed line integral around the boundary, so the remaining closed planar polygonal walk $\gamma$ has total length $\ell = \sum_i |f_i|$ and signed enclosed area $A(\gamma)$ equal to the sum of the nonnegative triangle areas, hence $A(\gamma) \ge \sum_i |B_i|$. Parameterizing $\gamma$ at constant speed on $[0,1]$, subtracting its mean, and applying Cauchy--Schwarz and Wirtinger's inequality yields $4\pi A(\gamma) \le \ell^2$, proving~\eqref{tl:eq:discrete-bivector}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tl:thm:surface-tree}]
+Extend $U$, $h$, $X$, and $a>0$ smoothly across $\partial U$ to a neighborhood in a boundaryless surface $\widetilde{U} \supset U$; all geodesic distances and midpoint expansions below use this extension while cells and integrals remain clipped to $U$.
+
+\emph{Step 1: Voronoi nets.}
+Cover $U$ by finitely many relatively compact coordinate rectangles in $\widetilde{U}$ and partition $U$ by giving priority to earlier rectangles. Let $\Gamma$ be the fixed finite union of smooth curves formed by $\partial U$ and the rectangle boundaries. For small $\varepsilon \to 0$, place square coordinate lattices of mesh $\varepsilon$ inside each piece, discarding sites within a fixed sufficiently large multiple of $\varepsilon$ of $\Gamma$; in the remaining $O(\varepsilon)$-strip around $\Gamma$, add a maximal separated net of sites at a smaller fixed separation constant $c\varepsilon$. Move all sites by less than $\varepsilon^3$ into $\operatorname{int}(U)$ and apply a generic perturbation within $\varepsilon^3$. By compactness, distinct sites have distance $\ge c\varepsilon$, every point of $U$ lies within $C\varepsilon$ of a site, every Voronoi cell $\Omega_i \subset U$ lies in a ball of radius $C\varepsilon$, every site has uniformly boundedly many neighbors, and the total number of sites is $O(\varepsilon^{-2})$.
+
+For each finite tuple of distinct sites within a small injectivity radius, equalities of squared distances to the first site define a submersion in the site parameters (moving any other site toward the tested point varies only its own squared distance with nonzero derivative). By Sard's theorem (both on $\widetilde{U}$ and on $\partial U$), a generic $\varepsilon^3$-perturbation ensures all pairwise bisectors and multiple ties are transverse to each other and to $\partial U$; hence each $\Omega_i$ has piecewise smooth boundary (up to isolated corners) and multiple ties have zero length. Call a site \emph{exceptional} if it lies within a sufficiently large fixed multiple of $\varepsilon$ of $\Gamma$ so that every nonexceptional site and all sites within distance $3C\varepsilon$ of it belong to a single lattice chart and avoid $\partial U$. By the $O(\varepsilon)$-area bound on the strip and separation, there are $O(\varepsilon^{-1})$ exceptional sites.
+
+\emph{Step 2: Conductances and force consistency.}
+Whenever the common interior face $H_{ij} = \partial\Omega_i \cap \partial\Omega_j \cap U$ has positive length, put an edge with positive conductance
+\[
+  c_{ij} := \frac{1}{d_{ij}} \int_{H_{ij}} a\,ds_h, \qquad X_i := X(x_i),
+\]
+where $d_{ij} = \operatorname{dist}_h(x_i,x_j) \in [c\varepsilon, 2C\varepsilon]$. We claim that, with $\nu$ pointing outward from $\Omega_i$ across $H_{ij}$,
+\begin{equation}
+\label{tl:eq:voronoi-flux}
+  \sum_{i,j} \biggl| w_{ij} - \int_{H_{ij}} a\,\partial_\nu X\,ds_h \biggr| \longrightarrow 0 \qquad (\varepsilon \to 0).
+\end{equation}
+In normal coordinates at the geodesic midpoint of $x_i, x_j$, write the sites as $\pm \tfrac{1}{2} d_{ij} v$ ($|v|=1$). Because Christoffel symbols vanish at the midpoint, squared distance has no cubic correction there, so on an $O(\varepsilon)$-ball the difference of squared distances divided by $2d_{ij}$ is $v\cdot z + O(\varepsilon^3)$ with gradient $v + O(\varepsilon^2)$. Hence $H_{ij}$ is a graph over $v^\perp$ of slope $O(\varepsilon^2)$, length $O(\varepsilon)$, and unit conormal $v + O(\varepsilon^2)$. Symmetric Taylor expansion gives
+\[
+  \frac{X_j - X_i}{d_{ij}} = DX(0)v + O(\varepsilon^2), \qquad
+  \partial_\nu X(z) = DX(0)v + D^2 X(0)[z,v] + O(\varepsilon^2).
+\]
+Thus the flux error per face is always $O(\varepsilon^2)$, contributing $O(\varepsilon)$ summed over the $O(\varepsilon^{-1})$ exceptional sites. For nonexceptional sites we claim the uniform first-moment cancellation $\int_{H_{ij}} z\,ds_h = o(\varepsilon^2)$: along any subsequence in a single chart converging to a chart point and fixed lattice difference index, rescaling by $\varepsilon^{-1}$ sends the neighboring sites to a translated Bravais lattice in limiting orthonormal coordinates with midpoint $0$, and nearest-site comparisons are determined by uniformly finitely many neighbors. On the limiting bisector, closest-pair inequalities are strict except at finitely many endpoints/ties (or the limiting face has length zero), so face indicators converge a.e.\ and dominated convergence yields convergence of lengths and first moments. Reflection through $0$ preserves the Bravais lattice and swaps the pair, so the limiting face is centrally symmetric about $0$ and its first moment vanishes. Replacing $a(z)$ by $a(0)$ in the linear error costs $O(\varepsilon^3)$; summing over all $O(\varepsilon^{-2})$ nonexceptional faces proves~\eqref{tl:eq:voronoi-flux}. Applying the divergence theorem on each $\Omega_i$ and the triangle inequality yields
+\begin{equation}
+\label{tl:eq:voronoi-R}
+  \sum_i |f_i| \le \int_U |\operatorname{div}_h(a\nabla_h X)|\,d\operatorname{vol}_h + \int_{\partial U} a|\partial_\nu X|\,ds_h + o(1) = R + o(1).
+\end{equation}
+
+\emph{Step 3: Bivector consistency.}
+At each nonexceptional site $x_i$, order the faces cyclically by the directions to neighboring sites in a local orthonormal frame, and append $f_i$ (no global orientation consistency is needed). Rescaling by $\varepsilon^{-1}$ at $x_i$ sends $\Omega_i$ to a Euclidean lattice Voronoi polygon; the outgoing vectors $\varepsilon^{-1} w_{ij}$ converge to $a(x_i) DX(x_i)$ applied to the length-weighted outward normals of the polygon (disappearing faces yield zero, positive-length faces have distinct directions, and the limiting closing force vanishes). Rotating the length-weighted outward normals by $\pi/2$ yields the successive boundary edges of the polygon, so the limiting bivector has norm $a(x_i)^2 \operatorname{Jac}_h X(x_i)$ times the limiting polygon area (even where $DX(x_i)$ is rank deficient). Hence uniformly over nonexceptional sites,
+\[
+  |B_i| = a(x_i)^2 \operatorname{Jac}_h X(x_i) \operatorname{vol}_h(\Omega_i) + o(\varepsilon^2).
+\]
+Since the exceptional cells have total area $O(\varepsilon) \to 0$ and the remaining cell diameters tend to $0$, summing and combining with Lemma~\ref{tl:lem:discrete-tree} and~\eqref{tl:eq:voronoi-R} yields~\eqref{tl:eq:surface-tensor}.
+\end{proof}
+
+\subsection{Sharp coefficient inequality in codimension at most four}
+\label{tl:subsec:codim4-tensor}
+
+Let $U$ be a compact smooth $n$-manifold ($n \ge 2$), possibly with smooth boundary $\partial U$, equipped with a smooth positive reference metric and volume element $dx$. Set $q := n/(n-1)$. Let $A$ be a measurable symmetric tensor density on $U$ with positive finite ellipticity bounds ($c_0 I \preceq A \preceq C_0 I$ a.e.), let $X \in H^1(U, \mathbb{R}^{n+4})$, and let $F := DX\,A$. Suppose the distributional force $\nu$ defined by $\nu(Z) = \int_U F : DZ\,dx$ (including boundary flux) is represented by $L^1$ volume and boundary densities, with total variation norm $\|\nu\|_{\mathrm{TV}}$. Here $\operatorname{Jac} F := \sqrt{\det(F^{\mathsf{T}} F)}$ in reference orthonormal frames.
+
+\begin{theorem}[Sharp tensor inequality in codimension $m \le 4$]
+\label{tl:thm:codim4-tensor}
+Under the hypotheses above (with no immersion, injectivity, or orientation assumptions, and padding any target of dimension $\le n+4$ by zero coordinates),
+\begin{equation}
+\label{tl:eq:codim4-tensor}
+  n \omega_n^{1/n} \biggl( \int_U (\operatorname{Jac} F)^{1/(n-1)}\,dx \biggr)^{1/q} \le \|\nu\|_{\mathrm{TV}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First reduce to the case where $U$ is connected and $M := \int_U (\operatorname{Jac} F)^{1/(n-1)}\,dx > 0$: decomposing $U = \bigsqcup_k U_k$ into connected components with masses $M_k$ and forces $\nu_k$, skipping zero-mass components, and summing the componentwise bounds gives
+\[
+  n \omega_n^{1/n} \Bigl(\sum_k M_k\Bigr)^{1/q}
+  \le n \omega_n^{1/n} \sum_k M_k^{1/q}
+  \le \sum_k \|\nu_k\|_{\mathrm{TV}} = \|\nu\|_{\mathrm{TV}}
+\]
+by the $\ell^q$ triangle inequality (since $q = n/(n-1) > 1$). Assume henceforth that $U$ is connected and $M > 0$.
+
+\emph{Step 1: Smooth case with strict contact slack.}
+Assume first that $X$ and $A$ are smooth. Write $J := \operatorname{Jac} DX$ and $m := (J \det A)^{1/(n-1)} = (\operatorname{Jac} F)^{1/(n-1)}$. We may assume that the set of points $x \in U$ sharing their image $X(x)$ with another point $x' \ne x$ has $n$-dimensional measure zero: embed $U$ smoothly into $\mathbb{R}^N$ via $\iota$ and perturb $X \mapsto X + L \iota$ for arbitrarily small linear maps $L \in \mathbb{R}^{(n+4)\times N}$. For each fixed $x \in U$ and $x' \ne x$, the condition $L(\iota(x) - \iota(x')) = X(x') - X(x)$ imposes $n+4$ independent affine constraints on $L$; parametrizing $x'$ locally in a countable chart cover shows that the union over $x' \ne x$ has codimension at least $4$ and hence Lebesgue measure zero in $L$, so Fubini's theorem produces arbitrarily small $L$ with the null-preimage property, and~\eqref{tl:eq:codim4-tensor} passes to the limit $L \to 0$.
+
+Choose smooth functions $\rho > |\operatorname{div} F|$ on $U$ and $b > |F \nu_{\mathrm{out}}|$ on $\partial U$ converging uniformly to $|\operatorname{div} F|$ and $|F \nu_{\mathrm{out}}|$. Choose a smooth nonnegative $m_- \le m$ supported inside $\{J > 0\}$ with $\int_U m_-\,dx \to M$ (by multiplying $m$ by a smooth cutoff in $J^2$). Set
+\[
+  c := \frac{\int_U \rho\,dx + \int_{\partial U} b\,ds}{n \int_U m_-\,dx},
+\]
+and solve the compatible smooth Neumann problem
+\[
+  \operatorname{div}(A \nabla v) = n c m_- - \rho \quad \text{in } U, \qquad (A \nabla v)\cdot \nu_{\mathrm{out}} = b \quad \text{on } \partial U.
+\]
+For every $z \in \overline{B}^{n+4}$ (closed unit ball), the outward conormal derivative of $v - X\cdot z$ along $\partial U$ is $b - (F \nu_{\mathrm{out}})\cdot z > 0$, so every global minimum of $v - X\cdot z$ lies in $\operatorname{int}(U)$. At any such minimizer $x \in \operatorname{int}(U)$,
+\[
+  DX(x)^{\mathsf{T}} z = \nabla v(x), \qquad Q := \operatorname{Hess} v(x) - z \cdot \operatorname{Hess} X(x) \succeq 0,
+\]
+and
+\[
+  \operatorname{tr}(A Q) = \operatorname{div}(A \nabla v) - z \cdot \operatorname{div} F = n c m_- - \rho - z \cdot \operatorname{div} F < n c m_-.
+\]
+In particular $m_-(x) > 0$, hence $J(x) > 0$ strictly at every contact point (strict contact slack avoids all rank loss). By AM--GM on the positive semidefinite matrix $A^{1/2} Q A^{1/2}$,
+\[
+  0 \le \frac{\det Q}{J} \le \frac{(c m_-)^n}{J \det A} \le c^n m.
+\]
+For each $x \in \operatorname{int}(U)$ with $J(x) > 0$, let $C_x \subset \overline{B}^{n+4}$ be the set of $z$ for which $x$ is a global minimizer of $v - X\cdot z$; this is a compact convex set inside the affine $4$-plane $\{z \in \mathbb{R}^{n+4} : DX(x)^{\mathsf{T}} z = \nabla v(x)\}$. Differentiating $DX^{\mathsf{T}} z = \nabla v$ along $x$ gives $DX^{\mathsf{T}} D_x z = Q$, while fiber derivatives span an orthonormal normal $4$-frame, so the contact map $(x,z) \mapsto z$ has absolute Jacobian $\det Q / J$ relative to $dx \otimes d\mathcal{H}^4(z)$. For a.e.\ $z \in B^{n+4}$, the convex Lipschitz function $z \mapsto \max_x (X(x)\cdot z - v(x))$ is differentiable, so all global minimizers $x$ share the same value $X(x)$; by the null-preimage property and the area formula, the set of $z$ with multiple minimizers has measure zero. Hence for every $t \in (0,1)$,
+\begin{equation}
+\label{tl:eq:codim4-layer}
+  \omega_{n+4}\, t^{(n+4)/2} = \int_U \biggl( \int_{C_x \cap \{|z|^2 \le t\}} \frac{\det Q}{J}\,d\mathcal{H}^4(z) \biggr) dx.
+\end{equation}
+
+\emph{Step 2: Four-dimensional convex layer bound.}
+At fixed $x$ with $J(x)>0$, the function $z \mapsto (\det Q(x,z))^{1/n}$ is concave on $C_x$, so its superlevel sets $K_\lambda := \{z \in C_x : \det Q / J \ge \lambda\}$ ($\lambda > 0$) are compact convex subsets of an affine $4$-plane, empty for $\lambda > c^n m(x)$. For any nonempty compact convex $K$ in an affine $4$-plane, put $W(t) := \mathcal{H}^4(K \cap \{|z|^2 \le t\})$. We claim that in distributions on $(0,1)$,
+\[
+  W'' \le 2\omega_4\,dt.
+\]
+Indeed, let $z_0 \in K$ be the point closest to the origin. In each unit direction $\theta$ parallel to the $4$-plane, the feasible interval along $z_0 + r\theta \in K$ is $[0,R(\theta)]$, and nearest-point optimality gives $a := z_0 \cdot \theta \ge 0$ whenever $R(\theta)>0$. The condition $|z_0 + r\theta|^2 = |z_0|^2 + 2ar + r^2 \le t$ contributes $\frac{1}{4} r(t)^4$ per unit solid angle in $S^3$. Before saturation at $r = R(\theta)$,
+\[
+  \frac{d}{dt}\Bigl(\frac{r^4}{4}\Bigr) = \frac{r^3}{2(a+r)}, \qquad
+  \frac{d^2}{dt^2}\Bigl(\frac{r^4}{4}\Bigr) = \frac{1}{4}(3u^2 - u^3) \le \frac{1}{2} \qquad \Bigl(u := \frac{r}{a+r} \in [0,1]\Bigr),
+\]
+with vanishing first derivative at onset $t = |z_0|^2$ and only a downward jump in the first derivative upon saturation at $r = R(\theta)$. Integrating over $\theta \in S^3$ (which has area $4\omega_4$) yields $W'' \le 2\omega_4\,dt$.
+
+Applying the layer-cake representation to~\eqref{tl:eq:codim4-layer}, testing the second distributional derivative against nonnegative $\psi \in C_c^\infty(0,1)$, and using $\frac{d^2}{dt^2}(\omega_{n+4} t^{(n+4)/2}) = 2\omega_4 \omega_n t^{n/2}$ (since $\omega_{n+4} = \frac{4\pi^2}{(n+2)(n+4)}\omega_n$ and $\omega_4 = \pi^2/2$) yields
+\[
+  2\omega_4 \omega_n t^{n/2} \le 2\omega_4 c^n M \qquad \forall t \in (0,1).
+\]
+Letting $t \to 1^-$ and removing the smooth approximations ($\rho \to |\operatorname{div} F|$, $b \to |F\nu_{\mathrm{out}}|$, $m_- \to m$) gives $c \to \|\nu\|_{\mathrm{TV}}/(nM)$ and proves~\eqref{tl:eq:codim4-tensor} for smooth pairs.
+
+\emph{Step 3: Approximation to measurable $A$ and $L^1$ force.}
+First, for $L^2$ force densities on connected $U$, approximate $A$ a.e.\ by smooth uniformly elliptic symmetric tensor densities $A_j$ with common ellipticity bounds (via mollification in local frames, reflecting across boundary charts, and a smooth partition of unity) and approximate the mean-zero force data in $L^2$ by smooth mean-zero data (on each connected component when reducing from disconnected $U$); the corresponding Neumann solutions $X_j$ converge to $X$ in $H^1$ modulo constants (by testing the difference equation, the trace inequality, and dominated convergence), and Fatou's lemma along an a.e.-converging subsequence gives~\eqref{tl:eq:codim4-tensor}.
+
+For the general $L^1$ force case, note that $\nu \in (H^1)^*$ since $\nu(Z) = \int_U F:DZ$. Using a nonnegative smooth partition of unity, push each localized measure into a coordinate chart and extend it by zero across any true boundary. In boundary charts, translate the entire localized measure (including its boundary part) inward a small distance and mollify at a smaller radius; in interior charts, mollify directly. Translation and convolution converge strongly in Euclidean $H^{-1}$ and preserve total vector integral while not increasing total variation mass; pulling back via bounded $H^1$ extension operators on chart halves yields smooth volume densities $\nu_j$ converging to $\nu$ in $(H^1)^*$ with $\limsup \|\nu_j\|_{L^1} \le \|\nu\|_{\mathrm{TV}}$ (without requiring volume and boundary parts to lie separately in $(H^1)^*$). At fixed $A$, the Neumann solutions converge in $H^1$, and Fatou's lemma finishes the proof.
+\end{proof}
+
+\subsection{Equality rigidity including zeros of the weight}
+\label{tl:subsec:equality-zeros}
+
+We now classify equality in the Michael--Simon--Sobolev inequality for nonnegative smooth weights $f \ge 0$, allowing arbitrary zeros in both the interior and boundary.
+
+\begin{theorem}[Equality rigidity for nonnegative weights]
+\label{tl:thm:equality-zeros}
+Fix $n \ge 2$ and $d \ge n$, and assume that the sharp tensor inequality~\eqref{tl:eq:codim4-tensor} holds for all smooth positive pairs $(X,A)$ on compact smooth $n$-manifolds into $\mathbb{R}^d$ (proved unconditionally for $n=2$ in every $d$ by Theorem~\ref{tl:thm:surface-tree}, and for every $n \ge 2$ and $d \le n+4$ by Theorem~\ref{tl:thm:codim4-tensor}). Let $U$ be a compact connected smooth $n$-manifold, possibly with smooth boundary $\partial U$, let $X \colon U \to \mathbb{R}^d$ be a smooth immersion, and let $f \in C^\infty(U)$ be nonnegative and not identically zero. If $(X,f)$ attains equality in the sharp Michael--Simon--Sobolev inequality
+\[
+  n \omega_n^{1/n} \biggl( \int_U f^{n/(n-1)}\,d\mu_g \biggr)^{(n-1)/n}
+  = \int_U \sqrt{|\nabla_g f|^2 + f^2 |H|^2}\,d\mu_g + \int_{\partial U} f\,d\sigma_g,
+\]
+then $\partial U \ne \emptyset$, $f$ is a positive constant on $U$, and $X$ embeds $U$ onto a flat round $n$-ball in an affine $n$-plane of $\mathbb{R}^d$.
+\end{theorem}
+
+\begin{proof}
+By adding $\varepsilon g^{-1}$ and letting $\varepsilon \to 0^+$, the assumed tensor inequality extends to all smooth positive semidefinite tensor densities $A$. Fix the induced metric $g$ of $X$ as reference, and set $A := f g^{-1}$, $m := f^{n/(n-1)}$, $M := \int_U m\,d\mu_g > 0$, $R := n \omega_n^{1/n} M^{(n-1)/n}$, and $\lambda := R/(nM) > 0$. Let $\Omega := \{x \in U : f(x) > 0\}$ (relatively open in $U$, including any boundary points where $f>0$).
+
+\emph{Step 1: Supporting polar and $H^1_{\mathrm{loc}}(\Omega)$ regularity.}
+Every smooth variation $(X + tZ, A + t\dot{A})$ compactly supported in $\Omega$ (allowing nonzero boundary values on $\Omega \cap \partial U$) is admissible in both signs. By the Hahn--Banach separation argument for convex duality of the total-variation norm, there exists a single measurable interior polar $p \in L^\infty(\Omega, \mathbb{R}^d)$ with $|p| \le 1$ a.e.\ together with a boundary polar $p_b \in L^\infty(\Omega \cap \partial U, \mathbb{R}^d)$ satisfying $p_b = \nu_{\mathrm{out}}$ (the outward unit conormal of $X$) on $\Omega \cap \partial U$ supporting all such variations. In orthonormal frames, setting $L_A Z := -\operatorname{div}_g(DZ\,A)$ and $H_0 := \lambda f^{1/(n-1)} DX$, stationarity under $X$-variations gives
+\begin{equation}
+\label{tl:eq:eq-polar-var}
+  \int_\Omega p \cdot L_A Z\,d\mu_g + \int_{\Omega \cap \partial U} p_b \cdot (DZ\,A\nu_{\mathrm{out}})\,d\sigma_g
+  = \int_\Omega H_0 A : DZ\,d\mu_g
+\end{equation}
+for all smooth $Z$ compactly supported in $\Omega$.
+
+We verify that $p \in H^1_{\mathrm{loc}}(\Omega)$ and that its Sobolev trace on $\Omega \cap \partial U$ agrees with $p_b$. On closed manifolds interior elliptic regularity suffices; with boundary, subtract a smooth extension of $\nu_{\mathrm{out}}$ to leave $v$, choose any $\psi \in C_c^\infty(\Omega)$, replace $A$ outside a neighborhood of $\operatorname{supp}\psi$ by a smooth uniformly elliptic $A'$, and test~\eqref{tl:eq:eq-polar-var} with $\psi Z$ for smooth $Z$ vanishing on $\partial U$. The boundary term cancels, and all commutators involve at most one derivative of $Z$ paired with the bounded field $v$, so $Z \mapsto \int \psi v \cdot L_{A'} Z$ is bounded in $H^1_0$; its Dirichlet variational representative $w \in H^1_0$ satisfies $\int (w - \psi v)\cdot L_{A'} Z = 0$ for all smooth zero-trace $Z$, hence $w = \psi v$ since $L_{A'}$ is surjective onto smooth data. Thus $p \in H^1_{\mathrm{loc}}(\Omega)$ with Sobolev trace $p_b = \nu_{\mathrm{out}}$ on $\Omega \cap \partial U$.
+
+\emph{Step 2: Logarithmic cutoff and $Dp = H_0$ on $\Omega$.}
+Integrating~\eqref{tl:eq:eq-polar-var} by parts and testing with smooth compactly supported $A$-variations and $X$-variations in $\Omega$ gives
+\[
+  \operatorname{sym}\bigl(DX^{\mathsf{T}}(Dp - H_0)\bigr) = 0, \qquad
+  \int_\Omega (Dp - H_0) A : DZ\,d\mu_g = 0
+\]
+for every $Z \in H^1(U,\mathbb{R}^d)$ compactly supported in $\Omega$ (with no boundary restriction). The first identity gives $(Dp - H_0)A : H_0 = 0$. Testing the second with $Z = \chi^2 p$ for any Lipschitz cutoff $\chi$ compactly supported in $\Omega$, using $A = f g^{-1}$, $|p| \le 1$, and Cauchy--Schwarz, yields
+\begin{align*}
+  \int_\Omega \chi^2 f |Dp - H_0|^2\,d\mu_g
+  &= -2 \int_\Omega \chi f \langle Dp - H_0, D\chi \otimes p \rangle\,d\mu_g \\
+  &\implies \int_\Omega \chi^2 f |Dp - H_0|^2\,d\mu_g \le 4 \int_\Omega f |D\chi|^2\,d\mu_g.
+\end{align*}
+For $0 < \varepsilon < 1$, let $\chi_\varepsilon(x) := \phi_\varepsilon(f(x))$ be $0$ for $f \le \varepsilon^2$, $1$ for $f \ge \varepsilon$, and affine in $\log f$ on $[\varepsilon^2, \varepsilon]$. Then
+\[
+  4 \int_\Omega f |D\chi_\varepsilon|^2\,d\mu_g
+  = \frac{4}{|\log \varepsilon|^2} \int_{\{\varepsilon^2 < f < \varepsilon\}} \frac{|\nabla f|^2}{f}\,d\mu_g.
+\]
+Putting $\eta_\varepsilon := \min\bigl(|\log \varepsilon|,\, \max(0, \log(f/\varepsilon^2))\bigr)$ (extended by $0$ on $\{f \le \varepsilon^2\}$) and integrating by parts gives
+\begin{align*}
+  \int_{\{\varepsilon^2 < f < \varepsilon\}} \frac{|\nabla f|^2}{f}\,d\mu_g
+  &= \int_U \nabla \eta_\varepsilon \cdot \nabla f\,d\mu_g
+   = -\int_U \eta_\varepsilon \Delta_g f\,d\mu_g + \int_{\partial U} \eta_\varepsilon \partial_\nu f\,d\sigma_g \\
+  &\le |\log \varepsilon| \biggl( \int_U |\Delta_g f|\,d\mu_g + \int_{\partial U} |\partial_\nu f|\,d\sigma_g \biggr),
+\end{align*}
+which also handles linear vanishing of $f$ at $\partial U$. Thus the right-hand side is $O(|\log \varepsilon|^{-1}) \to 0$ as $\varepsilon \to 0^+$. By Fatou's lemma, $Dp = H_0 = \lambda f^{1/(n-1)} DX$ everywhere on $\Omega$.
+
+\emph{Step 3: Constancy of $f$ and flat-ball rigidity.}
+Taking exterior derivatives of $dp_i = \lambda f^{1/(n-1)} dX_i$ gives $d(f^{1/(n-1)}) \wedge dX_i = 0$ on $\Omega$ for every $i = 1,\dots,d$. Because $X$ is an immersion of dimension $n \ge 2$, the $1$-forms $\{dX_i\}$ span $T^*U$ of rank $n \ge 2$, forcing $d(f^{1/(n-1)}) = 0$ on $\Omega$. Pick any connected component $\Omega_0$ of $\Omega$; then $f \equiv f_0 > 0$ is constant on $\Omega_0$. By continuity of $f$ on $U$, $f \equiv f_0 > 0$ on the closure $\overline{\Omega}_0 \subset \Omega$, which is connected and contains $\Omega_0$, so $\overline{\Omega}_0 = \Omega_0$. Thus $\Omega_0$ is nonempty, open, and closed in connected $U$, forcing $\Omega_0 = \Omega = U$, $f \equiv f_0 > 0$, and the smooth representative $p = a X + b$ with $a := \lambda f_0^{1/(n-1)} > 0$ and $b \in \mathbb{R}^d$.
+
+Consider the rescaled immersion $p \colon U \to \overline{B}^d$ with induced metric $g_p := a^2 g$ and mean curvature vector $H_p := \Delta_{g_p} p = a^{-1} H$. Its $n$-volume is $\operatorname{vol}_{g_p}(U) = a^n \operatorname{vol}_g(U) = \lambda^n M = \omega_n$, and on $\partial U$ (if nonempty) its Sobolev trace gives $p = \nu_{\mathrm{out}}$. Because $p$ supports the interior force density $L_A X = -f_0 H$, equality in $p\cdot(-f_0 H) \le f_0 |H|$ gives $p = -H_p / |H_p|$ on the relatively open set $\{x \in U : H_p(x) \ne 0\}$, where consequently $|p| \equiv 1$. Applying the Laplacian of $g_p$ to $|p|^2 \equiv 1$ on $\{H_p \ne 0\}$ yields
+\[
+  0 = \tfrac{1}{2}\Delta_{g_p}|p|^2 = |\nabla_{g_p} p|^2 + p \cdot H_p = n - |H_p|,
+\]
+so $H_p = -n p$ and $|H_p| = n$ there. By continuity of $H_p$ and connectedness of $U$, either $H_p \equiv 0$ or $|H_p| \equiv n$ (with $H_p \equiv -n p$) throughout $U$. In the second alternative, if $\partial U \ne \emptyset$ then $p = -H_p/n$ is normal to the immersion $p$ in $\operatorname{int}(U)$ and hence up to $\partial U$ by continuity, contradicting $p = \nu_{\mathrm{out}} \in dp(TU)$ on $\partial U$; if $\partial U = \emptyset$, then Lemma~\ref{fs:lem:hull-fwc} applied in dimension $n$ to the closed immersed $n$-manifold $p(U)$ gives
+\[
+  n^n \operatorname{vol}_{g_p}(U) = \int_U |H_p|^n\,d\operatorname{vol}_{g_p} \ge n^n |S^n|,
+\]
+so $\operatorname{vol}_{g_p}(U) \ge |S^n| > 2\omega_n > \omega_n$ (strictly, as orthogonal projection of the two open hemispheres of $S^n$ onto the equatorial unit $n$-ball $B^n$ strictly contracts $n$-volume away from the poles), contradicting $\operatorname{vol}_{g_p}(U) = \omega_n$. Therefore $H_p \equiv 0$ on $U$.
+
+Now $\Delta_{g_p}|p|^2 = 2|\nabla_{g_p} p|^2 + 2p\cdot H_p = 2n > 0$ on $U$; by compactness (integrating $\Delta_{g_p}|p|^2$ over $U$), this forces $\partial U \ne \emptyset$. Thus $p \colon U \to \overline{B}^d$ is a minimal immersion with nonempty boundary $p(\partial U) \subset S^{d-1}$ satisfying $p = \nu_{\mathrm{out}}$ on $\partial U$. Pushing forward the area varifold and boundary area along $p$ yields a varifold $V$ with mass measure $\mu = p_*(\operatorname{vol}_{g_p})$ of total mass $\omega_n$ and nonnegative radial boundary force $\Lambda = p_*(\sigma_{g_p} \otimes \delta_{\nu_{\mathrm{out}}})$ on $S^{d-1}$ obeying~\eqref{gc:eq:variation}. By local graph neighborhoods, $\mu(B_t(y)) = O(t^n)$ everywhere and $\mu$ has finite lower density $\ge \omega_n/2$ at every point of $p(\partial U)$ (from local half-ball boundary patches). Since $\mu(\overline{B}^d) = \omega_n$, Lemma~\ref{gc:lem:pole} forces $\mu$ to be ordinary $n$-volume on a single equatorial disk $\overline{B}^n$ in a linear $n$-plane $P \subset \mathbb{R}^d$, so $p(U) \subset P$.
+
+In $P$, $\operatorname{int}(U)$ maps locally diffeomorphically into the open unit $n$-ball $B^n \subset P$ (an interior preimage on $S^{n-1}$ would violate openness), while $\partial U$ maps into $S^{n-1}$. By compactness of $U$ and $p(\partial U) \subset S^{n-1}$, $p|_{\operatorname{int}(U)} \colon \operatorname{int}(U) \to B^n$ is a proper local diffeomorphism (covering map) onto the simply connected ball $B^n$, of degree $1$ since $\operatorname{vol}_{g_p}(U) = \omega_n$, hence a diffeomorphism. Along $\partial U$, $p|_{\partial U} \colon \partial U \to S^{n-1}$ is a local diffeomorphism, and it is injective because two boundary preimages of the same point would have overlapping interior images by the half-space inverse function theorem. By compactness $p$ maps $U$ diffeomorphically onto the closed unit $n$-ball $\overline{B}^n \subset P$, so $X = a^{-1}(p - b)$ embeds $U$ onto a flat round $n$-ball.
+\end{proof}
+
+\begin{remark}[Disconnected manifolds]
+On a disconnected compact manifold, strict subadditivity of $t \mapsto t^{(n-1)/n}$ on positive masses implies that equality holds if and only if at most one connected component carries nonzero $f$, and on that component $(X,f)$ is an embedded flat round $n$-ball with constant positive weight (while the remaining components carry $f \equiv 0$).
+\end{remark}

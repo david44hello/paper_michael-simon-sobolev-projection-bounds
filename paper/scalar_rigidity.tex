@@ -1,0 +1,750 @@
+\section{Boundary regularity and rigidity for the scalar quotient}
+\label{sr:sec:main}
+
+Let $X:\Sigma^n\to\mathbb R^D$ be a smooth immersion of a compact connected
+manifold, $n\ge2$, and let $S=\partial\Sigma$ be smooth, with outward unit
+conormal $\nu$. We take the trace curvature vector $H=\Delta X$ and write
+$\mathrm{II}$ for the Euclidean second fundamental form. Given a smooth
+weight $f>0$, put
+\[
+ k=n-1,\quad q=n/k,\quad x=\log f,\quad \varphi=f^{1/k},\quad
+ a=(|\nabla x|^2+|H|^2)^{1/2}.
+\]
+We study smooth local minima of $J/G^{1/q}$ under joint changes of $X$ and $f$,
+where
+\[
+ J=\int_\Sigma fa+\int_S f,\qquad G=\int_\Sigma f^q,\qquad J=nG.
+\]
+The last identity fixes the scale of $f$. All integrals count multiplicity
+on the parameter manifold. We shall specify which conclusions use only
+the one-sided first variation condition $J'_+\ge kG'$.
+The normal equation and the weight tests also apply when $S$ is empty.
+
+\subsection{A bounded polar and a regular normal equation}
+\label{sr:sec:boundary}
+
+\begin{theorem}\label{sr:thm:boundary}
+Under the first variation condition there is a vector field $Z=\tau+\zeta$
+with tangential part $\tau$, normal part $\zeta$ and $|Z|\le1$ almost everywhere.
+It satisfies
+\begin{equation}\label{sr:eq:trace}
+ \nabla x=-a\tau,\qquad H=-a\zeta,\qquad
+ \int_\Sigma(\tau\cdot\nabla h+Fh)=\int_S h,\qquad
+ F=n\varphi+H\cdot\zeta
+\end{equation}
+for every smooth $h$. The field $\zeta$ has a $C^{2,\alpha}$ representative
+for each $0<\alpha<1$. With $LV=\Delta^\perp V+
+\sum_{ij}\langle\mathrm{II}_{ij},V\rangle\mathrm{II}_{ij}$ one has
+\begin{equation}\label{sr:eq:normal}
+ L(f\zeta)=f[(k\varphi-a)H+a\,\mathrm{II}(\tau,\tau)].
+\end{equation}
+On $S$, $f$ is constant on each component and
+\begin{equation}\label{sr:eq:boundary}
+ H=0,\qquad \zeta=0,\qquad H_S=-k\varphi\nu+\nabla^\perp_\nu\zeta .
+\end{equation}
+Here $H_S$ is the Euclidean trace curvature of $S$. All derivatives
+of $\nabla x$ and $H$ vanish on $S$. Every collar of each component
+contains a nonempty open subset with $H=0$ and $f$ equal to its value
+on that component.
+\end{theorem}
+
+\begin{proof}
+The force has densities $-f(\nabla x+H)$ and $f\nu$ on the interior
+and boundary respectively. Their total variation is $J$.
+Differentiate on fixed reference measures, including the varying
+volume factors in the densities. Where the force is nonzero its
+direction gives the derivative of its norm. On $\{a=0\}$ the one-sided
+derivative is the $L^1$ norm of the linearized density.
+Subtract the already determined linear part from $kG'$ and use both
+signs of the variation. The difference factors through this linearized
+density on $\{a=0\}$ with norm at most one. Hahn--Banach and $L^1$
+duality give a common polar there. Elsewhere use
+$Z=-(\nabla x+H)/a$ in the interior and $\nu$ on $S$.
+Testing with weight velocity $h$ gives \eqref{sr:eq:trace}.
+
+For a normal velocity $V$ write $(B_V)_{ij}=\langle\mathrm{II}_{ij},V\rangle$.
+In an orthonormal frame the derivative of the ambient vector $\nabla x+H$
+at fixed $f$ has tangent and normal parts
+\begin{equation}\label{sr:eq:variation}
+ B_V\nabla x-\sum_i\langle H,\nabla^\perp_i V\rangle e_i,\qquad
+ LV+\nabla^\perp_{\nabla x}V.
+\end{equation}
+Indeed the metric derivative is $-2B_V$. Differentiating orthogonality
+gives the tangential derivative of $H$. In a geodesic frame the second
+derivatives of $V$ contribute the normal Laplacian minus the shape
+potential, and the inverse metric contributes twice that potential.
+The terms involving one normal derivative of $V$ cancel in pairing
+with $Z$ because $H\tau_i=\zeta\,\partial_i x$. Using the volume
+derivative $-H\cdot V$ gives, with $R$ the right side of \eqref{sr:eq:normal},
+\[
+ \int_\Sigma f\zeta\cdot LV=\int_\Sigma R\cdot V-\int_S fH_S\cdot V.
+\]
+Here $R$ is Lipschitz. In fact $a\tau\otimes\tau=\nabla x\otimes\nabla x/a$
+extends by zero via a degree-one homogeneous function of $(\nabla x,H)$
+with bounded derivative off the origin.
+
+For clarity, allow a Dirichlet kernel. The self-adjoint Dirichlet
+operator has compact resolvent by coercivity of $c-L$ for large $c$
+and compact Sobolev embedding. Its kernel is smooth. If $P$ denotes
+orthogonal projection to that kernel then $PR=0$ by the last display.
+Approximate $R$ uniformly by smooth $R_j$ bounded in $C^{0,\alpha}$.
+Solve $LU_j=(I-P)R_j$ with zero trace and $PU_j=0$.
+The spectral gap on the complement gives uniform $L^2$ bounds.
+The principal part in each local frame is scalar and diagonal.
+The boundary and interior Schauder estimates on cutoffs
+\cite[Lecture~12, Theorem~3]{SimonPDE}
+therefore
+bound the $C^{2,\alpha}$ norms by the data norms and the $C^{1,\alpha}$
+norms of $U_j$. Interpolation absorbs the latter using the $L^2$ bounds.
+A subsequential $C^2$ limit $U$ solves $LU=R$ with zero trace and is
+$C^{2,\alpha}$. Testing against smooth zero-trace fields shows
+$f\zeta-U$ is in the smooth kernel, since every smooth right side
+orthogonal to the kernel is attained. For $S=\varnothing$ the same
+proof omits the trace condition. Integration by parts with unrestricted
+$V$ now gives $\nabla^\perp_\nu(f\zeta)=f(H_S)^\perp$.
+
+Where $a>0$ at the boundary, the smooth interior polar has
+$Z=\nu$ there by the flux in \eqref{sr:eq:trace}. Thus $H=0$,
+$\partial_\nu x=-a$ and $\nabla_S x=0$. These identities also hold
+where $a=0$. Extend $X,f$ smoothly across $S$ and move the domain
+outward with speed $v$, pulling back to $\Sigma$. Since $fa$ is
+continuous, differentiation gives
+\[
+ 0=\int_S v(fa+\partial_\nu f-fH_S\cdot\nu-kf\varphi).
+\]
+This proves \eqref{sr:eq:boundary}. If $P_0=\nabla x+H$ has a first
+nonvanishing transverse jet of order $j$ somewhere on $S$, in inward
+distance $t$ we have $P_0=t^j Q$ with $Q$ smooth and nonzero up to a
+smaller patch. There $Z=-Q/|Q|$ is smooth and unit up to $S$. The
+tangential trace of $DZ$ on $\Sigma$ is $n\varphi$ by
+\eqref{sr:eq:trace}. On $S$ its trace along $TS$ is $-H_S\cdot\nu=k\varphi$
+and its remaining entry is zero since $Z=\nu$ and $|Z|=1$.
+This contradicts $\varphi>0$. Both projections of $P_0$ thus vanish
+to every order.
+
+Fix one component with value $x_0$. In a thin collar let
+$w=(1-|\zeta|^2)^{1/2}$ and $A=-w\nabla t$. We have $w\ge1/2$,
+$|\tau|\le w$, and $\tau=-w\nabla x/|\nabla x|$ on regular levels.
+Since $w=1$, $dw=0$ and $\operatorname{div}A=k\varphi$ on the boundary,
+shrinking the collar gives $F>\operatorname{div}A>0$.
+First $x\ge x_0$ there. Otherwise take the earliest contact in $t$
+with a regular level strictly between a smaller value and $x_0$.
+At this slice minimum $\nabla x$ points toward the boundary.
+The slice contribution to $\operatorname{div}\tau$ is
+$w\Delta t-w\Delta_{\rm slice}x/|\nabla x|$, and the transverse
+contribution is $\partial_t w$ by unit length of $\tau/w$.
+Thus $F\le-\operatorname{div}A$, impossible.
+Every sufficiently close slice $t=T$ contains a point with $x=x_0$.
+Otherwise choose a smooth, nonnegative, nonincreasing $g$ equal to one
+near $x_0$ and zero from some value strictly between $x_0$ and the slice minimum onward.
+Use $h=g(x)$ up to this slice and zero beyond it. Subtract the
+flux formula for $A$ from \eqref{sr:eq:trace} to obtain
+\[
+ 0=\int_{0<t<T}\big[g(x)(F-\operatorname{div}A)
+                  +g'(x)(\tau-A)\cdot\nabla x\big].
+\]
+The first integral is positive and the second nonnegative.
+
+We finally show the set $\{x=x_0\}$ contains an open subset in every
+such collar. Work in an interior ball of the collar and let
+$E=\{x<y\}$ or $\{x>y\}$ for regular $y>x_0$. At its level boundary
+the outward flux of $\tau$ has fixed sign and magnitude $w$.
+For $M(\rho)=|E\cap B_\rho(p)|$ and almost every small $\rho$,
+\[
+ |\partial E\cap B_\rho(p)|\le 2(M'(\rho)+\|F\|_\infty M(\rho)).
+\]
+Indeed use smooth approximations to the level cutoff in
+\eqref{sr:eq:trace}, where $\tau$ is smooth near the level, then
+radial cutoffs and coarea with $|\tau|\le1$. In a fixed chart the
+isoperimetric inequality gives $M^{(n-1)/n}\le C(M'+M)$, including
+the spherical boundary of area $M'$. Absorb the $M$ term for small
+radii using $M=O(\rho^n)$. Integrating the inequality for
+$(M^{1/n})'$ gives $M(\rho)\ge c\rho^n$ for centers in $E$, uniformly
+on a smaller ball. Let $y$ decrease to $x_0$ through regular values.
+The same lower density holds for $\{x=x_0\}$ at its points and for
+$\{x>x_0\}$ even at its closure by continuity in the center.
+The first bound gives positive volume near an interior point with
+$x=x_0$. At a density-one point the second bound excludes the closure
+of $\{x>x_0\}$. On the resulting open subset $a=0$ by
+\eqref{sr:eq:trace} and $|\zeta|<1$.
+\end{proof}
+
+If $Z$ itself is smooth up to $S$ with $|Z|\le1$, then
+$\partial_\nu|Z|^2=2\varphi>0$ by the trace computation, so an entire
+collar has $a=0$.
+
+\subsection{Weight variations along levels}\label{sr:sec:levels}
+Set $d\mu=f^q\,d\operatorname{vol}/G$ and
+$d\lambda=(fa\,d\operatorname{vol}+f\,d\sigma_S)/J$.
+Put $r=|\nabla x|^2/a^2$ on the positive interior force and zero elsewhere.
+At a minimum under changes of the weight alone, for every smooth $g$,
+\begin{equation}\label{sr:eq:weight}
+ \int g(x)\,d\mu=\int (g(x)+r g'(x))\,d\lambda,\qquad
+ W(g):=\int r(1-r)g'(x)^2\,d\lambda-\frac1k\operatorname{Var}_\mu(g(x))\ge0.
+\end{equation}
+Indeed $f_t=f(1+tg(x))$ multiplies $\nabla f$ by $1+t(g+g')$ and
+$fH$ by $1+tg$, preserving zeros of the force. Differentiating the
+Euclidean norm gives the displayed first derivative and the integral
+in $W$ for the second derivative of $J_t/J$. The corresponding derivatives
+of $(G_t/G)^{1/q}$ are the mean and $(q-1)$ times the variance.
+In particular $H=0$ everywhere implies $f$ constant by taking $g(x)=x$.
+At a joint minimum with $S\ne\varnothing$, real analyticity of any one
+of $X,H,f$ on the connected interior suffices for $H=0$ and constant
+$f$. Indeed the open subset in Theorem~\ref{sr:thm:boundary} settles
+the analytic $H$ case, which includes analytic immersions. Analytic $f$
+must be constant, and then on $\{H\ne0\}$ the trace gives $|H|=n\varphi$,
+incompatible by continuity with a nonempty zero set.
+
+For the image measures under $x$, write $D,E$ for the densities of
+$x_*(r\lambda),x_*(r(1-r)\lambda)$. Coarea gives these densities since
+$r$ vanishes at critical points and on the boundary part. In distributions
+$D'=x_*(\lambda-\mu)$, by \eqref{sr:eq:weight}, so almost everywhere
+\[
+ 0\le E(y)\le D(y)=\lambda\{x\le y\}-\mu\{x\le y\},\qquad
+ E(y)=\frac{e^y}{J}\int_{x=y}\frac{|\nabla x|\,|H|^2}{a^3}.
+\]
+For $\min x<l<h<\max x$ one has
+\[
+ \mu\{x\le l\}\mu\{x\ge h\}\int_l^h E(y)^{-1}\,dy\le k .
+\]
+In fact take $g'=v$ supported in $(l,h)$ and bound the variance below
+by the product of the two masses times $(\int v)^2$. Approximation
+in $L^2((1+E)\,dy)$ allows $v=1/(E+\delta)$ there. Use $Ev^2\le v$
+and let $\delta\downarrow0$. A regular intervening level contained in
+the interior cannot have $H=0$ everywhere, since the smooth level flow
+would give $E(y)=O(|y-y_0|^2)$ near its value $y_0$. The same exclusion
+holds for a separating union of compact regular components by changing
+the multiplier from zero to one across strips of width $\delta$ in $x$.
+The variance stays bounded below, whereas $1-r=O(\delta^2)$ there
+and the derivative cost is $O(\delta)$.
+
+\subsection{Local centers determine a single ball}\label{sr:sec:centers}
+
+\begin{proposition}\label{sr:prop:centers}
+Suppose $S\ne\varnothing$, $H=0$, $f=1$ and the first variation condition
+holds. More generally, keep $S\ne\varnothing$ and $H=0$ and assume
+only that $H_S\cdot\nu=-k$ and some normal Jacobi field $\zeta$
+has zero trace and
+$\nabla^\perp_\nu\zeta=-\mathrm{II}(\nu,\nu)$.
+If $X-\nu$ is constant on an open patch of each boundary component,
+the constants agree at a single point $c$, and $X$ is free boundary
+in the unit ball about $c$. Moreover $\zeta=(X-c)^\perp$, which
+vanishes identically exactly for a single flat unit disk.
+\end{proposition}
+
+\begin{proof}
+The asserted data for $\zeta$ follow from
+\eqref{sr:eq:normal}--\eqref{sr:eq:boundary} and minimality.
+For any patch center $c$, dilation gives a Jacobi field $(X-c)^\perp$
+with these Cauchy data on the patch, since
+$\nabla^\perp_\nu(X-c)^\perp=-\mathrm{II}(\nu,(X-c)^T)$.
+Hence $(X-c)^\perp=\zeta$ everywhere. We use Cauchy uniqueness for a
+Laplace-type operator here and below. In a local frame extend the
+coefficients smoothly across the patch and the difference by zero.
+The equation recursively determines all transverse derivatives, so
+the extension is smooth and vanishes to infinite order at the patch.
+Apply Aronszajn's unique continuation theorem
+\cite[pp.~235--248, especially Remark~3]{Aronszajn1957}.
+Indeed the components of the difference $W$ have a common smooth
+scalar elliptic principal operator $L_0$ and satisfy
+$\sum_\alpha |L_0 W^\alpha|^2\le C(|DW|^2+|W|^2)$ locally.
+Apply the weighted estimate (2.4) there to each component with
+the same cutoff, weight and parameter, and sum. The right side
+away from the cutoff derivatives is absorbed by the weighted
+first- and zeroth-order terms as in the scalar proof with the
+enlarged constant $C$. Infinite-order vanishing removes the inner
+cutoff error, and the outer cutoff argument gives local vanishing.
+Continuation through overlapping charts gives the assertion.
+
+On $S$ let $h=(|X-c|^2-1)/2$ and $v=(X-c)\cdot\nu$. The field $X-c$
+is tangent to $\Sigma$ there, so
+\[
+ 1+2h=|\nabla_S h|^2+v^2,\qquad \Delta_S h=k(1-v).
+\]
+On $\{v>-1\}$ this gives
+$\Delta_S h-k\langle\nabla_S h,\nabla_S h\rangle/(1+v)+2kh/(1+v)=0$.
+Treat one factor of the gradient as a coefficient. Unique continuation
+from the patch (ordinary differential equation uniqueness if $k=1$)
+gives $h=0$ and $v=1$ throughout that connected piece,
+which is then closed in $S$. Hence $X-c=\nu$ on the whole component.
+
+If two centers differ, their difference gives a fixed unit direction
+$b$ tangent everywhere to $\Sigma$. Then $\mathrm{II}(b,\cdot)=0$.
+On the patch $D_T\nu=T$ for $T\in TS$, so
+$(b\cdot\nu)\mathrm{II}(\nu,\nu)=0$ and
+$|\nabla_S(b\cdot\nu)|^2=1-(b\cdot\nu)^2$. Thus $\mathrm{II}(\nu,\nu)=0$
+on the patch, whence $\zeta=0$ everywhere.
+Whenever $\zeta=0$, $R=X-c$ is tangent, $\nabla_Y R=Y$ and
+$\mathrm{II}(Y,R)=0$. Distinct boundary components are now impossible.
+Indeed a shortest curve between the closest two components is an
+interior unit-speed geodesic except at the ends and meets both
+orthogonally, by the boundary collar coordinates. Take $c$ from its
+initial component. Then $R=(t-1)\gamma'(t)$ along the geodesic.
+By continuity $\mathrm{II}(\gamma',\cdot)=0$ even at $t=1$.
+In the second variation of energy use a parallel unit perpendicular
+field, tangent to the boundary at both ends. It is realized by a
+variation with endpoints in $S$, for instance by extending it along
+the minimizing segment to a field tangent to $S$. The index integral
+is zero by Gauss, and the boundary term is $-1-1$ since $D_T\nu=T$
+at both ends. This contradicts minimality.
+
+We have one center. Since $\Delta |R|^2=2n$ we obtain
+$|S|=n|\Sigma|$ and $|R|<1$ inside. When $\zeta=0$, the flow of $-R$
+has image $e^{-t}R$ relative to $c$, has finite length forward, and
+preserves tangent planes since $\mathrm{II}(R,\cdot)=0$. Its limits lie
+over $c$, a finite fiber. The tangent planes therefore take finitely
+many values, hence are constant by connectedness. The immersion is a
+proper local diffeomorphism onto the closed unit disk in that plane,
+including at the boundary. It is a covering and so has one sheet.
+The converse is immediate.
+\end{proof}
+
+In particular the free-boundary volume theorem of Brendle~\cite{Brendle2012}
+gives $|\Sigma|\ge\omega_n$ under this patch hypothesis. For a rotational
+collar $X=(r(t)\theta,t)$, the trace $H_S=-k(\theta,0)/r$ on a boundary
+orbit forces the radial conormal component to equal $r$. Thus $X-\nu$
+is constant there. Even without a Jacobi field, for a minimal collar
+with two such ends and $|S|=n|\Sigma|$ their centers coincide.
+Indeed put $V_i=\int_{S_i}\nu$ and let $c_i$ be their centers.
+Translation gives $V_1=-V_2\ne0$ by the axial component, rotations give
+$(c_1-c_2)\wedge V_1=0$, and dilation gives
+$(c_1-c_2)\cdot V_1=n|\Sigma|-|S|=0$.
+
+\subsection{A strict bound on each component}\label{sr:sec:component}
+
+Let $S_i$ be a connected component, use subscripts $i$ for its constant
+values, and write $A_0$ for the traceless part of the second fundamental
+form of $S$ within $\Sigma$. Put
+\[
+ C=-\operatorname{Ric}_\Sigma(\nu,\nu)-|A_0|^2,\quad
+ C_i=\frac{\int_{S_i} C}{\varphi_i^2|S_i|},\quad
+ p_i=\frac{f_i|S_i|}{J},\qquad \theta=1-\sum_i p_i .
+\]
+\begin{theorem}\label{sr:thm:component}
+At a smooth joint local minimum either $\Sigma$ is a single flat
+round ball with constant weight or $C_i>k(1-p_i)$ on every component.
+If $\theta>0$, then
+\[
+ C_i\ge k(1-p_i)+\frac{4p_i}{\theta}
+                \left(\int |x-x_i|\,d\mu\right)^2 .
+\]
+Thus nonnegative $\operatorname{Ric}_\Sigma(\nu,\nu)$ along just
+one whole component forces the ball.
+\end{theorem}
+
+\begin{proof}
+Move $S_i$ with conormal velocity $c_i/\varphi_i$, simultaneously
+varying the weight by $fg(x)$. In $(J''-kG''+k(G')^2/J)/J$ the domain
+terms are given by \eqref{fs:eq:bdry-stab-C} and the weight terms by
+\eqref{sr:eq:weight}. The mixed derivative of $J-kG$ is
+$-J\sum_i p_i c_i g(x_i)$, since the boundary area contributes the
+factor $k$ and the swept volume contributes $-kq$. Vanishing of the
+force jets makes its swept integral negligible through order two,
+also with the weight multiplier, which only multiplies each force
+component by a bounded factor. The domain and weight derivatives of $G$
+are $J\sum_i p_i c_i$ and $qG\int g(x)\,d\mu$. Hence
+\begin{align*}
+ 0\le {}&\sum_i p_i(C_i-k)c_i^2+k\left(\sum_i p_i c_i\right)^2+W(g)\\
+        &+2\sum_i p_i c_i\left(\int g(x)\,d\mu-g(x_i)\right).
+\end{align*}
+Varying a single $c_i$ gives $C_i\ge k(1-p_i)$ and
+\[
+ [C_i-k(1-p_i)]W(g)\ge p_i\left(\int g(x)\,d\mu-g(x_i)\right)^2 .
+\]
+For $g(t)=\sqrt{(t-x_i)^2+\delta^2}-\delta$ we have $W(g)\le\theta/4$.
+Let $\delta\downarrow0$. Constant $f$ would imply $H=0$ as above, so
+the improvement is strict if $\theta>0$.
+
+For $\theta=0$ the force vanishes inside. Equality on a component
+makes its coordinate a null vector of the domain form. Its pairing
+with any other coordinate would be $kp_i p_j>0$, so $S$ is connected.
+Rescale to $f=1$, $|S|=n|\Sigma|$. Polarizing the null constant
+against arbitrary functions in \eqref{fs:eq:bdry-stab-C} gives
+$C=0$ pointwise. The remaining inequality
+$\int_S|\nabla v|^2\ge k\int_S v^2$ for mean-zero $v$, applied to
+the coordinates of $X-\bar X$ with boundary mean $\bar X$, gives
+$\int_S |X-\bar X|^2\le|S|$. But
+$\int_S(X-\bar X)\cdot\nu=n|\Sigma|=|S|$, so $X-\bar X=\nu$ on $S$.
+Then $A_0=0$ and $\mathrm{II}(\nu,TS)=0$. By Gauss and $C=0$ we also
+have $\mathrm{II}(\nu,\nu)=0$. Proposition~\ref{sr:prop:centers} and
+Cauchy uniqueness now give the disk.
+\end{proof}
+
+\subsection{Free boundaries of variable curvature}\label{sr:sec:spectrum}
+
+For the rest of the section $X$ is minimal with free boundary in the
+unit ball, so $X=\nu$ on $S$, and $f=1$. Assume $X$ is nonflat in
+Proposition~\ref{sr:prop:spectrum} and Theorem~\ref{sr:thm:products}.
+Theorem~\ref{sr:thm:arc} also allows the flat disk.
+Write $A=-\Delta_S$, $B=\mathrm{II}(\nu,\nu)=(A-k)X$,
+$c=|B|^2$ and $m=\mathbb E_S c$, with normalized boundary area.
+Here $m>0$ by Cauchy uniqueness for the normal dilation field.
+For $U=X,B$ let $\Lambda_U$ be a random eigenvalue of $A$ with
+weights proportional to the squared $L^2$ norms of the spectral
+projections of $U$.
+
+\begin{proposition}\label{sr:prop:spectrum}
+Stability under domain motions implies
+\begin{align*}
+ \operatorname{Var}_S(c)&\ge
+ \mathbb E[(n-\Lambda_X)(\Lambda_X-k+m)^2]
+              +|\mathbb E_S[c(X-B)]|^2/m,\\
+ \operatorname{Var}(\Lambda_B)&\ge n-\mathbb E\Lambda_B .
+\end{align*}
+In particular $\Lambda_X\le b<n$ requires
+$\operatorname{Var}_S(c)\ge(n-b)m(1+m)$. If $a\le\Lambda_B\le b<n$
+then $\sqrt{n-a}-\sqrt{n-b}>1$.
+\end{proposition}
+
+\begin{proof}
+Both $X$ and $B$ have zero boundary mean by
+$\int_S X=\int_\Sigma\Delta X=0$ and $B=(A-k)X$.
+For $T=A-k+c$ use each coordinate of $X-B$ in
+\eqref{fs:eq:fb-bdry-form}. Summing and optimizing a constant shift gives
+\[
+ \mathbb E_S[B\cdot(A-n)B+c^2]
+  =\mathbb E_S[(X-B)\cdot T(X-B)]\ge|\mathbb E_S[c(X-B)]|^2/m .
+\]
+Indeed $X\cdot B=0$, $|X|=1$, and subtracting a vector $d$ changes
+the normalized form by $m|d|^2-2d\cdot\mathbb E_S[c(X-B)]$.
+Since $\mathbb E\Lambda_X=k$ and
+$\mathbb E[(\Lambda_X-k)^2]=m$, expansion gives the first assertion.
+
+Tracing the derivative of $B\cdot dX=0$ gives $\nabla B:\nabla X=c$,
+so applying $A$ to $X\cdot B=0$ yields $X\cdot AB=c$. For
+$d=\mathbb E\Lambda_B$ we have $c^2\le |(A-d)B|^2$, giving the second
+assertion. If $b<n$ equality here is impossible. It would force
+$AB=dB+cX$ and make $X-B$ null in the nonnegative boundary form.
+Polarization against arbitrary fields gives $T(X-B)=0$, hence
+$(n-d-c)B=0$. On a component with $B$ nonzero somewhere we would
+have $c=n-d>0$ throughout by continuity, and
+$(A-n)(A-k+c)X=0$. All frequencies of $X$ are below $n$
+since only $k$ can be lost in $B$. Thus $B=-cX$, a contradiction.
+Finally
+$\operatorname{Var}(\Lambda_B)\le(b-d)(d-a)$ by averaging
+$(\Lambda_B-a)(b-\Lambda_B)\ge0$. Hence
+\[
+ 1<\frac{(b-d)(d-a)}{n-d}\le(\sqrt{n-a}-\sqrt{n-b})^2 ,
+\]
+where the last step is the arithmetic-geometric mean inequality.
+\end{proof}
+
+\subsection{A product patch}\label{sr:sec:products}
+
+\begin{theorem}\label{sr:thm:products}
+Suppose $S$ is connected and on one nonempty open patch $X$ is
+the product of $\ell\ge2$ scaled minimal immersions into unit spheres
+in mutually orthogonal spaces $E_i$,
+\[
+ X=(\sqrt{x_i}Y_i)_{i=1}^\ell,\qquad
+ x_i>0,\quad \sum x_i=1,\quad \dim Y_i=p_i\ge1,\quad \sum p_i=k .
+\]
+Then the boundary form is strictly negative on some coordinate function.
+The same conclusion holds for disconnected $S$ if the same product
+data occur on a patch of each component.
+\end{theorem}
+
+\begin{proof}
+Locally extend the patch to a minimal immersion $(r_i(t)Y_i)_i$ by solving
+\[
+ r_i''+\left(\sum_j p_j r_j'/r_j\right)r_i'=p_i/r_i,\qquad
+ r_i(0)=r_i'(0)=\sqrt{x_i}.
+\]
+Indeed $(|r'|^2)'=2(\sum p_jr'_j/r_j)(1-|r'|^2)$, so the metric is
+$dt^2+\sum r_i^2 g_i$ with $g_i$ induced by $Y_i$.
+Using $\Delta_{g_i}Y_i=-p_iY_i$ gives zero Laplacian in each block.
+At $t=0$ the transverse derivative is $X=\nu$. Glue the exterior
+$t\ge0$ to the original immersion on a smaller patch. As graphs over
+their common tangent plane both pieces have the same first jet.
+After flattening the interface the minimal graph system, with scalar
+principal part $g^{ab}\partial_{ab}$, determines the second transverse
+derivative and then all higher jets. Thus the glued graph is smooth.
+In the original graph coordinates it is real analytic by interior
+elliptic regularity \cite[Theorem~6.7.6]{Morrey1966}.
+Here is a direct verification. Rescale a small ball about the point
+to the unit ball, scaling the graph height by the same factor.
+The rescaled graph $w$ tends to its tangent map in $C^{2,\alpha}$.
+Pull the minimal graph equation back by
+$\Psi_b(x)=x+\chi(x)b$, where $\chi$ is smooth, one near zero
+and zero near the boundary. With fixed Dirichlet values the
+pulled-back operator into $C^{0,\alpha}$ depends analytically on
+$b$ and the unknown $C^{2,\alpha}$ graph, by the chain rule and
+matrix inversion. At $(0,w)$ the zero-boundary linearization is
+invertible on a sufficiently small rescaled chart, being a small
+operator-norm perturbation of a constant scalar elliptic Dirichlet
+operator on each component. The analytic implicit function theorem
+gives a unique nearby solution depending analytically on $b$.
+This solution is $w\circ\Psi_b$ by smoothness and local uniqueness.
+Evaluation at zero gives analyticity of $w(b)$.
+Analytic identities on the exterior propagate to the connected interior
+and then by continuity to $S$.
+
+Write $P_i$ for orthogonal projection to $E_i$, $X_i=P_iX$,
+$h=|X|^2/2$ and $V=\nabla h$. On the exterior, levels of $h$ are
+products, so
+\begin{gather*}
+ d|X_i|^2\wedge dh=0,\qquad
+ \operatorname{rank}d((I-P_i)X)\le n-p_i,\\
+ |V|^2\operatorname{tr}_{T\Sigma}P_i-|P_iV|^2=p_i|V|^2,\qquad
+ P_i H_{\rm level}\wedge X_i=0 .
+\end{gather*}
+The last identity uses Euclidean level curvature. It propagates after
+clearing denominators by
+\[
+ |V|^4 H_{\rm level}=-|V|^2\mathrm{II}(V,V)
+             -( |V|^2\Delta h-\nabla^2 h(V,V))V .
+\]
+The rank bound propagates by minors. On $S$, $V=X$, so the identities
+give $|X_i|^2=x_i$, $|\nabla_S X_i|^2=p_i$ and
+$\Delta_S X_i=-(p_i/x_i)X_i$. The unused coordinates vanish as well.
+Inside, the rank bound gives $\operatorname{tr}_{T\Sigma}P_i\ge p_i$
+since at least $p_i$ tangent directions lie in $E_i$. The inequality
+is strict near $S$ by the trace identity. Integrating
+$\Delta |X_i|^2=2\operatorname{tr}_{T\Sigma}P_i$ with conormal derivative
+$2x_i$ and using $|S|=n|\Sigma|$ gives $nx_i>p_i$.
+All the coordinate eigenvalues are therefore below $n$, and
+$c=\sum_i x_i(p_i/x_i-k)^2$ is constant. The patch spans at least
+$k+\ell$ dimensions by the tangent directions and the independent
+radial traces of the second derivatives in the factors. Thus the
+immersion cannot be flat. Proposition~\ref{sr:prop:spectrum} gives
+instability. In fact, setting $\delta_i=nx_i-p_i>0$, the Rayleigh
+quotient of the form on a nonzero coordinate in block $i$ equals
+$\sum_j\delta_j(\delta_j/x_j)-\delta_i/x_i$. Choose $i$ maximizing
+$\delta_i/x_i$. The weighted average is strictly smaller since
+$\sum\delta_i=1$ and equality of all ratios would give $B=0$.
+\end{proof}
+
+\subsection{Rotational arcs and finite boundary spectrum in dimension two}
+\label{sr:sec:arcs}
+
+\begin{theorem}\label{sr:thm:arc}
+For a compact connected free-boundary minimal surface, either of
+the following hypotheses on one open boundary arc suffices.
+\begin{enumerate}
+\item A fixed skew linear field $RX$ is nonzero and tangent along the arc.
+\item In a constant-speed parameter the arc is a trigonometric polynomial
+with commensurate frequencies.
+\end{enumerate}
+The conclusion is a single flat disk or a surface covered by a rotational
+cylinder with two boundary coordinate eigenvalues, the larger strictly
+below two. In the latter case the boundary form is unstable.
+In particular finite spectral support of the coordinates on just one
+boundary component suffices, without a bound on the frequencies.
+\end{theorem}
+
+\begin{proof}
+For the classification of circle-invariant free-boundary minimal
+annuli and M\"obius bands see Fraser--Sargent
+\cite[Theorem~1.3]{FraserSargent2021}. Here we first derive the
+global symmetry from the given rotational arc. The normal Jacobi field
+$(RX)^\perp$ has zero Cauchy data along the arc since
+$(R\nu)^\perp-\mathrm{II}(\nu,(RX)^T)=0$. Thus $RX$ is everywhere
+tangent to the surface and along $S$ tangent to $S$. It lifts to a
+complete intrinsic Killing field $K$ with flow $\Phi_\theta$ satisfying
+$X\circ\Phi_\theta=e^{\theta R}X$. A period on the initial boundary
+component fixes that component and its inward normal, hence a collar
+by geodesic uniqueness and therefore the whole surface. The field
+cannot vanish on another component, since the flow would again fix
+an entire collar there. Each boundary component is one orbit.
+
+Let $\gamma$ be a unit-speed geodesic starting orthogonally inward.
+It remains perpendicular to $K$. Put $L=|K(\gamma(0))|$ and
+$dt/ds=1/|K|$ using geodesic arclength $s$, with $t(0)=0$.
+Until a zero of $K$ or another boundary hit, $(t,\theta)$ are conformal
+parameters via $\Phi_\theta\gamma$. Writing $Y(t)=X(\gamma(s(t)))$,
+minimality gives $Y''+R^2Y=0$ and $Y'(0)=-LY(0)$.
+On the eigenspace of $-R^2$ for $j^2$, $j\ge0$, we have
+\[
+ Y_j(t)=f_j(t)Y_j(0),\qquad
+ f_j(t)=\cosh(jt)-(L/j)\sinh(jt),\qquad f_0(t)=1-Lt .
+\]
+The weights $|Y_j(0)|^2$ sum to one and their mean of $j^2$ is $L^2$.
+A single frequency gives a planar collar and hence the flat disk by
+analyticity and the covering argument above. Otherwise there is an
+active $b>L$. Since $f_b$ is bounded below by a positive number and
+grows unboundedly, $|K|$ stays away from zero and $t$ stays bounded.
+As $|K|$ is also bounded above, the geodesic reaches the boundary in
+finite length. At its orthogonal arrival write $t=T$ and $M=|K|>0$.
+Then $Y'(T)=M Y(T)$. The compact parameter cylinder maps onto
+$\Sigma$, since the map is a local diffeomorphism up to both ends
+and has both open and closed image.
+
+\paragraph{The endpoint equations.}
+No active $j$ equals $L$, since $f_L$ is a decreasing exponential.
+For $j>L$ the solution is a shifted hyperbolic cosine up to scale,
+and for $0<j<L$ a shifted hyperbolic sine up to scale.
+The endpoint logarithmic derivatives give
+\[
+ T=\begin{cases}
+ [\operatorname{arctanh}(L/j)+\operatorname{arctanh}(M/j)]/j,
+       & j>\max(L,M),\\
+ [\operatorname{arctanh}(j/L)+\operatorname{arctanh}(j/M)]/j,
+       & j<\min(L,M).
+ \end{cases}
+\]
+The second expression is $1/L+1/M$ at zero. The first decreases
+and the second increases strictly with $j$, by the power series.
+Thus there are just two active frequencies $a<L<b$.
+Constancy of $|Y_a'|^2-a^2|Y_a|^2$, using
+$|Y_a(0)|^2=(b^2-L^2)/(b^2-a^2)$ and the corresponding identity
+at $T$, gives
+\[
+ (L^2-a^2)(b^2-L^2)=(M^2-a^2)(b^2-M^2).
+\]
+Either $L=M$ or $L^2+M^2=a^2+b^2$. Write
+\[
+ F(u)=\operatorname{arctanh}(u/b)/b-\operatorname{arctanh}(a/u)/a
+     =\int_0^1\left(\frac{u}{b^2-u^2r^2}-\frac{u}{u^2-a^2r^2}\right)dr ,
+\]
+using the limit for $a=0$. Then $F(L)+F(M)=0$ and $F$ is strictly
+increasing. At $u_0^2=(a^2+b^2)/2$ the integral is negative.
+On the second branch put $L^2=a^2+v(b^2-a^2)$,
+$M^2=a^2+(1-v)(b^2-a^2)$. The derivative of $F(L)+F(M)$ with
+respect to $v$ equals $(1/L-1/M)/(2v(1-v))$. Thus the maximum
+of the sum is $2F(u_0)<0$, impossible.
+Hence $L=M$ and $L^2>(a^2+b^2)/2$. The coordinate eigenvalues are
+$a^2/L^2,b^2/L^2<2$ with identical block lengths at both ends.
+Thus $c=|B|^2$ is constant and Proposition~\ref{sr:prop:spectrum}
+gives instability.
+
+\paragraph{Finite Fourier arcs.}
+Under the second hypothesis, scale the parameter to period $2\pi$
+and extend the arc by its trigonometric polynomial
+\[
+ \gamma(\theta)=c_0+\sum_{j=1}^b(c_j e^{ij\theta}
+                +\overline{c_j}e^{-ij\theta}),\qquad c_b\ne0 ,
+\]
+with $c_0$ real. The identities $|\gamma|=1$, $|\gamma'|=L>0$
+hold on the full circle. The mean of $j^2$ with weights
+$|c_0|^2,2|c_j|^2$ is $L^2$. A single frequency already gives a
+rotation. Otherwise $b>L$. Assume the surface is nonplanar.
+Extend the curve to the harmonic cylinder
+\[
+ Y(t,\theta)=(1-Lt)c_0+\sum_{j=1}^b f_j(t)
+              (c_j e^{ij\theta}+\overline{c_j}e^{-ij\theta}).
+\]
+At zero, $Y_t=-L\gamma$ gives conformality. The complex bilinear
+square of the holomorphic derivative vanishes identically by
+analyticity. Thus $Y$ is a minimal immersion except for isolated
+branch points. The side $t\le0$ glues to $X$ on the given arc as
+in Theorem~\ref{sr:thm:products}, so the inward sheet agrees locally
+with the original surface. For $z=e^{-t+i\theta}$ put
+\[
+ P(z)=\frac{c_0}{2}+
+ \sum_{j=1}^b\frac{(1+L/j)c_j z^j+(1-L/j)\overline{c_j}z^{-j}}{2},
+ \qquad d=Lc_0/2,\qquad Q=zP'+d .
+\]
+A star conjugates Laurent coefficients. With $w=\bar z$ we have
+\[
+ Y=P(z)+P^*(w)+d\log(zw),\qquad Q\cdot Q=0 ,
+\]
+where the dot product is bilinear. In particular $c_b\cdot c_b=0$,
+so its real and imaginary parts are orthogonal with equal positive
+length. Since $b>L$, $|Y|$ tends uniformly to infinity as $t\to\infty$.
+As $\partial_t|Y|^2=-2L$ initially, there is a first return
+$|Y(T,\theta_0)|=1$ with $|Y|<1$ for $0<t<T$.
+The Hopf lemma for $|Y|^2$ gives $\partial_t|Y|^2>0$ there. The return
+is a regular analytic arc with connected local sublevel side.
+
+The radial vector $Y$ is tangent to the parametrized sheet along the
+return arc. Indeed remove the isolated branch points from the open strip
+and adjoin the regular local sublevel region just described. On this
+connected set the points of germ agreement with $X$ form a nonempty
+open and relatively closed set. To see closedness, take a convergent
+subsequence of witnessing parameter points on $X$ by compactness.
+The limit is interior by $|Y|<1$. The limiting tangent planes agree,
+and the analytic graphs over a common plane coincide on an open set
+near a sufficiently late member of the sequence. They coincide as
+germs by analytic continuation. At the return arc any limiting witness
+lies on $S$ by $\Delta_\Sigma |X|^2=4$, giving the assertion by free
+boundary. This reasoning allows self-intersections.
+
+\paragraph{Circularity of the return in the parameter plane.}
+Suppose $x=zw$ varies on the return arc, and choose a regular piece
+on which $z,w$ extend as holomorphic germs in $x$. Then
+\begin{equation}\label{sr:eq:return}
+ Y\cdot Y=1,\qquad
+ Y\wedge[Q(z)\,dz/z-Q^*(w)\,dw/w]=0.
+\end{equation}
+Indeed multiplication of the bracket by $i$ gives the derivative
+transverse to the real arc by rotation of the parameter tangent.
+The radial vector is tangent to the sheet and orthogonal to the arc.
+Analyticity gives the identity of germs.
+
+First $z,w$ are algebraic over $x$. For $d=0$ the unit-length identity
+gives a nontrivial Laurent relation since $|Y|$ varies on the cylinder.
+For $d\ne0$, let $G=P(z)+P^*(w)$. Tangency gives
+\[
+ G\wedge Q\wedge Q^*+(\log x)d\wedge Q\wedge Q^*=0.
+\]
+The polynomial $d\wedge Q\wedge Q^*$ is not identically zero.
+Otherwise $d$ would be tangent on the regular cylinder, giving
+$\mathrm{II}(d,\cdot)=0$. Minimality of a surface then forces a
+planar patch, hence planarity of $X$.
+If this polynomial vanishes along the arc a nonzero component gives
+the desired relation. Otherwise one component expresses $\log x$ as
+a rational function $R(z,w)$. On $w=\bar z$ this ratio is real where
+defined, since both triple products are purely imaginary.
+Substituting in $(G+dR)\cdot(G+dR)=1$ gives a nontrivial relation.
+Indeed the projection of $G$ perpendicular to $d$ grows unboundedly
+along an open set of rays as $|z|\to\infty$ since the leading mode
+spans a real two-plane. The denominator cannot vanish on a real open
+set. In all cases substitution $w=x/z$ and clearing powers gives a
+nonzero polynomial relation in $z,x$.
+
+Continue the germ toward infinity avoiding zero and the finitely many
+zeros of the leading and constant coefficients and discriminant of its
+irreducible polynomial in $z$. Simple roots continue along these paths.
+A loop around infinity permutes finitely many roots, so on some cover
+$x=\rho^{-m}$ the root is single valued near $\rho=0$ off zero.
+The polynomial root bound gives at most polynomial growth, hence
+meromorphic extension there, also for $w=x/z$.
+If $d\ne0$, repeated circuits return the same $z,w$ but change
+$\log x$ by $-2\pi im$ each turn. The first equation of
+\eqref{sr:eq:return} is quadratic in $\log x$ with leading coefficient
+$d\cdot d>0$, a contradiction.
+
+Now $d=0$. Let $l,h$ be the pole orders of $z,w$ at zero, negative
+for zeros. Then $l+h=m>0$. By swapping the variables and conjugating
+coefficients take $l\ge h$. Write $v=P_b$ for the leading coefficient,
+so $v\cdot v=0$ and $v\cdot\bar v>0$. If $l=h$, the leading term of
+$Y$ combines nonzero multiples of $v,\bar v$, and has nonzero
+bilinear square. Hence $l>|h|$. By \eqref{sr:eq:return},
+\[
+ U=Q(z)\rho z'/z-Q^*(w)\rho w'/w=\alpha Y,\qquad \alpha\longrightarrow-lb ,
+\]
+where primes here denote derivatives in $\rho$. The limit follows
+from the dominant $z^b$ term.
+Some positive $i<b$ has $P_i$ independent of $v$, since otherwise
+all positive-frequency $c_j$ lie in its complex line and $c_0=0$
+would give planarity. Take the largest such $i$. The coefficient at
+$b+i$ in $Q\cdot Q=0$ gives $v\cdot P_i=0$, since all other pairs
+there are multiples of $v$ paired together.
+
+Pass to the quotient by the line of $v$. The leading remaining term
+from $P(z)$ has order $il$ and ratio $-il$ in $U$. For $h=0$ the
+other polynomial is bounded. For $h<0$ its negative coefficients
+of index $-j$ with $j>i$ are multiples of $c_j$ and vanish in the
+quotient, leaving order at most $i|h|<il$. Either case contradicts
+the limit of $\alpha$. For $h>0$ the other leading term is a multiple
+of $\bar v$ at order $bh$ with ratio $+bh$ in $U$. Its class and
+that of $P_i$ are independent, by pairing with $v$. Even if $bh=il$
+there is no cancellation. The leading ratio cannot be $-lb$.
+This proves circularity.
+
+\paragraph{Conclusion.}
+On the circular return arc $t=T$, $Y_t=M(\theta)Y$ with
+$M=Y\cdot Y_t>0$ near $\theta_0$. The identity extends by trigonometric
+polynomial uniqueness. Since $f_b(T)>0$, $Y(T,\cdot)$ has degree $b$,
+so comparison of highest frequencies forces $M$ constant.
+The endpoint equations already proved give just two active frequencies
+$a<L<b$. The identities for the square and speed of $\gamma$ give
+$c_b\cdot c_b=c_a\cdot c_b=0$ at $2b,a+b$. For $a=0$ this suffices.
+For $a>0$ the coefficients at $2a,b-a$ give
+$c_a\cdot c_a=\overline{c_a}\cdot c_b=0$. In the collision $b=3a$
+these two products have multipliers $1,2$ in the squared norm and
+$-a^2,2ab$ in the squared speed, so both vanish there too.
+The positive modes are circles in orthogonal planes, with a fixed
+orthogonal offset if the zero mode occurs. Independent rotations in
+those planes give the required skew field and finish the proof.
+\end{proof}

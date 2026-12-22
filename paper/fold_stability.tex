@@ -1,0 +1,391 @@
+\section{Scalar Critical Points, Boundary Folds, and Free-Boundary Index Theory}
+\label{fs:sec:boundary-fold-stability}
+
+In the scalar variational approach to the Michael--Simon--Sobolev inequality, let $\Sigma$ be a compact connected smooth immersed $n$-manifold in $\mathbb{R}^D$ ($n \ge 2$, arbitrary codimension $D - n \ge 1$) with smooth nonempty boundary $S = \partial\Sigma$, outward unit conormal $\nu$, and smooth positive weight $f > 0$. Set
+\[
+  k := n-1, \qquad q := \frac{n}{k}, \qquad \varphi := f^{1/k}, \qquad x := \log f, \qquad a := \sqrt{|\nabla x|^2 + |H|^2},
+\]
+\[
+  G := \int_\Sigma f^q\,d\mu, \qquad J_{\mathrm{int}} := \int_\Sigma f a\,d\mu, \qquad J_{\mathrm{bdry}} := \int_S f\,d\sigma, \qquad J := J_{\mathrm{int}} + J_{\mathrm{bdry}},
+\]
+normalized by scaling $X \mapsto rX$ so that $J = nG$. The sharp Michael--Simon--Sobolev inequality asks whether $J / G^{1/q} \ge n \omega_n^{1/n}$ (equivalently $G \ge \omega_n$ under $J = nG$).
+
+\paragraph{Scope and attribution.}
+Nothing in this section closes the general open case ($n \ge 3$, $D - n \ge 5$) or proves existence of smooth minimizers. Prior to our work, the sharp inequality for minimal submanifolds was known for $D - n \le 2$ (Brendle~\cite{Brendle2021}), for $D - n \le 4$ (Han--Xu~\cite{HanXu2026}, \texttt{arXiv:2608.27248}), for mass-minimizing integral fillings in every codimension (Almgren~\cite[Theorem~10]{Almgren1986}), for free-boundary minimal submanifolds of the unit ball in every codimension (Brendle~\cite{Brendle2012}, Fraser--Schoen~\cite{FraserSchoen2011}), and for $n = 2$ immersed surfaces in every codimension (Li--Wu--Zhou~\cite{LiWuZhou2026}, \texttt{arXiv:2612.22244}; see also Theorem~\ref{tl:thm:surface-tree}).
+Here we identify the boundary fold term $\nabla_\nu^\perp \zeta = (H_S)^\perp = -\mathrm{II}(\nu,\nu)$ as the sole remaining geometric obstacle for smooth critical points with nonempty boundary (Subsection~\ref{fs:subsec:hull-folds}) and derive the unconditional boundary domain-variation stability inequality, one-component disk rigidity, explicit fold instabilities, complete Jacobi Dirichlet-to-Neumann (DTN) stability characterization, and all-codimension Dirichlet-plus-translation Morse index bounds (Subsections~\ref{fs:subsec:boundary-stability}--\ref{fs:subsec:dtn-index}). Throughout, we cross-reference the companion boundary and free-boundary rigidity results of Section~\ref{sr:sec:main} (specifically Theorem~\ref{sr:thm:boundary}, Proposition~\ref{sr:prop:centers}, Theorem~\ref{sr:thm:component}, Proposition~\ref{sr:prop:spectrum}, and Theorems~\ref{sr:thm:products}--\ref{sr:thm:arc}).
+
+\subsection{The hull inequality, nondegenerate minimal critical points, and boundary folds}
+\label{fs:subsec:hull-folds}
+
+\begin{lemma}[Fenchel--Willmore--Chen hull inequality~\cite{Chen1971}]
+\label{fs:lem:hull-fwc}
+Let $S \subset \mathbb{R}^D$ be a closed immersed smooth $k$-manifold ($k \ge 1$) with trace mean curvature vector $H_S$. Then
+\[
+  \int_S |H_S|^k\,d\sigma \ge k^k \sigma_k,
+\]
+where $\sigma_k = (k+1)\omega_{k+1}$ is the area of the unit $k$-sphere. Applying the bound componentwise multiplies the right-hand side by the number $N$ of connected components of $S$.
+\end{lemma}
+
+\begin{proof}
+For each unit vector $\xi \in S^{D-1}$, at a global maximizer $x \in S$ of $\xi \cdot x$ one has $\xi \in N_x S$ and $-\mathrm{II}_S \cdot \xi \succeq 0$. The normal Gauss map $(x,\xi) \mapsto \xi$ on the unit normal bundle $N^1 S$ has Jacobian $|\det(\mathrm{II}_S \cdot \xi)|$, so by AM--GM,
+\[
+  \sigma_{D-1} \le \int_S \int_{\xi \in N^1_x S} \biggl(\frac{(-H_S\cdot \xi)_+}{k}\biggr)^k d\xi\,d\sigma
+  = a_{k,D} \int_S \Bigl(\frac{|H_S|}{k}\Bigr)^k d\sigma,
+\]
+where $a_{k,D}$ depends only on $(k,D)$ (with the inner integral a sum over two normals when $D = k+1$). Testing on the round unit $k$-sphere fixes $a_{k,D} = \sigma_{D-1}/\sigma_k$.
+\end{proof}
+
+Call a compact smooth immersed minimal submanifold $\Sigma^n \subset \mathbb{R}^D$ with smooth nonempty boundary $S$ \emph{nondegenerate} if $\ker_0 L = \{V \in C^\infty(\Sigma, N\Sigma) : LV = 0,\, V|_S = 0\} = \{0\}$, where $LV := \Delta^\perp V + \sum_{i,j} \langle \mathrm{II}_{ij}, V\rangle \mathrm{II}_{ij}$ (with nonpositive rough Laplacian $\Delta^\perp$). Call $\Sigma$ \emph{critical} if $|S|^n / |\Sigma|^{n-1}$ has zero first variation along every smooth family of minimal immersions $\Sigma_t$ with $\Sigma_0 = \Sigma$.
+
+\begin{theorem}[Nondegenerate critical minimal submanifolds, after Almgren]
+\label{fs:thm:nondeg-minimal}
+If $\Sigma^n \subset \mathbb{R}^D$ ($n \ge 2$, arbitrary codimension) is nondegenerate and critical, and $S = \partial\Sigma$ has $N$ connected components, then
+\[
+  |S|^n \ge N\, n^n \omega_n |\Sigma|^{n-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+For any smooth ambient field $y \in C^\infty(S, \mathbb{R}^D)$, extend $y$ smoothly to $\Sigma$ and deform $\Sigma$ by $y$ plus a small normal correction vanishing on $S$ to preserve minimality; invertibility of the Dirichlet Jacobi operator $L$ (nondegeneracy) supplies a smooth minimal family $\Sigma_t$ with boundary velocity $y$. Since $\delta|\Sigma| = \int_S y \cdot \nu\,d\sigma$ and $\delta|S| = -\int_S H_S \cdot y\,d\sigma$, criticality for all $y$ forces $H_S = -\lambda \nu$ with $\lambda = (n-1)|S|/(n|\Sigma|)$. Applying Lemma~\ref{fs:lem:hull-fwc} ($k=n-1$) on each component of $S$ yields $\lambda^{n-1} |S| \ge N (n-1)^{n-1} \sigma_{n-1} = N (n-1)^{n-1} n \omega_n$, which rearranges to the claim.
+\end{proof}
+
+\paragraph{Weighted Euler equations and the fold obstacle.}
+For a smooth local minimum $(\Sigma, f)$ with smooth nonempty boundary $S$ (normalized by $J = nG$), the bounded-polar elliptic regularity analysis of Section~\ref{sr:sec:boundary} (Theorem~\ref{sr:thm:boundary}) requires no smoothness hypothesis on the supporting polar $Z = \tau + \zeta$ ($|Z| \le 1$, $\nabla x = -a\tau$, $H = -a\zeta$ a.e.) and establishes:
+\begin{itemize}
+  \item $\zeta \in C^{2,\alpha}(\overline{\Sigma}, N\Sigma)$ solves $L(f\zeta) = f[(k\varphi - a)H + a\,\mathrm{II}(\tau,\tau)]$ with $\zeta|_S = 0$;
+  \item on each connected component $S_i$ of $S$, $f \equiv f_i > 0$ is constant ($\varphi \equiv \varphi_i = f_i^{1/k}$), $H = 0$, $H_S \cdot \nu = -k\varphi_i$, and $(H_S)^\perp = -\mathrm{II}(\nu,\nu) = \nabla_\nu^\perp \zeta$;
+  \item the smooth vector field $P = \nabla x + H$ is flat to all orders at $S$, and every collar of $S_i$ contains a nonempty open region where $f \equiv f_i$ and $H = 0$ (forcing $H \equiv 0$ and $f = \text{const}$ globally whenever $X$, $H$, or $f$ is real analytic on $\operatorname{int}(\Sigma)$).
+\end{itemize}
+If $\nabla_\nu^\perp \zeta \equiv 0$ on $S$, then $|H_S| = k\varphi$ on $S$, and Lemma~\ref{fs:lem:hull-fwc} applied to $S$ alone immediately gives
+\[
+  n G = J \ge \int_S f\,d\sigma = \int_S \varphi^k\,d\sigma = \int_S \Bigl(\frac{|H_S|}{k}\Bigr)^k d\sigma \ge N \sigma_k = N n\omega_n,
+\]
+so $G \ge N\omega_n$ regardless of interior force. Thus, for smooth local minima with nonempty boundary, a nonzero boundary fold term $\nabla_\nu^\perp \zeta = -\mathrm{II}(\nu,\nu)$ on $S$ is the sole geometric obstacle. Such degenerate fold critical points exist in every dimension $n \ge 2$: every non-flat free-boundary minimal submanifold $\Sigma^n \subset B^D$ satisfies the weighted Euler system with $f \equiv 1$ and $Z = X$ ($\zeta = X^\perp \in \ker_0 L$, $\nabla_\nu^\perp \zeta = -\mathrm{II}(\nu,\nu) \not\equiv 0$).
+
+\subsection{Unconditional boundary domain-variation stability and rigidity}
+\label{fs:subsec:boundary-stability}
+
+Let $A_S^\Sigma$ denote the scalar-valued second fundamental form of $S$ in $(\Sigma,g)$ with respect to the outward unit conormal $\nu$, so $\langle A_S^\Sigma(e_\alpha), e_\beta \rangle = \langle \nabla^\Sigma_{e_\alpha}\nu, e_\beta\rangle$, $h_S := \operatorname{tr}_S A_S^\Sigma = -H_S\cdot\nu = k\varphi_i$ on $S_i$, and let $(A_S^\Sigma)_0 := A_S^\Sigma - \varphi_i I_{n-1}$ be its traceless part. Put
+\[
+  C := |\nabla_\nu^\perp \zeta|^2 + |\mathrm{II}(\nu,\cdot)|_S^2 - |(A_S^\Sigma)_0|^2 = -\operatorname{Ric}_\Sigma(\nu,\nu) - |(A_S^\Sigma)_0|^2 \qquad \text{on } S,
+\]
+where $|\mathrm{II}(\nu,\cdot)|_S^2 := \sum_{\alpha=1}^{n-1} |\mathrm{II}(\nu, e_\alpha)|^2$ for an orthonormal frame $\{e_\alpha\}_{\alpha=1}^{n-1}$ of $TS$.
+
+\begin{theorem}[Unconditional boundary domain-variation stability]
+\label{fs:thm:bdry-stability}
+Let $(\Sigma^n, f)$ be a smooth local minimum of $J/G^{1/q}$ in $\mathbb{R}^D$ ($n \ge 2$, arbitrary codimension) with smooth nonempty boundary $S$, allowing interior force and without any polar regularity assumption. Then for every $v \in C^\infty(S)$,
+\begin{equation}
+\label{fs:eq:bdry-stab-ric}
+  \int_S f \Bigl[ |\nabla_S v|^2 - \bigl(\operatorname{Ric}_\Sigma(\nu,\nu) + |A_S^\Sigma|^2\bigr) v^2 \Bigr] d\sigma
+  + \frac{k}{nG} \biggl( \int_S f \varphi v\,d\sigma \biggr)^2 \ge 0.
+\end{equation}
+Equivalently,
+\begin{equation}
+\label{fs:eq:bdry-stab-C}
+  \int_S f \Bigl[ |\nabla_S v|^2 + \bigl(C - k\varphi^2\bigr) v^2 \Bigr] d\sigma
+  + \frac{k}{nG} \biggl( \int_S f \varphi v\,d\sigma \biggr)^2 \ge 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Extend $(\Sigma, X, f)$ smoothly across $S$ to a slightly larger manifold $\widetilde{\Sigma} \supset \Sigma$ with smooth immersion $\widetilde{X}$ and positive weight $\widetilde{f}$. Because all derivatives of $P = \nabla x + H$ vanish on $S$ from inside, all derivatives of $\nabla_{\tilde{g}} \log \widetilde{f}$ and $\widetilde{H}$ vanish on $S$ from outside as well. In signed geodesic normal distance $r$ to $S$ in $(\widetilde{\Sigma},\tilde{g})$ ($r > 0$ outside $\Sigma$, $\partial_r = \nu$ on $S$), Taylor's theorem gives for every $N \ge 1$ a constant $C_N$ such that on a compact collar $|r| \le \delta$,
+\[
+  |\nabla_{\tilde{g}} \log \widetilde{f}| \le C_N |r|^N, \qquad |\widetilde{H}| \le C_N |r|^N, \qquad |\widetilde{f} - f_i| \le C_N |r|^N \text{ near } S_i.
+\]
+For $v \in C^\infty(S)$ and small $t$, let $\Sigma_t := \{r \le t v(y)\} \subset \widetilde{\Sigma}$ with boundary $S_t = \{r = t v(y)\}$, and pull $(\widetilde{X}, \widetilde{f})|_{\Sigma_t}$ back to $\Sigma$ by smooth diffeomorphisms $\psi_t \colon \Sigma \to \Sigma_t$ ($\psi_0 = \operatorname{id}$). Because $\Sigma_t \triangle \Sigma \subset \{|r| \le C|t|\}$ has measure $O(|t|)$ and $\tilde{a} = O(|r|^N)$,
+\begin{align*}
+  J_{\mathrm{int}}(t) &= J_{\mathrm{int}}(0) + O(|t|^{N+1}), \qquad
+  J_{\mathrm{bdry}}(t) = \sum_i f_i |S_{i,t}| + O(|t|^N), \\
+  G(t) &= G(0) + \sum_i f_i^q \Delta V_i(t) + O(|t|^{N+1})
+\end{align*}
+for every $N \ge 1$, where $\Delta V_i(t)$ is the signed volume swept across $S_i$. Standard first and second variation of hypersurface area and signed swept volume along the geodesic normal variation $t \mapsto (y, t v(y))$ give (using $f_i^q = f_i \varphi_i$ and $h_S = k\varphi_i$ on $S_i$):
+\begin{align*}
+  G'(0) &= \sum_i f_i \varphi_i \int_{S_i} v\,d\sigma, & G''(0) &= \sum_i k f_i \varphi_i^2 \int_{S_i} v^2\,d\sigma, \\
+  J'(0) &= \sum_i f_i \int_{S_i} h_S v\,d\sigma = k G'(0), &
+  J''(0) &= \sum_i f_i \int_{S_i} \Bigl[ |\nabla_S v|^2 - \bigl(\operatorname{Ric}_\Sigma(\nu,\nu) + |A_S^\Sigma|^2 - h_S^2\bigr) v^2 \Bigr] d\sigma.
+\end{align*}
+Since $J(0) = nG(0)$ and $J'(0) = kG'(0)$, local minimality of $n\log J - k\log G$ yields
+\[
+  0 \le G(0)(n\log J - k\log G)''(0) = J''(0) - k G''(0) - \frac{J'(0)^2}{nG(0)} + \frac{k G'(0)^2}{G(0)}.
+\]
+The $h_S^2 = k^2 \varphi_i^2$ term cancels $-k G''(0)$ identically on each $S_i$, while $-k^2/(nG) + k/G = k/(nG)$, proving~\eqref{fs:eq:bdry-stab-ric}. Since $H = \mathrm{II}(\nu,\nu) + \operatorname{tr}_S \mathrm{II} = 0$ on $S$, the Gauss equation gives $-\operatorname{Ric}_\Sigma(\nu,\nu) = |\mathrm{II}(\nu,\nu)|^2 + |\mathrm{II}(\nu,\cdot)|_S^2$, while $|A_S^\Sigma|^2 = k\varphi^2 + |(A_S^\Sigma)_0|^2$ and $-\mathrm{II}(\nu,\nu) = \nabla_\nu^\perp \zeta$, yielding~\eqref{fs:eq:bdry-stab-C}.
+\end{proof}
+
+\begin{corollary}[One-component disk rigidity, free-boundary deviation, spectral/moment bounds, and capillary rigidity]
+\label{fs:cor:bdry-consequences}
+Let $(\Sigma^n, f)$ be a smooth local minimum as in Theorem~\ref{fs:thm:bdry-stability}, with boundary components $S = S_1 \cup \dots \cup S_N$ and mass fractions $p_i := f_i |S_i|/(nG) \in (0,1]$.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Global weight test:} Testing~\eqref{fs:eq:bdry-stab-C} with $v = \varphi_i^{-1}$ on $S_i$ gives
+  \[
+    \int_S f \varphi^{-2} C\,d\sigma \ge \frac{k J_{\mathrm{bdry}} J_{\mathrm{int}}}{nG} \ge 0.
+  \]
+  \item[\textup{(b)}] \emph{One-component averaged disk rigidity} (sharpened in Theorem~\ref{sr:thm:component}): If \textbf{even one} connected component $S_1$ satisfies $\int_{S_1} C\,d\sigma \le 0$---in particular if $\operatorname{Ric}_\Sigma(\nu,\nu) \ge 0$ on $S_1$, or if $\Sigma^n \subset \mathbb{R}^{n+1}$ is weakly convex near $S_1$, with no interior curvature assumption in any dimension $n \ge 2$ and any codimension $D - n \ge 1$---then $\Sigma$ is a single flat round $n$-ball with constant weight $f$.
+  \item[\textup{(c)}] \emph{Free-boundary deviation bound:} If $(\Sigma,1)$ is minimal ($f \equiv 1$, $H \equiv 0$, $|S| = n|\Sigma|$) with centroid $\bar{X} := |S|^{-1}\int_S X\,d\sigma$, then for every $p \in \mathbb{R}^D$,
+  \begin{equation}
+  \label{fs:eq:fb-dev}
+    \int_S C |X - p|^2\,d\sigma \ge (n-1) \int_S |X - \bar{X} - \nu|^2\,d\sigma.
+  \end{equation}
+  \item[\textup{(d)}] \emph{Single-component intrinsic/moment bounds and $n=2$ doubling exclusion:} On each component $S_i$ (with first nonzero Laplace eigenvalue $\mu_1(S_i) > 0$ and centroid $\bar{X}_i := |S_i|^{-1}\int_{S_i} X\,d\sigma$),
+  \begin{align}
+    \max_{S_i} C &\ge k\varphi_i^2 - \mu_1(S_i), \nonumber \\
+    \int_{S_i} C |X - p|^2\,d\sigma &\ge k \int_{S_i} \bigl(\varphi_i^2 |X - \bar{X}_i|^2 - 1\bigr)\,d\sigma + k(1 - p_i)\varphi_i^2 |S_i| |\bar{X}_i - p|^2 \qquad (\forall p \in \mathbb{R}^D). \label{fs:eq:comp-moment}
+  \end{align}
+  When $n = 2$ (where $(A_S^\Sigma)_0 \equiv 0$, $C = -K_\Sigma$, and $S_i \cong S^1(L_i)$ has length $L_i = |S_i|$), every component satisfies the averaged bound
+  \begin{equation}
+  \label{fs:eq:n2-avg-curv}
+    \frac{1}{L_i} \int_{S_i} (-K_\Sigma)\,ds \ge f_i^2 - \Bigl(\frac{2\pi}{L_i}\Bigr)^2.
+  \end{equation}
+  In particular, every free-boundary minimal surface $\Sigma^2 \subset B^D$ ($f \equiv 1$, $-K_\Sigma = |\mathrm{II}(\nu,\nu)|^2$) having a boundary component $S_i$ with $L_i^{-1}\int_{S_i} |\mathrm{II}(\nu,\nu)|^2\,ds < 1 - (2\pi/L_i)^2$---including all sufficiently advanced members of any sequence of immersed connected-boundary $m$-sheeted ($m \ge 2$) equatorial-disk doublings in $B^3$ (or embedded doublings in $B^D$, $D \ge 4$) with $L \to 2\pi m$ and $|\mathrm{II}(\nu,\nu)| \to 0$---is strictly unstable.
+  \item[\textup{(e)}] \emph{Spherical-boundary contact identity and non-orthogonal capillary hypersurface rigidity:} Let $(\Sigma^n,1)$ ($n \ge 2$, arbitrary codimension) be a compact connected smooth minimal critical point ($H \equiv 0$, $|S| = n|\Sigma|$, $H_S = -k\nu - \mathrm{II}(\nu,\nu)$, and $\zeta \in \ker_0 L$ with $\nabla_\nu^\perp \zeta = -\mathrm{II}(\nu,\nu)$) whose boundary $S$ lies in a sphere $\partial B_R(p)$. Then $R \ge 1$ (with $R = 1 \iff$ free boundary in $B_1(p)$) and
+  \[
+    \langle (X - p)^\perp, \mathrm{II}(\nu,\nu) \rangle = k\bigl(1 - \langle X - p, \nu\rangle\bigr) \qquad \text{everywhere on } S.
+  \]
+  In codimension $1$ ($D = n+1$, possibly nonorientable), if $R > 1$ and $\langle X - p, \nu\rangle$ is constant on $S$ (constant contact angle with $\partial B_R(p)$), then $\langle X - p, \nu\rangle \equiv 1$, $\mathrm{II}(\nu,\cdot) \equiv 0$ everywhere on $S$, and $\zeta \equiv 0$ on $\Sigma$. Consequently $(\Sigma,1)$ obeys the sharp isoperimetric inequality $|S|^n \ge n^n \omega_n |\Sigma|^{n-1}$ by Lemma~\ref{fs:lem:hull-fwc}, and if $(\Sigma,1)$ is a smooth local minimum then $\Sigma$ is a single flat unit $n$-ball slicing $\partial B_R(p)$ at contact angle $\arcsin(1/R)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Since $\varphi_i$ is constant on $S_i$, $\nabla_S v = 0$, $\int_S f\varphi v = J_{\mathrm{bdry}}$, and $-k J_{\mathrm{bdry}} + (k/(nG)) J_{\mathrm{bdry}}^2 = -k J_{\mathrm{bdry}} J_{\mathrm{int}}/(nG)$.
+
+(b) Put $M_1 := f_1 |S_1| \le nG$ and $B_1 := f_1 \varphi_1^{-2} \int_{S_1} C\,d\sigma \le 0$. Testing~\eqref{fs:eq:bdry-stab-C} with $v = \varphi_1^{-1}\mathbf{1}_{S_1}$ yields $0 \le B_1 - k M_1(1 - M_1/(nG)) \le 0$. Thus $B_1 = 0$ and $M_1 = nG$, forcing $S = S_1$ (connected) and $J_{\mathrm{int}} = 0$ (hence $H \equiv 0$ and $f \equiv f_1$). Rescale $X \mapsto \varphi_1 X$ and $f \mapsto 1$, preserving $|S| = n|\Sigma|$ and $\int_S C = 0$. The positive semidefinite form $I(v) = \int_S(|\nabla_S v|^2 + (C-k)v^2)\,d\sigma + (k/|S|)(\int_S v)^2 \ge 0$ satisfies $I(1) = \int_S C = 0$; polarization gives $I(1,w) = \int_S C w = 0$ for all $w \in C^\infty(S)$, so $C \equiv 0$ pointwise on $S$. By~\eqref{fs:eq:fb-dev} (proved in (c) below), $X - \bar{X} \equiv \nu$ on $S$; differentiating along $T \in TS$ yields $D_T \nu = T \in TS$, so $(A_S^\Sigma)_0 \equiv 0$ and $\mathrm{II}(\nu,T) \equiv 0$ on $S$. Then $C = |\mathrm{II}(\nu,\nu)|^2 \equiv 0$ gives $\zeta = (X-\bar{X})^\perp \equiv 0$ by Aronszajn unique continuation~\cite{Aronszajn1957}, and the covering argument of Proposition~\ref{sr:prop:centers} forces $\Sigma$ to be a single flat round $n$-ball with constant weight. Note $\operatorname{Ric}_\Sigma(\nu,\nu) \ge 0$ gives $C \le 0$ by Gauss, and weak convexity in $\mathbb{R}^{n+1}$ with $H = 0$ on $S_1$ gives $\mathrm{II} = 0$ on $S_1$.
+
+(c) Apply~\eqref{fs:eq:bdry-stab-C} ($f=\varphi=1$, $nG=|S|$) to $v_j = (X-p)_j$ and sum over $j=1,\dots,D$, using $\sum_j |\nabla_S X_j|^2 = n-1$ and $\int_S |X-p|^2 - |S|^{-1}|\int_S(X-p)|^2 = \int_S |X-\bar{X}|^2$. By minimality, $\int_S (X-\bar{X})\cdot\nu = n|\Sigma| = |S|$, so $\int_S |X-\bar{X}-\nu|^2 = \int_S(|X-\bar{X}|^2 - 1)$, giving~\eqref{fs:eq:fb-dev}.
+
+(d) Testing~\eqref{fs:eq:bdry-stab-C} with a first nonzero eigenfunction of $-\Delta_{S_i}$ extended by $0$ outside $S_i$ gives $\max_{S_i} C \ge k\varphi_i^2 - \mu_1(S_i)$. Testing with $v_j = (X-p)_j \mathbf{1}_{S_i}$ and summing over $j$ gives~\eqref{fs:eq:comp-moment}. For $n=2$, adding~\eqref{fs:eq:bdry-stab-C} for $\cos(2\pi s/L_i)\mathbf{1}_{S_i}$ and $\sin(2\pi s/L_i)\mathbf{1}_{S_i}$ gives~\eqref{fs:eq:n2-avg-curv}.
+
+(e) Integrating $\Delta_\Sigma |X-p|^2 = 2n$ gives $|S| = n|\Sigma| = \int_S \langle X-p,\nu\rangle \le R|S|$, so $R \ge 1$ with equality iff $X - p \equiv \nu$ on $S$. Because $|X-p|^2 \equiv R^2$ on $S$, differentiating twice along a geodesic orthonormal frame $\{e_\alpha\}$ of $TS$ gives $\langle X-p, e_\alpha\rangle = 0$ and $0 = k + \langle X-p, H_S\rangle = k - k\langle X-p,\nu\rangle - \langle(X-p)^\perp, \mathrm{II}(\nu,\nu)\rangle$. If $D = n+1$, $R > 1$, and $\langle X-p,\nu\rangle$ is constant on $S$, integration forces $\langle X-p,\nu\rangle \equiv 1$, hence $|(X-p)^\perp|^2 = R^2 - 1 > 0$ on $S$. Locally choosing a smooth unit normal $N$, $(X-p)^\perp = \pm\sqrt{R^2-1}\,N$ with locally constant sign, so the contact identity forces $\mathrm{II}(\nu,\nu) \equiv 0$, and the normal component of $D_T(X-p) = T \in TS$ (using $\langle D_T N, N\rangle = 0$) gives $\mathrm{II}(T,\nu) \equiv 0$ on $S$. Thus $\nabla_\nu^\perp \zeta = -\mathrm{II}(\nu,\nu) \equiv 0$ and $\zeta|_S = 0$ force $\zeta \equiv 0$ on $\Sigma$, while $\operatorname{Ric}_\Sigma(\nu,\nu) \equiv 0$ on $S$ forces the flat unit $n$-ball at any local minimum by (b).
+\end{proof}
+
+\begin{corollary}[Multi-component boundary]
+\label{fs:cor:multi-comp}
+Let $(\Sigma^n, f)$ be a smooth local minimum as in Theorem~\ref{fs:thm:bdry-stability} whose boundary $S = S_1 \cup \dots \cup S_N$ has $N \ge 2$ connected components. Set $M_i := f_i |S_i|$ and $B_i := f_i \varphi_i^{-2} \int_{S_i} C\,d\sigma$. Then for every $i \ne j$,
+\begin{equation}
+\label{fs:eq:multi-comp}
+  \frac{B_i - k M_i}{M_i^2} + \frac{B_j - k M_j}{M_j^2} \ge 0.
+\end{equation}
+In particular, at least $N - 1$ components satisfy $|S_i|^{-1}\int_{S_i} C\,d\sigma \ge (n-1)\varphi_i^2$ (ruling out any sequence of free-boundary minimal submanifolds in $B^D$ with $N \ge 2$ boundary components that are stable under the domain variations of Theorem~\ref{fs:thm:bdry-stability} and along which $|S_i|^{-1}\int_{S_i} |\mathrm{II}(\nu,\nu)|^2\,d\sigma \to 0$ on at least two components, such as multi-sheeted equatorial ball doublings converging $C^2$ to the equatorial $n$-ball near their boundaries).
+\end{corollary}
+
+\begin{proof}
+Test~\eqref{fs:eq:bdry-stab-C} with $v = (M_j/\varphi_i)\mathbf{1}_{S_i} - (M_i/\varphi_j)\mathbf{1}_{S_j}$, which has $\nabla_S v = 0$ and $\int_S f\varphi v = 0$, and divide by $M_i^2 M_j^2$.
+\end{proof}
+
+\subsection{Explicit fold instabilities and the constant-\texorpdfstring{$|H_S|$}{|H\_S|} spectral threshold}
+\label{fs:subsec:explicit-instab}
+
+On any compact connected smooth free-boundary minimal submanifold $\Sigma^n \subset B^D$ ($f \equiv 1$, $nG = |S|$, $X = \nu$ on $S$), differentiating $\nu = X$ along $T \in TS$ gives $A_S^\Sigma = I_{n-1}$, $(A_S^\Sigma)_0 = 0$, and $\mathrm{II}(\nu,T) = 0$, so~\eqref{fs:eq:bdry-stab-C} reduces to
+\begin{equation}
+\label{fs:eq:fb-bdry-form}
+  I(v) := \int_S \Bigl[ |\nabla_S v|^2 + \bigl(|\mathrm{II}(\nu,\nu)|^2 - (n-1)\bigr) v^2 \Bigr] d\sigma
+          + \frac{n-1}{|S|} \biggl(\int_S v\,d\sigma\biggr)^2 \ge 0.
+\end{equation}
+
+\begin{theorem}[All critical catenoids and rotational collars, every $n \ge 2$]
+\label{fs:thm:crit-catenoid}
+For every $n \ge 2$ and every $D \ge n+1$, the $n$-dimensional critical catenoid in $B^{n+1} \subset B^D$ (with $f \equiv 1$) is strictly unstable for $J/G^{1/q}$. More generally, no rotational minimal collar $\Sigma^n \subset \mathbb{R}^D$ satisfying $H_S \cdot \nu = -(n-1)$ and $|S| = n|\Sigma|$ (with $f \equiv 1$) is a smooth local minimum of $J/G^{1/q}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{sr:prop:centers}, any such rotational minimal collar is free-boundary minimal in a single unit ball. Rescale the profile so its waist lies at $t=0$ with $r(0)=1$, $r'(0)=0$, solving $r r'' = (n-1)(1+r'^2)$, $r'(t) = \operatorname{sgn}(t)\sqrt{r(t)^{2n-2}-1}$, and write $X(t,\theta) = R^{-1}(r(t)\theta, t)$ on $[t_1,t_2]$. The condition $H_S\cdot\nu = -(n-1) < 0$ at both ends forces $t_1 < 0 < t_2$. Put $u_i := r(t_i) > 1$, $t(u) := \int_1^u dw/\sqrt{w^{2n-2}-1}$, $F(u) := t(u) - u/\sqrt{u^{2n-2}-1}$, and $g(u) := \sqrt{u^{2n-2}-1}/u^n$. Then $1/R = g(u_1) = g(u_2)$, and equating axial centers $X(t_i) - \nu(t_i)$ gives $F(u_1) + F(u_2) = 0$.
+
+At $u_0 := n^{1/(2n-2)} > 1$, substituting $w^{2n-2} = 1 + (n-1)s$ ($s \in [0,1]$) gives $dw = \tfrac{1}{2} w^{3-2n}\,ds \le \tfrac{1}{2}\,ds$, hence $t(u_0) \le (n-1)^{-1/2} < u_0 (n-1)^{-1/2}$ and $F(u_0) < 0$. To rule out asymmetric collars ($u_1 \ne u_2$), put $z = u^2$, $z_0 = u_0^2 = n^{1/(n-1)}$, and $h(z) := z^{-1} - z^{-n} = g(\sqrt{z})^2$, which increases on $(1,z_0)$ and decreases on $(z_0,\infty)$. Assuming $1 < u_1 < u_0 < u_2$ and writing $z_1 = z_0 e^{-s}$ ($s > 0$), we have $h(z_0 e^s) - h(z_0 e^{-s}) = 2 z_0^{-1}(\sinh(ns)/n - \sinh s) > 0$, so $h(z_2) = h(z_1) < h(z_0^2/z_1)$ forces $z_2 > z_0^2/z_1$, i.e.\ $y_1 y_2 > n$ for $y_i := u_i^{n-1}$ ($1 < y_1 < \sqrt{n} < y_2$). Along $g(u_1)^2 = g(u_2)^2 = c$, direct differentiation gives $F'(u)/(g^2)'(u) = \frac{n-1}{2c^{3/2}} \frac{y}{n - y^2}$, whence
+\[
+  \frac{d}{du_1}\bigl(F(u_1) + F(u_2)\bigr) = (g^2)'(u_1)\frac{n-1}{2c^{3/2}} \frac{(y_1+y_2)(y_1 y_2 - n)}{(n - y_1^2)(y_2^2 - n)} > 0.
+\]
+Hence $F(u_1) + F(u_2) < 2 F(u_0) < 0$, contradiction.
+
+Therefore $u_1 = u_2 = r(T)$ and $t_1 = -t_2 = -T$ (symmetric critical catenoid), with $F(r(T)) = 0$. Since $F' > 0$ and $F(u_0) < 0$, we obtain $r(T) > u_0$ and $r'(T)^2 = r(T)^{2n-2} - 1 > n-1$. The rescaled boundary normal curvature satisfies $|\mathrm{II}(\nu,\nu)|^2 = R^2 \kappa_t(T)^2 = (n-1)^2/r'(T)^2 < n-1$ on both components, violating Corollary~\ref{fs:cor:multi-comp} (with $v = +1$ on $S_1$ and $v = -1$ on $S_2$ giving $I(v) < 0$).
+\end{proof}
+
+\begin{theorem}[Critical M\"obius band in $B^4$]
+\label{fs:thm:crit-mobius}
+Fraser--Schoen's critical M\"obius band $\Sigma^2 \subset B^4$~\cite{FraserSchoen2016} (connected boundary $S \cong S^1$, codimension $2$, $f \equiv 1$) is strictly unstable for $J/G^{1/q}$.
+\end{theorem}
+
+\begin{proof}
+Parameterize $\Sigma$ by $[-T,T] \times (\mathbb{R}/2\pi\mathbb{Z})$ modulo $(t,\theta) \sim (-t,\theta+\pi)$, where $\tanh T = 1/\sqrt{3}$ and
+\[
+  X(t,\theta) = \frac{1}{\sqrt{6}}\bigl(2\sinh t\cos\theta,\, 2\sinh t\sin\theta,\, \cosh(2t)\cos(2\theta),\, \cosh(2t)\sin(2\theta)\bigr).
+\]
+One checks $X_{tt} + X_{\theta\theta} = 0$, $X_t \cdot X_\theta = 0$, $|X_t|^2 = |X_\theta|^2 = \lambda(t)^2 = \frac{1}{3}(\cosh(2t) + \cosh(4t))$, $|X(T,\theta)| = 1$, $X_t(T,\theta) = \sqrt{3}X(T,\theta)$, $\lambda(T) = \sqrt{3}$, and $L = |S| = 2\pi\sqrt{3}$. For $u(t) = 3\lambda(t)^2$, $u(T)=9$, $u'(T)=18\sqrt{3}$, $u''(T)=120$, so $|\mathrm{II}(\nu,\nu)|^2 = -K_\Sigma(T) = \frac{1}{2\lambda(T)^2}(\log u)''(T) = \frac{2}{9}$. Testing~\eqref{fs:eq:fb-bdry-form} with $v(\theta) = \cos\theta$ (or applying~\eqref{fs:eq:n2-avg-curv}: $\frac{2}{9} < 1 - \frac{1}{3} = \frac{2}{3}$) yields $I(\cos\theta) = -\frac{4}{9}\pi\sqrt{3} < 0$.
+\end{proof}
+
+\begin{theorem}[Connected-boundary $O(p+1)\times O(q+1)$-invariant free-boundary minimal hypersurfaces, $n \ge 3$]
+\label{fs:thm:opq-hypersurfaces}
+Let $p, q \ge 1$, $n = p+q+1 \ge 3$, and let $\Sigma^n \cong D^{p+1}\times S^q \subset B^{n+1} \subset B^D$ be any compact smooth $O(p+1)\times O(q+1)$-invariant free-boundary minimal hypersurface with connected boundary $S \cong S^p(r_1) \times S^q(r_2)$ ($r_1^2 + r_2^2 = 1$, $r_1,r_2 > 0$), arising from any free-boundary intersection point $a_k > 0$ ($k \ge 1$) of the smooth profile curve from $(0,1)$. Then $(\Sigma,1)$ is strictly unstable under~\eqref{fs:eq:fb-bdry-form}.
+\end{theorem}
+
+\begin{proof}
+Parameterize the unrescaled smooth profile by arclength $(r_1(s),r_2(s))$ from $(0,1)$ with tangent angle $\theta(s)$ ($(r_1',r_2') = (\cos\theta,\sin\theta)$, $\theta(0)=0$). Minimality reads $\theta'(s) = q\cos\theta/r_2 - p\sin\theta/r_1$, which traps $\theta(s) \in (0,\pi/2)$ for all $s > 0$. After rescaling into $B^{n+1}$ with $x_k := r_1^2 \in (0,1)$, the spherical principal curvatures on $S$ are $r_2/r_1$ (mult.\ $p$) and $-r_1/r_2$ (mult.\ $q$), so $H=0$ gives $|\mathrm{II}(\nu,\nu)|^2 = t_k^2 / (x_k(1-x_k))$ where $t_k := p - (p+q)x_k$.
+
+Let $P \colon \mathbb{R}^{p+1}\times \mathbb{R}^{q+1} \to \mathbb{R}^{p+1}$ be orthogonal projection. Off the measure-zero core $\{r_1 = 0\}$, $\Delta_\Sigma |PX|^2 = 2\operatorname{tr}_{T\Sigma}(P) = 2(p + \cos^2\theta)$, while $\partial_\nu |PX|^2 = 2x_k$ on $S$. Integrating over $\Sigma$ and using $|S| = n|\Sigma|$ (the Laplacian projection identity) yields
+\[
+  n x_k = p + \frac{1}{|\Sigma|} \int_\Sigma \cos^2\theta\,d\mu \in (p, p+1),
+\]
+since $0 < \cos^2\theta < 1$ on $\operatorname{int}(\Sigma) \setminus \{r_1 = 0\}$. Moreover $x_k \ne x_* := p/(p+q)$, else the profile would coincide with the Clifford ray $r_2 = \sqrt{q/p}\,r_1$ by ODE uniqueness, contradicting $(r_1(0),r_2(0))=(0,1)$. Thus $x_k \in (p/n, (p+1)/n) \setminus \{x_*\}$. If $x_k > x_*$, then $t_k < 0$ and $p+1-n x_k > 0$, so a first spherical harmonic $v$ on $S^p(r_1)$ gives $I(v)/\int_S v^2 = p/x_k - (p+q) + t_k^2/(x_k(1-x_k)) = t_k(p+1-nx_k)/(x_k(1-x_k)) < 0$. If $x_k < x_*$, then $t_k > 0$ and $p-nx_k < 0$, so a first spherical harmonic $v$ on $S^q(r_2)$ gives $I(v)/\int_S v^2 = q/(1-x_k) - (p+q) + t_k^2/(x_k(1-x_k)) = t_k(p-nx_k)/(x_k(1-x_k)) < 0$.
+\end{proof}
+
+\begin{proposition}[Unifying Bhatia--Davis spectral threshold for constant $|H_S|$]
+\label{fs:prop:bhatia-davis}
+Let $\Sigma^n \subset B^D$ ($n \ge 2$, arbitrary codimension) be a compact connected smooth non-flat free-boundary minimal submanifold whose boundary $S$ has constant $|H_S|$ (equivalently constant $|\mathrm{II}(\nu,\nu)| = c > 0$). Expand $X|_S = \sum_{\alpha \ge 0} X_\alpha$ into $L^2(S)$-orthogonal eigencomponents of $-\Delta_S$ with distinct eigenvalues $0 = \mu_0 < \mu_1 < \dots$. If $X|_S$ is supported on eigenspaces with $\mu_\alpha < n$, then $(\Sigma,1)$ is strictly unstable under~\eqref{fs:eq:fb-bdry-form}. (If $\mu_\alpha \le n$, stability forces $X|_S$ to be $2$-type on $\{\mu_{\min}, n\}$ with $c^2 = k - \mu_{\min}$.)
+\end{proposition}
+
+\begin{proof}
+Since $\int_S X = \int_S \nu = 0$, every $X_\alpha$ has mean zero on $S$. Define a discrete random variable $M$ with $\mathbb{P}(M = \mu_\alpha) = |S|^{-1}\int_S |X_\alpha|^2\,d\sigma$. Because $|X|=1$, $|\nabla_S X|^2 = k = n-1$, and $|\Delta_S X|^2 = |H_S|^2 = k^2 + c^2$, we have $\mathbb{E}[M] = k$ and $\operatorname{Var}(M) = c^2 > 0$. Setting $\mu_{\min} := \min\operatorname{supp}(M) < k < \mu_{\max} := \max\operatorname{supp}(M) < n = k+1$, the Bhatia--Davis identity gives
+\[
+  c^2 = \operatorname{Var}(M) = (\mu_{\max} - k)(k - \mu_{\min}) - \mathbb{E}\bigl[(\mu_{\max}-M)(M-\mu_{\min})\bigr] < k - \mu_{\min}.
+\]
+Any nonzero scalar coordinate $v$ of $X_{\alpha_{\min}}$ therefore satisfies $I(v) = (\mu_{\min} + c^2 - k)\int_S v^2\,d\sigma < 0$.
+\end{proof}
+
+Theorems~\ref{fs:thm:crit-catenoid}--\ref{fs:thm:opq-hypersurfaces}, the spherical minimal product patch exclusion (Theorem~\ref{sr:thm:products}), and the $n=2$ rotational and finite-spectrum boundary arc exclusions (Theorem~\ref{sr:thm:arc}) are all instances of Proposition~\ref{fs:prop:bhatia-davis}; for variable $|H_S|$, see Proposition~\ref{sr:prop:spectrum}.
+
+\subsection{Jacobi-field second variation, DTN spectral gap, and all-codimension Morse index}
+\label{fs:subsec:dtn-index}
+
+Assume now $f \equiv 1$ and $H \equiv 0$ on $\Sigma$ ($|S| = n|\Sigma|$, $H_S = -(n-1)\nu + \nabla_\nu^\perp \zeta$, $\zeta \in \ker_0 L$). For any normal Jacobi field $V \in C^\infty(\Sigma, N\Sigma)$ ($LV = 0$, unrestricted boundary values) and smooth $W \in C^\infty(\Sigma, N\Sigma)$, along $X_t = X + tV + \tfrac{1}{2}t^2 W$ both $DH(X)[W] = LW$ and $Q(V,V) := D^2 H(X)[V,V]$ are purely normal, so $H_t = \tfrac{1}{2}t^2(Q(V,V) + LW) + O(t^3)$.
+
+\begin{lemma}[Unrestricted solvability of $L$]
+\label{fs:lem:unrestricted-L}
+For every $F \in C^\infty(\Sigma, N\Sigma)$ there exists $W \in C^\infty(\Sigma, N\Sigma)$ (with unrestricted boundary value $W|_S$) solving $LW = F$ on $\Sigma$.
+\end{lemma}
+
+\begin{proof}
+Let $\{\psi_1,\dots,\psi_M\}$ be an $L^2(\Sigma)$-orthonormal basis of $\ker_0 L$. By Aronszajn unique continuation, the boundary sections $\eta_j := \nabla_\nu^\perp \psi_j$ are linearly independent in $C^\infty(S, N\Sigma)$. Choose $g_1,\dots,g_M \in C^\infty(S, N\Sigma)$ with $\int_S g_i \cdot \eta_j\,d\sigma = \delta_{ij}$ and extend each smoothly to $G_i \in C^\infty(\Sigma, N\Sigma)$. By Green's identity, $\int_\Sigma (LG_i)\cdot\psi_j = -\delta_{ij}$, so $W_1 := -\sum_i (\int_\Sigma F\cdot\psi_i) G_i$ makes $F - LW_1 \perp \ker_0 L$. By Fredholm theory for the Dirichlet operator $L$, there exists $W_0$ with $W_0|_S = 0$ and $LW_0 = F - LW_1$; set $W := W_0 + W_1$.
+\end{proof}
+
+\begin{theorem}[Normal Jacobi-field second variation]
+\label{fs:thm:jacobi-2nd}
+Let $(\Sigma^n,1)$ be a smooth minimal local minimum of $J/G^{1/q}$ with smooth nonempty boundary $S$. Then every normal Jacobi field $V \in C^\infty(\Sigma, N\Sigma)$ ($LV = 0$) has zero first variation and obeys
+\begin{equation}
+\label{fs:eq:jacobi-Q2}
+\begin{split}
+  Q_2(V) := {}&\int_S \Bigl[ |\nabla_S^{\perp\Sigma} V|^2 + |\mathrm{II}(\nu,\cdot)\cdot V|_S^2 - |\mathrm{II}_S\cdot V|^2 + \langle \mathrm{II}(\nu,\nu), V\rangle^2 - (n-1) V\cdot \nabla_\nu^\perp V \Bigr] d\sigma \\
+              &- \int_\Sigma \zeta \cdot Q(V,V)\,d\mu \ge 0.
+\end{split}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose $W$ solving $LW = -Q(V,V)$ by Lemma~\ref{fs:lem:unrestricted-L} and set $X_t = X + tV + \tfrac{1}{2}t^2 W$, $f_t \equiv 1$. Then $H_t = O(t^3)$, so $J_{\mathrm{int}}(t) = O(|t|^3)$. Since $V,W \perp T\Sigma$ and $H = 0$, $\delta|\Sigma| = 0$; by Green's identity ($L\zeta = 0$, $\zeta|_S = 0$, $LV = 0$), $\delta|S| = -\int_S (\nabla_\nu^\perp \zeta)\cdot V = 0$. Hence the second variation gives $\delta^2|S| - (n-1)\delta^2|\Sigma| \ge 0$. Standard second variation yields $\delta^2|\Sigma| = \int_S V\cdot\nabla_\nu^\perp V\,d\sigma$ (using $LV = 0$) and $\delta^2|S| = \int_S [|\nabla_S^{\perp\Sigma}V|^2 + |\mathrm{II}(\nu,\cdot)\cdot V|_S^2 - |\mathrm{II}_S\cdot V|^2 + \langle H_S, V\rangle^2 - \langle H_S, W\rangle]\,d\sigma$. Substituting $\langle H_S,V\rangle = -\langle \mathrm{II}(\nu,\nu),V\rangle$ and $-\int_S \langle H_S,W\rangle = -\int_S (\nabla_\nu^\perp\zeta)\cdot W = \int_\Sigma \zeta\cdot LW = -\int_\Sigma \zeta\cdot Q(V,V)$ yields~\eqref{fs:eq:jacobi-Q2}.
+\end{proof}
+
+Now specialize to a compact connected smooth free-boundary minimal submanifold $\Sigma^n \subset B^D$ ($n \ge 2$, arbitrary codimension, possibly nonorientable; $f \equiv 1$, $Z = X$, $\zeta = X^\perp$, $|S| = n|\Sigma|$). For $\lambda \in \mathbb{R}$, consider the Robin Jacobi form on $H^1(\Sigma, N\Sigma)$,
+\[
+  Q_\lambda(V) := \int_\Sigma \bigl(|\nabla^\perp V|^2 - |A_V|^2\bigr)\,d\mu - \lambda \int_S |V|^2\,d\sigma,
+\]
+with ordered eigenvalues $\mu_1(\lambda) \le \mu_2(\lambda) \le \dots \to +\infty$ (boundary condition $\nabla_\nu^\perp V = \lambda V$ on $S$). Put $\operatorname{ind}_{\mathrm{FB}}(\Sigma) := \#\{k : \mu_k(1) < 0\}$, $\operatorname{ind}^{\mathrm{Neu}}(\Sigma) := \#\{k : \mu_k(0) < 0\}$, $\operatorname{ind}_0^{\mathrm{Neu}}(\Sigma) := \#\{k : \mu_k(0) \le 0\}$, and $\ker_{\mathrm{Neu}} L := \{V : LV = 0,\, \nabla_\nu^\perp V = 0 \text{ on } S\}$.
+
+Set $E := (\nabla_\nu^\perp \ker_0 L)^\perp \subset L^2(S, N\Sigma)$. Each $u \in C^\infty(S, N\Sigma) \cap E$ admits a unique canonical Jacobi extension $V$ solving $LV = 0$, $V|_S = u$, and $\nabla_\nu^\perp V \in E$. Define the Jacobi Dirichlet-to-Neumann operator $\Lambda u := \nabla_\nu^\perp V$ on the domain $\operatorname{dom}(\Lambda) := H^1(S, N\Sigma) \cap E \subset E$. To see that $\Lambda$ is self-adjoint with compact resolvent and discrete spectrum bounded below, choose a sufficiently negative Robin parameter $\lambda_0 < 0$ avoiding $0 \in \operatorname{spec}(Q_{\lambda_0})$ (which exists by the Dirichlet limit $\lim_{\lambda \to -\infty} \mu_k(\lambda) = \mu_k^{\mathrm{Dir}}$ proved in Theorem~\ref{fs:thm:all-codim-index}(c)). For each $g \in E$, the Robin problem $LV = 0$ in $\Sigma$, $\nabla_\nu^\perp V - \lambda_0 V = g$ on $S$ has a unique weak solution $V \in H^1(\Sigma, N\Sigma)$; its trace $T_{\lambda_0} g := V|_S$ lies in $H^1(S, N\Sigma) \cap E$ by smooth-boundary elliptic trace regularity and Green's identity against $\ker_0 L$, defines a compact self-adjoint operator on $E$ by trace compactness $H^1(\Sigma) \hookrightarrow L^2(S)$, has trivial kernel by definition of $E$, and satisfies $(\Lambda - \lambda_0) T_{\lambda_0} = \operatorname{id}_E$ with at most finitely many negative eigenvalues (inherited from $Q_{\lambda_0}$). Hence $\Lambda$ has discrete real spectrum $\lambda_1 \le \lambda_2 \le \dots \to +\infty$, $L^2(S)$-orthonormal eigenbasis $\{u_j\}$ (canonical extensions $V_j$), and $\ker(\Lambda - \lambda) \cong \{V : LV = 0,\, \nabla_\nu^\perp V = \lambda V \text{ on } S\}$ for every $\lambda \in \mathbb{R}$. If $\Sigma$ is non-flat, $\operatorname{ind}^{\mathrm{Neu}}(\Sigma) \ge 1$ because $0 \ne \zeta = X^\perp \in \ker_0 L$ has $Q_0(\zeta) = 0$ and cannot minimize $Q_0$ without $\nabla_\nu^\perp \zeta = 0$.
+
+\begin{theorem}[Complete free-boundary second-order stability, DTN spectral gap, and coupled Schur complement]
+\label{fs:thm:fb-dtn}
+Let $\Sigma^n \subset B^D$ ($n \ge 2$, arbitrary codimension) be a compact connected smooth free-boundary minimal submanifold such that $(\Sigma,1)$ is a smooth local minimum of $J/G^{1/q}$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] For every $V \in C^\infty(\Sigma, N\Sigma)$ with $LV = 0$ and every $v \in C^\infty(S)$,
+  \begin{equation}
+  \label{fs:eq:coupled-Q2}
+  \begin{split}
+    Q_2(V,v) := {}&\int_S \Bigl[ \bigl|\nabla_\nu^\perp V + v\,\mathrm{II}(\nu,\nu)\bigr|^2 - V\cdot\bigl(\nabla_\nu^\perp V + 2v\,\mathrm{II}(\nu,\nu)\bigr) + |\nabla_S v|^2 - (n-1)v^2 \Bigr] d\sigma \\
+                  &+ \frac{n-1}{|S|}\biggl(\int_S v\,d\sigma\biggr)^2 \ge 0.
+  \end{split}
+  \end{equation}
+  Moreover,~\eqref{fs:eq:coupled-Q2} is the complete second-order stability test for $(\Sigma,1)$ along all first-order null smooth variations $(X_t, f_t)$ (without claiming sufficiency for genuine local minimality).
+  \item[\textup{(b)}] Setting $v = 0$ gives $\int_S (|\nabla_\nu^\perp V|^2 - V\cdot\nabla_\nu^\perp V)\,d\sigma \ge 0$ for all $LV = 0$. Equivalently, $\Lambda$ has no eigenvalue in $(0,1)$, and
+  \begin{equation}
+  \label{fs:eq:dtn-gap}
+    \operatorname{ind}_{\mathrm{FB}}(\Sigma) = \operatorname{ind}_0^{\mathrm{Neu}}(\Sigma).
+  \end{equation}
+  \item[\textup{(c)}] For every $V \in \ker_{\mathrm{Neu}} L$, $V \cdot \mathrm{II}(\nu,\nu) \equiv 0$ on $S$. In particular, if $D = n+1$ (hypersurface, possibly nonorientable) and $\Sigma$ is non-flat, then $\ker_{\mathrm{Neu}} L = \{0\}$ and $\operatorname{ind}_{\mathrm{FB}}(\Sigma) = \operatorname{ind}^{\mathrm{Neu}}(\Sigma)$.
+  \item[\textup{(d)}] For every $v \in C^\infty(S)$, setting $g := v\,\mathrm{II}(\nu,\nu)$ and $g_j := \langle g, u_j\rangle_{L^2(S)}$, one has $g \perp \ker\Lambda$ and the coupled Schur-complement inequality
+  \begin{equation}
+  \label{fs:eq:schur}
+    \int_S \bigl(|\nabla_S v|^2 - (n-1)v^2\bigr)\,d\sigma + \frac{n-1}{|S|}\biggl(\int_S v\,d\sigma\biggr)^2
+    + \sum_{\lambda_j \ne 0} \frac{g_j^2}{\lambda_j} \ge 0.
+  \end{equation}
+  \item[\textup{(e)}] If $\Sigma$ is non-flat, then $\Lambda$ has at least one strictly negative eigenvalue $\lambda_1 < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For $X_t = X + tV$ ($LV = 0$), differentiating the Minkowski identity $\int_{\Sigma_t} (n + H_t \cdot X_t)\,d\mu_t = \int_{S_t} X_t\cdot\nu_t\,d\sigma_t$ twice at $t=0$ gives $-\int_\Sigma X^\perp \cdot Q(V,V)\,d\mu = n\delta^2|\Sigma| - \frac{d^2}{dt^2}|_0 \int_{S_t} X_t\cdot\nu_t\,d\sigma_t$, whence $Q_2(V,0) = \frac{d^2}{dt^2}|_0 \int_{S_t}(1 - X_t\cdot\nu_t)\,d\sigma_t + \delta^2|\Sigma|$. On $S$, $X = \nu$, $V\cdot\nu = 0$, $-\nu\cdot\ddot{\nu} = |\dot{\nu}|^2$, and $\dot{\nu} = \nabla_\nu^\perp V$ (using $\mathrm{II}(\nu, TS) = 0$), so $Q_2(V,0) = \int_S (|\nabla_\nu^\perp V|^2 - V\cdot\nabla_\nu^\perp V)\,d\sigma$.
+
+For simultaneous $(V,v)$, choose $LW = -Q(V,V)$ by Lemma~\ref{fs:lem:unrestricted-L}, extend smoothly to $\widetilde{\Sigma}$, and evaluate along $\Sigma_t = \{r \le tv(y)\}$ immersed by $\widetilde{X}_s = \widetilde{X} + s\widetilde{V} + \tfrac{1}{2}s^2\widetilde{W}$ at $s = t$, where $\widetilde{H}_{s,t} = O(|s|^3 + |t|^N)$. The cross term is $2B(V,v)$ with $B(V,v) = \partial_s\partial_t|_{0,0}(|\partial\Sigma_t|_{\widetilde{X}_s} - (n-1)|\Sigma_t|_{\widetilde{X}_s}) = \int_S v\,\partial_s|_0(-H_{S_s}\cdot\nu_s)\,d\sigma$. Computing $-H_S\cdot\dot{\nu} = \mathrm{II}(\nu,\nu)\cdot\nabla_\nu^\perp V$ and $-\dot{H}_S\cdot\nu = -\mathrm{II}(\nu,\nu)\cdot V$ (using $\mathrm{II}(\nu,TS) = 0$ and $\langle \mathrm{II}_S(e_\alpha,e_\beta),\nu\rangle = -\delta_{\alpha\beta}$) gives $B(V,v) = \int_S v\,\mathrm{II}(\nu,\nu)\cdot(\nabla_\nu^\perp V - V)\,d\sigma$; combining $Q_2(V,0)$, $I(v)$, and $2B(V,v)$ proves~\eqref{fs:eq:coupled-Q2}.
+
+For completeness along arbitrary smooth variations $(X_t, f_t)$ of $(\Sigma,1)$, extend $X$ smoothly across $S$ to $\widetilde{\Sigma} \supset \Sigma$; by the sheetwise implicit function theorem close to the identity on the parameter domain $\Sigma$, represent $X_t$ as a smooth local normal graph $\widetilde{X} + U_t$ over moving domains $\Sigma_t = \{r \le \rho_t(y)\} \subset \widetilde{\Sigma}$, so tangential derivatives enter only through reparametrization and boundary speed $v := \dot{\rho}_0$. Let $F_t := -(\nabla_{\tilde{g}_t}\widetilde{f}_t + \widetilde{f}_t \widetilde{H}_t)\,d\mu_{\tilde{g}_t}$ be the signed interior force density (including the volume factor), so $F_0 = 0$ and $F' := \partial_t|_0 F_t = -(\nabla_\Sigma \dot{f}_0 + L\dot{U}_0)\,d\mu$. Using the supporting polar $X$ ($|X| < 1$ on $\operatorname{int}(\Sigma)$, $X = \nu$ on $S$, $X^\perp \in \ker_0 L$), the first variation of $J_{\mathrm{bdry}} - (n-1)G$ equals $-\int_\Sigma X\cdot F'$ (boundary-speed terms cancel identically), so the one-sided first-order gap of $J - (n-1)G$ is $\int_\Sigma (|F'| - X\cdot F') \ge 0$. Since $|X| < 1$ on $\operatorname{int}(\Sigma)$, vanishing of the first variation forces $F' \equiv 0$, i.e.\ $LV = 0$ ($V := \dot{U}_0$) and $\dot{f}_0$ constant; remove this constant by scaling homogeneity of $f$. For any such first-order null velocity, $F_t = \tfrac{1}{2}t^2 F'' + O(|t|^3)$ with $F'' = -(\nabla_\Sigma \ddot{f}_0 + LW + Q(V,V))\,d\mu$ ($W := \ddot{U}_0$), and the collar error is $O(|t|^3)$ by smooth extension. Comparing $(X_t, f_t)$ against the reference path with the same $(V,v)$, constant weight, zero boundary acceleration, and interior acceleration $\widehat{W}$ from Lemma~\ref{fs:lem:unrestricted-L} ($L\widehat{W} + Q(V,V) = 0$), all quadratic first-derivative terms cancel, boundary accelerations drop out by the first-variation identity, and the same first-variation identity on $(W - \widehat{W}, \ddot{f}_0)$ yields the exact second-order excess $\int_\Sigma (|F''| - X\cdot F'') \ge 0$, which vanishes on $\widehat{W}$ with constant $\ddot{f}_0$.
+
+(b) Decomposing $V = V_0 + V_E$ ($V_0 \in \ker_0 L$, $V_E|_S, \nabla_\nu^\perp V_E \in E$) yields $Q_2(V,0) = \int_S |\nabla_\nu^\perp V_0|^2 + \langle \Lambda V_E, (\Lambda - I)V_E\rangle_{L^2(S)}$, which is $\ge 0$ for all $V$ iff $\Lambda \cap (0,1) = \emptyset$. Each ordered Robin eigenvalue $\mu_k(\lambda)$ is continuous and strictly decreasing in $\lambda$: for $\lambda' > \lambda$, testing $Q_{\lambda'}$ on the span of the first $k$ eigenfunctions of $Q_\lambda$ gives $\mu_k(\lambda') \le \mu_k(\lambda)$ by min--max, and equality would force a nonzero top eigenfunction $V$ with $V|_S = 0$ and $\nabla_\nu^\perp V = \lambda V = 0$ on $S$, contradicting Aronszajn unique continuation~\cite{Aronszajn1957}. Hence the number of eigenvalues of $\Lambda$ in $(0,1)$ equals $\operatorname{ind}_{\mathrm{FB}}(\Sigma) - \operatorname{ind}_0^{\mathrm{Neu}}(\Sigma)$, giving~\eqref{fs:eq:dtn-gap}.
+
+(c) For $V \in \ker_{\mathrm{Neu}} L$, $Q_2(tV, v) = I(v) - 2t\int_S v(V\cdot\mathrm{II}(\nu,\nu))\,d\sigma \ge 0$ for all $t \in \mathbb{R}$ and $v \in C^\infty(S)$, forcing $V\cdot\mathrm{II}(\nu,\nu) \equiv 0$ on $S$. When $D = n+1$, any nonzero $V \in \ker_{\mathrm{Neu}} L$ cannot vanish on a nonempty open subset of $S$ (by unique continuation), forcing $\mathrm{II}(\nu,\nu) \equiv 0$ on $S$ and $\Sigma$ flat.
+
+(d) Write $g = P_0 g + \sum_j g_j u_j$ ($P_0 g \in \nabla_\nu^\perp(\ker_0 L)$, $g_j = 0$ if $\lambda_j = 0$ by (c)), choose $V_0 \in \ker_0 L$ with $\nabla_\nu^\perp V_0 = -P_0 g$, test~\eqref{fs:eq:coupled-Q2} with $V^{(N)} := V_0 - \sum_{j \le N,\, \lambda_j \ne 0,1} (g_j/\lambda_j) V_j$, and let $N \to \infty$ to get~\eqref{fs:eq:schur}.
+
+(e) For an orthonormal basis $\{e_j\}_{j=1}^D$ of $\mathbb{R}^D$, the translation Jacobi fields $V_j = e_j^\perp$ satisfy $\nabla_\nu^\perp V_j = -(e_j\cdot\nu)\mathrm{II}(\nu,\nu)$ on $S$ and $V_j|_S \in E$, giving $\sum_{j=1}^D \langle e_j^\perp|_S, \Lambda(e_j^\perp|_S)\rangle_{L^2(S)} = -\int_S \nu^\perp \cdot \mathrm{II}(\nu,\nu)\,d\sigma = 0$. If $\Lambda \ge 0$, every $e_j^\perp|_S \in \ker\Lambda$; by (c), $e_j^\perp \cdot \mathrm{II}(\nu,\nu) \equiv 0$ for all $j$, forcing $\mathrm{II}(\nu,\nu) \equiv 0$ and $\Sigma$ flat.
+\end{proof}
+
+Finally, for non-flat $\Sigma$, let $d_{\mathrm{aff}} := \dim\operatorname{span}(\Sigma) \in [n+1, D]$ be the dimension of the minimal ambient affine subspace containing $\Sigma$ (a linear subspace since $0 = |S|^{-1}\int_S X\,d\sigma \in \operatorname{conv}(S)$). Restricting variations to $\operatorname{span}(\Sigma) \cong \mathbb{R}^{d_{\mathrm{aff}}}$, let $0 \le \nu_1^\perp \le \nu_2^\perp \le \dots$ be the Neumann eigenvalues of $-\Delta^\perp$ on $N_{\operatorname{span}(\Sigma)}\Sigma$, write $\|\mathcal{A}\|_{\mathrm{op}} := \sup_{|V|=1} |A_V|^2 \le |\mathrm{II}|^2$ for the operator norm of the Simons potential $\mathcal{A}(V) = \sum_{i,j}\langle \mathrm{II}_{ij}, V\rangle \mathrm{II}_{ij}$, let $\mu_1^{\mathrm{Dir}} \le \mu_2^{\mathrm{Dir}} \le \dots$ be the Dirichlet eigenvalues of $-L$ on $H^1_0(\Sigma, N_{\operatorname{span}(\Sigma)}\Sigma)$, and put $\operatorname{ind}_{\mathrm{Dir}} := \#\{k : \mu_k^{\mathrm{Dir}} < 0\}$, $\operatorname{ind}_0^{\mathrm{Dir}} := \#\{k : \mu_k^{\mathrm{Dir}} \le 0\} = \operatorname{ind}_{\mathrm{Dir}} + \dim(\ker_0 L) \ge 1$ (since $0 \ne \zeta = X^\perp \in \ker_0 L$).
+
+\begin{theorem}[All-codimension Dirichlet-plus-translation Morse index and negative DTN spectrum]
+\label{fs:thm:all-codim-index}
+Let $\Sigma^n \subset B^D$ ($n \ge 2$, arbitrary codimension, possibly nonorientable) be a compact connected smooth non-flat free-boundary minimal submanifold.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Translation identity (unconditional; Fraser--Schoen~\cite[Theorem~3.1]{FraserSchoen2016}):} For every $a \in \mathbb{R}^D$,
+  \[
+    Q_0(a^\perp) = \int_S |a^\perp|^2\,d\sigma - n\int_\Sigma |a^\perp|^2\,d\mu, \qquad
+    Q_1(a^\perp) = -n \int_\Sigma |a^\perp|^2\,d\mu < 0 \quad (a \ne 0).
+  \]
+  \item[\textup{(b)}] \emph{Dirichlet-plus-translation index bound (unconditional):} Without any stability assumption,
+  \begin{equation}
+  \label{fs:eq:dir-trans-index}
+    \operatorname{ind}_{\mathrm{FB}}\bigl(\Sigma|_{\operatorname{span}(\Sigma)}\bigr)
+    \ge \operatorname{ind}_0^{\mathrm{Dir}}\bigl(\Sigma|_{\operatorname{span}(\Sigma)}\bigr) + d_{\mathrm{aff}}
+    \ge \operatorname{ind}_{\mathrm{Dir}}\bigl(\Sigma|_{\operatorname{span}(\Sigma)}\bigr) + d_{\mathrm{aff}} + 1
+    \ge n + 2,
+  \end{equation}
+  and in $\mathbb{R}^D$, $\operatorname{ind}_{\mathrm{FB}}(\Sigma) \ge \operatorname{ind}_0^{\mathrm{Dir}}(\Sigma) + D \ge D + 1$. (Sharp on the critical catenoid in $B^3$, where $\operatorname{ind}_{\mathrm{FB}} = 4$ by Smith--Zhou~\cite[Theorem~1.1]{SmithZhou2019}, and on Fraser--Schoen's nonorientable critical M\"obius band in $B^4$, where $\operatorname{ind}_{\mathrm{FB}} = 5$ by Medvedev~\cite[Theorem~1.2 and \S 7]{Medvedev2021}; numerical computations of Smith--Stern--Tran--Zhou~\cite[Tables~4 and~10]{SmithSternTranZhou2017} also give index $n+2$ for the critical catenoid in $B^{n+1}$ at $n = 3, 4$, with the even $\ell = 2$ eigenvalue crossing below $1$ at $n = 5$.)
+  \item[\textup{(c)}] \emph{Exact negative DTN spectrum count (unconditional):} Inside $\operatorname{span}(\Sigma)$ (or $\mathbb{R}^D$),
+  \begin{equation}
+  \label{fs:eq:neg-dtn-count}
+    \#\{\lambda_j(\Lambda) < 0\} = \operatorname{ind}^{\mathrm{Neu}} - \operatorname{ind}_0^{\mathrm{Dir}}, \qquad
+    \#\{\lambda_j(\Lambda) \le 0\} = \operatorname{ind}_0^{\mathrm{Neu}} - \operatorname{ind}_0^{\mathrm{Dir}}.
+  \end{equation}
+  For the traceless symmetric $d_{\mathrm{aff}}\times d_{\mathrm{aff}}$ translation matrix $T_{ab} := Q_0(e_a^\perp, e_b^\perp)$ ($\operatorname{tr} T = 0$), one has $\#\{\lambda_j(\Lambda) \le 0\} \ge n_-(T) + n_0(T)$. (Compare Tran~\cite[Theorem~1.2 and \S 3]{Tran2020} for the fixed-boundary plus Dirichlet-to-Neumann index decomposition on orientable hypersurfaces; the normal-bundle argument below applies in arbitrary codimension and on nonorientable submanifolds with nontrivial normal bundles.)
+  \item[\textup{(d)}] \emph{Stability upgrades for smooth local minima $(\Sigma,1)$ of $J/G^{1/q}$:}
+  \begin{enumerate}
+    \item[\textup{(i)}] In every codimension (orientable or nonorientable),
+    \begin{gather*}
+      \#\{\lambda_j(\Lambda) \le 0\} \ge d_{\mathrm{aff}}, \qquad
+      \operatorname{ind}_0^{\mathrm{Neu}}\bigl(\Sigma|_{\operatorname{span}(\Sigma)}\bigr) = \operatorname{ind}_{\mathrm{FB}}\bigl(\Sigma|_{\operatorname{span}(\Sigma)}\bigr) \ge \operatorname{ind}_0^{\mathrm{Dir}} + d_{\mathrm{aff}}, \\
+      \max_\Sigma \|\mathcal{A}\|_{\mathrm{op}} \ge \nu_{\operatorname{ind}_0^{\mathrm{Dir}} + d_{\mathrm{aff}}}^\perp > 0.
+    \end{gather*}
+    \item[\textup{(ii)}] In codimension $1$ ($D = n+1$, orientable or nonorientable), $\ker\Lambda = \{0\}$, so
+    \[
+      \#\{\lambda_j(\Lambda) < 0\} \ge n + 1, \qquad
+      \operatorname{ind}^{\mathrm{Neu}}(\Sigma) = \operatorname{ind}_{\mathrm{FB}}(\Sigma) \ge \operatorname{ind}_0^{\mathrm{Dir}}(\Sigma) + n + 1 \ge \operatorname{ind}_{\mathrm{Dir}}(\Sigma) + n + 2,
+    \]
+    and $\max_\Sigma |A|^2 > \nu_{\operatorname{ind}_0^{\mathrm{Dir}} + n + 1} \ge \nu_{n+2}$ when $\Sigma$ is two-sided (where $0 = \nu_1 < \nu_2 \le \dots$ are the scalar Neumann eigenvalues of $-\Delta_\Sigma$).
+    \item[\textup{(iii)}] In arbitrary codimension, if a subgroup $G \subset O(\operatorname{span}(\Sigma))$ acts irreducibly on $\operatorname{span}(\Sigma)$ by ambient isometries preserving $\Sigma$ (via intrinsic isometries intertwining $X$), then strictly $\#\{\lambda_j(\Lambda) < 0\} \ge d_{\mathrm{aff}}$ and $\operatorname{ind}^{\mathrm{Neu}}(\Sigma|_{\operatorname{span}(\Sigma)}) \ge \operatorname{ind}_0^{\mathrm{Dir}}(\Sigma|_{\operatorname{span}(\Sigma)}) + d_{\mathrm{aff}}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $L(a^\perp) = 0$ and $\nabla_\nu^\perp(a^\perp) = -(a\cdot X)\mathrm{II}(\nu,\nu)$ on $S$, integrating $\Delta_S(a\cdot X) = -(n-1)(a\cdot X) - a\cdot\mathrm{II}(\nu,\nu)$ against $a\cdot X$ over $S$ and using $|\nabla_S(a\cdot X)|^2 = |a|^2 - (a\cdot X)^2 - |a^\perp|^2$ gives $Q_0(a^\perp) = n\int_S(a\cdot X)^2 - |a|^2|S| + \int_S|a^\perp|^2$. Integrating $\Delta_\Sigma(a\cdot X)^2 = 2(|a|^2 - |a^\perp|^2)$ over $\Sigma$ with $\partial_\nu(a\cdot X)^2 = 2(a\cdot X)^2$ and $|S| = n|\Sigma|$ gives $n\int_S(a\cdot X)^2 = |a|^2|S| - n\int_\Sigma|a^\perp|^2$, proving both formulas. If $a^\perp \equiv 0$ for some $a \ne 0$, then $u := a\cdot X$ is harmonic with $\nabla_\Sigma u \equiv a \ne 0$ and $\partial_\nu u = u$ on $S$, so $\{u \ne 0\}$ is dense in $S$ by unique continuation; then $0 = \nabla_\nu^\perp(a^\perp) = -u\,\mathrm{II}(\nu,\nu)$ forces $\mathrm{II}(\nu,\nu) \equiv 0$ on $S$ and $\Sigma$ flat, contradiction.
+
+(b) Let $E_{<0}^{\mathrm{Dir}} \subset H^1_0(\Sigma, N_{\operatorname{span}(\Sigma)}\Sigma)$ be the negative Dirichlet eigenspace of $-L$ (dimension $\operatorname{ind}_{\mathrm{Dir}}$) and let $\{\psi_1,\dots,\psi_{d_0}\}$ be a basis of $\ker_0 L$ ($d_0 \ge 1$). As in Lemma~\ref{fs:lem:unrestricted-L}, choose smooth $\phi_1,\dots,\phi_{d_0}$ with $\int_S \phi_l \cdot \nabla_\nu^\perp \psi_j\,d\sigma = -\delta_{jl}$, and define $\Phi_\varepsilon(u,a,c) := u + a^\perp + \sum_{j=1}^{d_0} c_j(\psi_j + \varepsilon\phi_j)$ on $E_{<0}^{\mathrm{Dir}} \times \operatorname{span}(\Sigma) \times \mathbb{R}^{d_0}$. By Green's identity, $u$, $a^\perp$, and $\psi_j$ are pairwise $Q_1$-orthogonal, $Q_1(\psi_j,\psi_l)=0$, and $Q_1(\psi_j,\phi_l) = -\delta_{jl}$, so
+\[
+  Q_1(\Phi_\varepsilon(u,a,c)) = Q_0(u) + Q_1(a^\perp) - 2\varepsilon|c|^2 + 2\varepsilon\sum_l c_l Q_1(u+a^\perp, \phi_l) + \varepsilon^2 Q_1\Bigl(\sum_l c_l \phi_l\Bigr).
+\]
+Using $Q_0(u) \le -\gamma_1 \|u\|_{L^2}^2$, $Q_1(a^\perp) \le -\gamma_2 |a|^2$ by (a), and AM--GM, for sufficiently small $\varepsilon > 0$ we get $Q_1(\Phi_\varepsilon(u,a,c)) \le -\frac{1}{2}\gamma_1\|u\|_{L^2}^2 - \frac{1}{2}\gamma_2|a|^2 - \varepsilon|c|^2 < 0$ for all $(u,a,c) \ne (0,0,0)$. Thus $\Phi_\varepsilon$ is injective and $Q_1 < 0$ on its $(\operatorname{ind}_0^{\mathrm{Dir}} + d_{\mathrm{aff}})$-dimensional image, proving~\eqref{fs:eq:dir-trans-index}.
+
+(c) Each Robin eigenvalue $\mu_k(\lambda)$ is continuous and strictly decreasing in $\lambda$ (Theorem~\ref{fs:thm:fb-dtn}(b)), with $\mu_k(\lambda) \le \mu_k^{\mathrm{Dir}}$ by $H^1_0 \subset H^1$. For $k \le m_0 := \operatorname{ind}_0^{\mathrm{Dir}}$, strict monotonicity forces $\mu_k(\lambda) < 0$ for all $\lambda \in \mathbb{R}$. As $\lambda \to -\infty$, $\mu_k(\lambda) \uparrow L_k \le \mu_k^{\mathrm{Dir}}$. Choosing $L^2(\Sigma)$-orthonormal eigenfunctions $V_1^{(\lambda)},\dots,V_k^{(\lambda)}$ of $Q_\lambda$, for $\lambda < 0$ we have
+\[
+  \int_\Sigma |\nabla^\perp V_j^{(\lambda)}|^2\,d\mu + |\lambda|\int_S |V_j^{(\lambda)}|^2\,d\sigma
+  \le \mu_k^{\mathrm{Dir}} + \max_\Sigma \|\mathcal{A}\|_{\mathrm{op}}.
+\]
+By Rellich--Kondrachov compactness and weak trace continuity, a subsequence $\lambda_m \to -\infty$ converges weakly in $H^1$ and strongly in $L^2(\Sigma)$ to $L^2(\Sigma)$-orthonormal $V_1,\dots,V_k \in H^1_0(\Sigma, N_{\operatorname{span}(\Sigma)}\Sigma)$ satisfying $Q^{\mathrm{Dir}}(\sum c_j V_j) \le L_k$ for all $\sum c_j^2 = 1$, whence $\mu_k^{\mathrm{Dir}} \le L_k$ by min--max and $\lim_{\lambda \to -\infty} \mu_k(\lambda) = \mu_k^{\mathrm{Dir}}$. For $k > m_0$, $\mu_k^{\mathrm{Dir}} > 0$, so $\mu_k(\lambda)$ crosses $0$ in $(-\infty,0)$ iff $\mu_k(0) < 0$ and in $(-\infty,0]$ iff $\mu_k(0) \le 0$, proving~\eqref{fs:eq:neg-dtn-count}.
+
+By (a), $a \mapsto a^\perp|_S$ is injective (if $a^\perp|_S \equiv 0$, then $Q_1(a^\perp) = 0$, impossible). On the $(n_-(T)+n_0(T))$-dimensional nonpositive eigenspace $U_- \oplus U_0$ of $T$, $W := \{a^\perp|_S : a \in U_- \oplus U_0\} \subset E$ has $\langle u, \Lambda u\rangle \le 0$, so $W \to E_{\le 0}(\Lambda)$ is injective, giving $\#\{\lambda_j(\Lambda) \le 0\} \ge n_-(T) + n_0(T)$.
+
+(d) Part~(i) follows from (b), (c), Theorem~\ref{fs:thm:fb-dtn}(b), and min--max for $-\Delta^\perp$, because its Neumann kernel has dimension at most $d_{\mathrm{aff}} - n < \operatorname{ind}_0^{\mathrm{Dir}} + d_{\mathrm{aff}}$. Part (ii) uses $\ker\Lambda = \{0\}$ in codimension $1$ (Theorem~\ref{fs:thm:fb-dtn}(c)); for two-sided hypersurfaces, strictness $\max_\Sigma |A|^2 > \nu_{\operatorname{ind}_0^{\mathrm{Dir}} + n + 1}$ follows because the $(\operatorname{ind}_0^{\mathrm{Dir}} + n + 1)$-st Neumann eigenvalue of $-L = -\Delta_\Sigma - |A|^2$ is strictly negative ($\mu_{\operatorname{ind}_0^{\mathrm{Dir}} + n + 1}(0) < 0$). For (iii), irreducibility of $G$ on $\operatorname{span}(\Sigma)$ and $\operatorname{tr} T = 0$ force $T \equiv 0$, so $\langle u, \Lambda u\rangle = 0$ on the irreducible $d_{\mathrm{aff}}$-dimensional $G$-module $W_{\mathrm{trans}} := \{a^\perp|_S : a \in \operatorname{span}(\Sigma)\} \subset E$. If $W_{\mathrm{trans}} \subset \ker\Lambda$, Theorem~\ref{fs:thm:fb-dtn}(c) gives $a\cdot\mathrm{II}(\nu,\nu) \equiv 0$ for all $a \in \operatorname{span}(\Sigma)$, forcing $\mathrm{II}(\nu,\nu) \equiv 0$ and $\Sigma$ flat; thus $W_{\mathrm{trans}} \cap \ker\Lambda = \{0\}$ by irreducibility, so the projection $W_{\mathrm{trans}} \to E_{<0}(\Lambda)$ is injective, giving $\#\{\lambda_j(\Lambda) < 0\} \ge d_{\mathrm{aff}}$.
+\end{proof}

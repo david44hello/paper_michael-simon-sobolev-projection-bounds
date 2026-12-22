@@ -1,0 +1,823 @@
+\section{Interior stability and the dimension threshold at a maximum}
+\label{ss:sec:main}
+
+Use the normalization and notation of Section~\ref{sr:sec:main}.
+For a symmetric matrix $B$ write $B_0=B-(\operatorname{tr}B)I/n$
+and use the Hilbert--Schmidt product $B:C=\operatorname{tr}(BC)$.
+In this section a smooth joint local minimum allows all smooth
+variations of the immersion and positive weight in the given Euclidean
+space. Conditions on curvature are imposed only at the proposed minimum.
+
+\begin{theorem}\label{ss:thm:closed}
+There is no smooth joint local minimum on a closed surface in any
+codimension, on a closed weakly convex hypersurface in any dimension,
+or on a closed immersion of nonnegative Ricci curvature in dimensions
+$2\le n\le73$ in any codimension.
+
+For a smooth joint local minimum, possibly with boundary, consider
+an interior local maximum of $x$ with $H\ne0$. Put $\zeta=-H/|H|$
+at this point. If $\mathrm{II}\cdot\zeta\le0$, then
+\begin{equation}\label{ss:eq:threshold}
+ n\ge74,\qquad
+ |\nabla^\perp(H/|H|)|^2>\tfrac12\varphi(n\varphi-|H|).
+\end{equation}
+Both the dimension threshold and the uniform factor $1/2$ are optimal
+for the Euler equations and Fourier inequality at a point.
+\end{theorem}
+
+\begin{theorem}\label{ss:thm:ranks}
+On a closed smooth joint local minimum some global minimum of $x$
+has $H\ne0$. In dimension three at such a minimum $|H|/\varphi>36$
+and $\operatorname{rank}\nabla^2x\ge2$. At an interior minimum
+with $H\ne0$, the ranks compatible with the two Euler equations
+and the full Fourier inequality at one point are precisely
+\[
+ \varnothing\ (n=2),\qquad \{2,3\}\ (n=3),\qquad
+ \{1,\ldots,n\}\ (n\ge4).
+\]
+\end{theorem}
+
+The examples in the sharpness assertions prescribe point data only.
+They give neither a stationary neighborhood nor a counterexample to
+the Sobolev inequality. We prove the two theorems in stages.
+
+\subsection{The joint second variation}\label{ss:sec:joint}
+On the interior open set $U=\{a>0\}$ write
+\[
+ Z=-(\nabla x+H)/a=\tau+\zeta,\quad r=|\tau|^2,\quad
+ m_{ij}=\langle D_iZ,e_j\rangle,\quad N_i=(D_iZ)^\perp .
+\]
+Here $D$ is the ambient connection and $\{e_i\}$ an orthonormal frame.
+Equation~\eqref{sr:eq:trace} gives $\operatorname{tr}m=n\varphi$.
+For a compactly supported normal field $V$ and function $h$ on $U$
+vary by $X_t=X+tV$, $f_t=f(1+th)$, and put $U_i=\nabla^\perp_iV$.
+Use the volume ratio $j_t$ and the ambient vector
+$P_t=\nabla_t\log f_t+H_t$. By \eqref{sr:eq:variation},
+\begin{align*}
+ (P')^T&=\nabla h+B_V\nabla x+a\sum_i\langle\zeta,U_i\rangle e_i,\\
+ (P')^\perp&=LV+\nabla^\perp_{\nabla x}V .
+\end{align*}
+If $\Pi_Z$ projects perpendicular to $Z$, differentiation at $P=-aZ$
+gives the second derivative of $\int -f_t j_t Z\cdot P_t$ plus
+$\int(f/a)|\Pi_Z P'|^2$ for $J''$. Integrating by parts rewrites the
+first integral, up to a constant, as
+$\int f_t j_t g_t^{ij}\langle D_i Z,D_jX_t\rangle$.
+A fixed cutoff equal to one around the support suffices.
+Local minimality gives
+\begin{equation}\label{ss:eq:second}
+ 0\le J''-kG''+k(G')^2/J .
+\end{equation}
+The first two terms on the right are the integral against $f$ of
+\begin{equation}\label{ss:eq:leading}
+ \frac{|\Pi_Z P'|^2}{a}
+ +\sum_{ij}(\varphi\delta_{ij}-2m_{ij})\langle U_i,U_j\rangle
+ +2h\sum_i\langle N_i,U_i\rangle-q\varphi h^2+R ,
+\end{equation}
+where $|R|\le C|V|(|V|+\sum_i|U_i|+|h|)$ on any fixed compact
+subset of $U$. Indeed $j'=-H\cdot V$,
+$j''=\sum|U_i|^2+O(|V|^2)$ and
+$(g^{ij})''=-2\langle U_i,U_j\rangle+O(|V|^2)$.
+The coefficient of $j''$ is $\operatorname{tr}m-k\varphi=\varphi$.
+The only second derivatives of $V$ occur in the displayed square.
+
+\subsection{Regular levels and flat extremal sets}\label{ss:sec:levels}
+On an interior regular level $\Lambda$ write $b=|\nabla x|$,
+$s=-\nabla x/b$ and $w=b/a=\sqrt r$. For smooth compactly supported
+$\psi$ on the level one has
+\begin{equation}\label{ss:eq:regular}
+ \int_\Lambda\left\{\frac{|\nabla_\Lambda\psi|^2}{a}
+ +\frac{\psi^2}{r}[\varphi(1-r)-q\varphi r-2m(s,s)]\right\}
+ \frac{d\sigma}{b}\ge0 .
+\end{equation}
+Indeed for amplitude $A$ compactly supported where $b>0$, take
+\[
+ h=A\cos(x/\epsilon),\qquad
+ V=\epsilon Y\sin(x/\epsilon)+\epsilon^2 W\cos(x/\epsilon),\qquad
+ Y=-A\zeta/(ar).
+\]
+Then $U_i=A\tau_i\zeta\cos(x/\epsilon)/r+O(\epsilon)$. The leading
+term of $P'$ is $(aA/\epsilon)Z\sin(x/\epsilon)$.
+The terms of order one multiply $\cos(x/\epsilon)$ and are
+\[
+ T=\nabla A+aA(1-r)\tau/r,\qquad
+ R_N-b^2W=2\nabla^\perp_{\nabla x}Y+(\Delta x+b^2)Y-b^2 W
+\]
+in tangent and normal directions. With $c=T\cdot\tau/r$ take
+$W=(R_N-c\zeta)/b^2$. The projected term is then $\nabla_\Lambda A$.
+Use $\langle N_i,\zeta\rangle=-\sum_j m_{ij}\tau_j$ to combine
+the two $m$ terms in \eqref{ss:eq:leading}. Oscillatory squares
+average to $1/2$ and $G'\to0$, by integration by parts with
+$\nabla x/b^2$. Coarea and localization give \eqref{ss:eq:regular}
+by extending $\psi$ along this flow and multiplying by cutoffs of
+$x$, since the tangential derivative ignores the cutoffs.
+
+We next record the cancellation that relates the level geometry to
+the normal equation. Set
+\[
+ u=|\zeta|^2=1-w^2,\quad F=n\varphi-au,\quad
+ I=\Delta w-w(|A_\Lambda|^2+\operatorname{Ric}(s,s))-s(F),
+\]
+where $A_\Lambda$ is the derivative of $s$ on tangent directions
+to the level, with trace $h$. On each compact interior regular component,
+\begin{equation}\label{ss:eq:flux}
+ \int_\Lambda I=\int_\Lambda w|\nabla_\Lambda\log b|^2 .
+\end{equation}
+Indeed $\operatorname{div}(ws)=F$. Move the level by signed parallel
+distance and subtract the signed swept integral of $F$ from its
+$w$-weighted area. The change is the integral of $w|s-\nu_t|^2/2$
+on the moved level, with $\nu_t$ the parallel normal.
+Its second derivative at zero is $\int w|\nabla_s s|^2$ and
+$\nabla_s s=\nabla_\Lambda\log b$ by Hessian symmetry. Direct
+differentiation using $s(w)+wh=F$ and
+$h'=-|A_\Lambda|^2-\operatorname{Ric}(s,s)$ gives the left side,
+since $\nabla^2w(s,s)+h s(w)=\Delta w-\Delta_\Lambda w$.
+
+Write $B_\zeta=\mathrm{II}\cdot\zeta$ and
+$|\mathrm{II}_s|^2=\sum_i|\mathrm{II}(s,e_i)|^2$. Pointwise,
+\begin{align}
+ wI={}&|B_\zeta|^2+w^2|\mathrm{II}_s|^2-|\nabla^\perp\zeta|^2
+        -|\nabla w|^2-w^2|A_\Lambda|^2 \notag\\
+     &+a\varphi[(1+q)w^2-1].\label{ss:eq:cancel}
+\end{align}
+To check this, $w\Delta w=-\zeta\cdot\Delta^\perp\zeta-
+|\nabla^\perp\zeta|^2-|\nabla w|^2$. Expanding \eqref{sr:eq:normal}
+gives
+\begin{align*}
+ -\zeta\cdot\Delta^\perp\zeta
+  ={}& |B_\zeta|^2+u[\Delta x+a^2w^2+(k\varphi-a)a]\\
+     &-aw\,s(u)-aw^2 B_\zeta(s,s).
+\end{align*}
+Use $-w s(F)=qa\varphi w^2+wu\,s(a)+aw\,s(u)$,
+$\Delta x=-aF-ws(a)$, and
+$\operatorname{Ric}(s,s)=-a B_\zeta(s,s)-|\mathrm{II}_s|^2$.
+All derivatives of $u$ and $a$ cancel.
+
+The sum $|\nabla^\perp\zeta|^2+|\nabla w|^2$ is at least
+$s(w)^2/u$ when $u>0$. At $u=0$ omit this quotient since
+$\nabla w=0$. Together with $w^2h^2/k$ the lower bound is at least
+$F^2/(n-w^2)$ by Cauchy. Hence
+\[
+ wI\le |\mathrm{II}|^2-F^2/(n-w^2)+a\varphi[(1+q)w^2-1].
+\]
+On a closed immersion, if $H$ vanishes on a whole maximum or minimum
+set of $x$, that set contains a point with $|\mathrm{II}|^2\ge n\varphi^2$.
+Indeed $x$ cannot be constant in this case as there is no closed
+Euclidean minimal immersion. Choose regular levels approaching the
+extremum and on each a point with $I\ge0$ by \eqref{ss:eq:flux}.
+At a limit $a=0$, $F=n\varphi$, which proves the claim even for a
+plateau. Only first variation was needed for this conclusion.
+
+On any compact interior regular component, take $\psi=b$ in
+\eqref{ss:eq:regular}. Inserting \eqref{ss:eq:flux} and
+\eqref{ss:eq:cancel} cancels the terms in $a\varphi$ and gives
+\[
+ 0\le\int_\Lambda\frac{|B_\zeta|^2+w^2|\mathrm{II}_s|^2-
+ |\nabla^\perp\zeta|^2-|\nabla w|^2-w^2|A_\Lambda|^2-2a m(s,s)}{w}.
+\]
+Now $m(s,s)=s(w)-B_\zeta(s,s)$. Complete the square using
+$s(w)+au+wh=n\varphi$ to obtain
+\[
+ s(w)^2/u+w^2h^2/k+2a s(w)\ge n^2\varphi^2/(n-w^2)-|H|^2
+\]
+with the same convention at $u=0$. Somewhere on the component,
+\[
+ n\varphi^2\le |B_\zeta|^2+w^2|\mathrm{II}_s|^2+
+                2aB_\zeta(s,s)+|H|^2\le (|\mathrm{II}|+|H|)^2.
+\]
+Under nonnegative Ricci curvature along the level the middle expression
+is at most $2|H|^2$ by Gauss, since $B_\zeta\le0$,
+$|\mathrm{II}_s|^2\le-aB_\zeta(s,s)$ and
+$|B_\zeta|^2\le(\operatorname{tr} B_\zeta)^2\le |H|^2$.
+
+\subsection{The Fourier inequality at a critical point}\label{ss:sec:fourier}
+At a critical point of $x$ in $U$ freeze the quantities
+\[
+ B=\nabla\tau=-\nabla^2x/a,\qquad m=B-B_\zeta,\qquad
+ \operatorname{tr}B=n\varphi-a .
+\]
+There is also a normal identity
+\begin{equation}\label{ss:eq:normal-id}
+ |B_\zeta|^2-|B|^2=a\varphi+|\nabla^\perp\zeta|^2 .
+\end{equation}
+Indeed $\Delta f/f=-a\operatorname{tr}B$ at the point, so
+\eqref{sr:eq:normal} reduces to $L\zeta=a\varphi\zeta$.
+Pair with $\zeta$ and differentiate $|\zeta|^2=1-|\tau|^2$ twice.
+
+For $\theta=\xi/|\xi|$, $\Pi_\theta=I-\theta\theta^T$, every smooth
+$\chi$ compactly supported off zero in $\mathbb R^n$ satisfies
+\begin{equation}\label{ss:eq:fourier}
+ 0\le\int_{\mathbb R^n}\left[
+  |\Pi_\theta B\nabla\chi|^2+a(\varphi-2m(\theta,\theta))
+                       |\chi|^2/|\xi|^2\right]d\xi .
+\end{equation}
+In geodesic coordinates $z$ use $y=z/\epsilon$ and a normal frame
+parallel at the point, with first vector $\zeta(0)$. Test
+\eqref{ss:eq:second} with
+\[
+ h=\epsilon v(y),\qquad V=\epsilon u(y)\zeta(z)+\epsilon^2 W(y),
+\]
+where all amplitudes have compact support and $W$ has zero first
+component. Then $U_i=\zeta(0)\partial_i u+O(\epsilon)$ in this frame.
+Subtract $\epsilon^{-1}Z(z)\Delta u$ before projecting $P'$.
+The remaining terms to order one are
+\[
+ \nabla v+a\nabla u-By\,\Delta u,\qquad
+ 2\sum_i(\nabla^\perp_i\zeta)(0)\partial_i u+\Delta W.
+\]
+Indeed the metric differs from the identity by $O(\epsilon^2)$ and
+$\tau(z)=\epsilon By+O(\epsilon^2)$. The normal remainder is perpendicular
+to $\zeta(0)$. Divide by $\epsilon^n f(0)$ and pass to the limit,
+using $G'=O(\epsilon^{n+1})$. The normal remainder can be made
+arbitrarily small in $L^2$, since the orthogonal complement of
+$\Delta C_c^\infty$ consists of harmonic $L^2$ functions and is zero.
+Setting $w=v+au$ yields
+\[
+ 0\le\int_{\mathbb R^n}\left[
+ |\nabla w-By\,\Delta u|^2+a(\varphi I-2m)(\nabla u,\nabla u)\right].
+\]
+By approximation and splitting real and imaginary parts one can use
+complex Schwartz functions with Hermitian squares. With
+$\partial_j\mapsto i\xi_j$, take $\widehat u=-\chi/|\xi|^2$ and
+$\widehat w=\xi\cdot B\nabla\chi/|\xi|^2$. Plancherel gives
+\eqref{ss:eq:fourier}.
+
+Use $\chi=|\xi|^{-\alpha}\psi(\theta)\eta(\log|\xi|/L)$,
+$\alpha=(n-2)/2$, with a smooth compactly supported nonzero cutoff
+$\eta$. Divide by the radial factor $L\int\eta^2$ and let $L\to\infty$.
+The cutoff derivative square tends to zero and its cross term
+integrates to zero. With spherical probability average in brackets,
+\begin{equation}\label{ss:eq:angular}
+ 0\le\left\langle |\Pi_\theta B(\nabla_S\psi-\alpha\theta\psi)|^2
+           +a(\varphi-2m(\theta,\theta))\psi^2\right\rangle .
+\end{equation}
+Here $\nabla_S$ is the unit sphere gradient. The constant test gives
+\begin{equation}\label{ss:eq:radial}
+ (n-2)^2|B_0|^2\ge4(n+2)a\varphi ,
+\end{equation}
+since the second and fourth spherical moments give
+$\langle|\Pi_\theta B\theta|^2\rangle=|B_0|^2/(n+2)$.
+This excludes dimension two and rank zero at every such point.
+On a closed immersion some global minimum has $a\ge n\varphi$.
+Otherwise take $g\ge0$ nonincreasing and positive at the minimum,
+supported on low values where $a<n\varphi$. The first identity of
+\eqref{sr:eq:weight} gives
+$\int n\varphi fg=\int fa(g+rg')\le\int fag$, a contradiction.
+
+\subsection{A two-value comparison for maxima}\label{ss:sec:comparison}
+At a maximum in $U$, divide $a,B,m,B_\zeta$ by $\varphi$ and
+retain the same letters. This removes a common factor from
+\eqref{ss:eq:fourier}. Assume $B_\zeta\le0$. Thus $B\ge0$ is
+nonscalar by \eqref{ss:eq:radial}, $m\ge B$, $\operatorname{tr}m=n$.
+Put
+\[
+ d=\operatorname{tr}B=n-a,\quad z=n/d,\quad u=z-1,\quad T=zB,
+ \quad \nu=n/2,\quad N=(n-2)^2/(4n).
+\]
+In this subsection and the next $q\in(0,1)$ denotes an interpolation
+parameter and $\nu$ a number. Let $s=1-q$, $Q=sI+qT$.
+Write $E$ for uniform mean over the eigenvalues $T_i$ of $T$, so
+$ET_i=1$. In the eigenbasis set
+\[
+ Y=\omega\cdot Q\omega,\quad h=\langle1/Y\rangle,\qquad
+ W_i=Q_i\langle\omega_i^2/Y^2\rangle/h .
+\]
+The diagonal matrix $W$ has trace one. In the test of Theorem~\ref{eb:thm:ellipsoid}
+retain the full gradient term. Namely take the angular part of
+$L(\xi)=(\xi\cdot Q^{-1}\xi)^{(2-n)/4}$ in \eqref{ss:eq:angular}.
+The change $\theta=Q^{1/2}\omega/\sqrt Y$ has Jacobian
+$\sqrt{\det Q}\,Y^{-n/2}$ by adjoining the radial column.
+The normalized measure weighted by $L^2$ thus becomes the probability
+with density $1/(hY)$ in $\omega$, whose $\theta$ covariance is $W$.
+Since $B=(Q-sI)/(qz)$, projecting $B\nabla L$ perpendicular to
+$\theta$ removes the $Q$ term. The squared norm divided by $L^2$
+at $\theta$ equals $[(n-2)s/(2qz)]^2[Y(\omega\cdot Q^{-1}\omega)-1]$.
+Using $a=nu/z$ yields
+\begin{equation}\label{ss:eq:ellipsoid}
+ uz(2W:m-1)\le N(s/q)^2[E(1/Q_i)/h-1].
+\end{equation}
+
+\paragraph{Matching a reciprocal moment.}
+For $0<\lambda<1$ set $D_i=T_i-1$ and
+\[
+ V(\lambda)=E\frac{D_i^2}{1+\lambda D_i},\qquad
+ y(\lambda)=\frac{E[T_iD_i/(1+\lambda D_i)]}{E[T_i/(1+\lambda D_i)]}.
+\]
+The derivative of $y$ is the negative covariance of $D_i$ and
+$D_i/(1+\lambda D_i)$ with weights proportional to
+$T_i/(1+\lambda D_i)$, hence is nonpositive.
+The numerator and denominator of $y$ are $(1-\lambda)V$ and
+$1-\lambda(1-\lambda)V$. Thus $y>0$ and
+\[
+ E(1+\lambda D_i)^{-1}=1+\lambda^2 V,\qquad
+ V=\frac{y}{(1-\lambda)(1+\lambda y)}.
+\]
+Put $t=qy(q)$, so $E(1/Q_i)=1+qt/[s(1+t)]$.
+Consider the probability law $E_*$ with $T_i=0,1+y(q)$ of respective
+probabilities $t/(q+t),q/(q+t)$. It has mean one, $Q$ values
+$s,1+t$ and $y_*(\lambda)=y(q)$. Hence $V(\lambda)\ge V_*(\lambda)$
+for $\lambda\le q$. The masses need not give integer multiplicities.
+
+For $x\ge0$ write $F(x)=\exp(-\nu E\log(1+xQ_i))$, and similarly
+$F_*$ under the comparison law. Then $F/F_*$ is nondecreasing
+from one. Indeed put $v=x/(1+x)$, write
+$\log(1+xQ_i)=\log(1+x)+\log(1+qvD_i)$, and use
+$(E\log(1+\lambda D_i))'=-\lambda V(\lambda)$.
+Likewise $F_*/(1+x)^{-\nu}$ is nondecreasing.
+
+Let $M,M_*$ denote expectation with normalized densities $F,F_*$ on
+the half-line. Gaussian integration gives
+\begin{equation}\label{ss:eq:gaussian}
+ h=(\nu-1)\int_0^\infty F,\qquad
+ nW_i=\nu M\frac{xQ_i}{1+xQ_i},\qquad
+ W:Q=\nu-\left(\int_0^\infty F\right)^{-1}.
+\end{equation}
+Indeed for standard Gaussian $g$ we have
+$F=\mathbb E e^{-x g\cdot Qg/2}$ and
+$\mathbb E[2/|g|^2]=1/(\nu-1)$. Differentiate $h$ in $Q_i$
+using $W_i=-Q_i\partial_{Q_i}\log h$. The last identity follows by
+integrating $-F'=\nu E[Q_i/(1+xQ_i)]F$ and using $EQ_i=1$.
+Define $w_-,w_+$ by the same expression as $nW_i$ with $M_*$ at
+$Q_i=s,1+t$. Integrating $-xF_*'$ gives $E_*w=1$, and
+$E_*[wQ_i]=\nu-1/\int F_*$ as before. Hence
+\[
+ W:T=(W:Q-s)/q\ge E_*[wT_i]=w_+,\qquad nW_i\ge w_- .
+\]
+The first bound uses $F\ge F_*$, the second $Q_i\ge s$ and the
+nonnegative covariance of $F/F_*$ and $xs/(1+xs)$ under $M_*$.
+
+Put $J_0=\nu M_*[v^2/((1-qv)(1+tv))]$ and $j=s(1+t)J_0$.
+Subtracting $w_+/(1+t)$ from $w_-/s$ gives $(q+t)J_0$.
+Thus $w_-=1-q(1-j)$, $w_+=1+t(1-j)$ and $0\le j\le1$, the last
+inequality by $w_+\ge w_-$. Since $m-B\ge0$ has trace $nu/z$,
+\[
+ z(2W:m-1)\ge 2w_++2uw_--z,\qquad
+ 1/h\le1-qt(1-j)/(\nu-1)
+\]
+by \eqref{ss:eq:gaussian}. Substitution in \eqref{ss:eq:ellipsoid} gives
+\begin{equation}\label{ss:eq:two}
+ (1+t)[1+u-2(1-j)(qu-t)]\le
+ \frac{Ns}{qu}\,t\left[1-\frac{(1-j)(s+t)}{\nu-1}\right].
+\end{equation}
+When $t\le q$ we have $J_0\ge4/(n+2)$. Indeed the denominator in
+$J_0$ is at most one and $M_*v^2$ is bounded below by the mean for
+the normalized density proportional to $(1+x)^{-\nu}$, by the
+monotone ratio proved above. The latter mean is $2/[\nu(\nu+1)]$
+by integrating against $(\nu-1)(1-v)^{\nu-2}\,dv$.
+
+\paragraph{Choosing the ellipsoid.}
+Dividing \eqref{ss:eq:two} by $1+t$ and taking $q\uparrow1$ gives
+$u\ge1$, since the left side after division is at least $1-u$.
+Take
+\[
+ w=7/(8u),\quad q=(1+w)/2,\quad p=qu=(7/16)(1+1/w),
+ \quad A=1+u-2p=1/8 .
+\]
+All terminating decimals below are exact rationals.
+For $3\le n\le73$,
+\[
+ Ns/p\le K(w):=19.73\,w(1-w)/(1+w)\le19.73(3-2\sqrt2)<3.39 .
+\]
+We must have $t<p$. Otherwise increase the parameter from $q$
+toward one. While $y(q')\ge u$ the left side of
+\eqref{ss:eq:two} divided by $1+t(q')$ is at least $1+u$,
+which cannot persist up to one. By continuity at some $q'\ge q$,
+$y(q')=u$ and $ (1+u)(1+q'u)\le N(1-q')\le Ns<4p$.
+But the product is at least $(1+p)^2\ge4p$.
+
+Now $(1+t)(A+2t)\le Kt$ by \eqref{ss:eq:two}. Hence
+$K\ge2+A+2\sqrt{2A}=3.125$ and $w>1/4$, since $K$ increases up to
+$\sqrt2-1$ and $K(1/4)<3$. Also $0.1<t<0.52$, since
+$0.125-1.265t+2t^2$ is positive outside this interval. In particular
+$t<q$ and $j\ge j_0=(4/75)s(1+t)$.
+Replace $Ns/p$ in \eqref{ss:eq:two} by $K$ and $1/(\nu-1)$ by
+$2/71$, increasing the right side. The coefficient of $j$ on the
+left minus that on the right is
+$2(1+t)(p-t)-(2/71)Kt(s+t)>0$ by $p\ge15/16$, $s<3/8$.
+Thus we may replace $j$ by $j_0$. Since
+$(2/71)(1-j_0)>0.0265$, it follows that
+\begin{align*}
+ P(w,t)&=(1+t)(A+2t)+(4/75)(1-w)(p-t)(1+t)^2-tD(w,t)\le0,\\
+ D(w,t)&=K(w)[1-0.0265(s+t)] .
+\end{align*}
+
+In fact $P>0$ on the full rectangle
+$1/4\le w\le7/8$, $0.1\le t\le0.52$. The term
+$(1-w)(p-t)=(7/16)(1/w-w)-t(1-w)$ is convex in $w$ and
+\[
+ D_{ww}=\frac{-78.92[1-0.0265(s+t)]}{(1+w)^3}+0.0265K'(w)<-10
+\]
+by $K'=19.73[2/(1+w)^2-1]\le19.73$. Hence $P_{ww}\ge10t$.
+At $w_0=0.44$ write $K_i=K^{(i)}(w_0)$ for $i=0,1$.
+For $f=P(w_0,t)$, $g=P_w(w_0,t)$, completion of the square gives
+$P\ge f-g^2/(20t)\ge f-g^2/2$. Explicitly
+\begin{align*}
+ f={}&(1+t)(1/8+2t)+(4/75)\cdot0.56(63/44-t)(1+t)^2\\
+     &-tK_0[1-0.0265(0.28+t)],\\
+ g={}&(4/75)(1+t)^2[t-(7/16)(1+1/w_0^2)]\\
+     &-t\{K_1[1-0.0265(0.28+t)]+0.01325K_0\}.
+\end{align*}
+Using $3.3760<K_0<3.3761$ and $-0.701<K_1<-0.700$ gives at $t_0=0.285$
+\[
+ f(t_0)>0.0015,\qquad |f'(t_0)|<0.006,\qquad |g(t_0)|<0.035 .
+\]
+On the interval $f''=4+(8/75)\cdot0.56(63/44-2-3t)+0.053K_0>4$.
+In $g'$ the derivative of the first line for $g$ is between $-0.4$
+and zero, and the rest lies between $0.6$ and $0.7$.
+Thus with $X=|t-t_0|$,
+\[
+ P\ge 0.0015-0.006X+2X^2-(0.035+0.7X)^2/2>0
+\]
+by the negative discriminant. This proves the dimension bound.
+
+\subsection{The derivative of the mean curvature direction}\label{ss:sec:normal}
+Keep the normalization of Subsection~\ref{ss:sec:comparison} and take
+$n\ge74$. In this subsection set
+\[
+ y=E(T_i-1)^2,\quad p=y/z,\qquad
+ e=\frac{|\nabla^\perp(H/|H|)|^2}{d\varphi^2}.
+\]
+Here $y$ is the variance, independent of $q$. Equation~\eqref{ss:eq:normal-id}
+and $a+(d^2-a^2)/n=d$ give
+$|(B_\zeta)_0|^2=|B_0|^2+d(1+e)=d(1+p+e)$
+in the rescaled units. The derivative of the normal polar agrees
+with that of $-H/|H|$ at the critical point. Suppose $e\le1/2$.
+
+Write $w_i=nW_i$, $c_q=E[(T_i-1)(w_i-1)]$,
+$\kappa_q=E(w_i-1)^2$. By \eqref{ss:eq:gaussian}, $w_i$ increases
+with $Q_i$ and $w_i/Q_i$ decreases. Their covariance under weights
+$Q_i/n$ is nonpositive, so $\kappa_q\le q c_q$. Consequently
+\[
+ W:m\ge1+c_q/z-\sqrt{\kappa_q(1+p+e)/z}\ge1-q(1+p+e)/4 .
+\]
+By \eqref{ss:eq:ellipsoid}, $2W:m-1\le n(1-q)/[4z(z-1)q]$
+using $h\ge1$, $E(1/Q_i)\le1/(1-q)$. Let $q\uparrow1$, then take
+$q=1/(1+p+e)$. This gives
+\begin{equation}\label{ss:eq:pe}
+ p+e\ge1,\qquad n(p+e)\ge2z(z-1).
+\end{equation}
+Write $W,c,\kappa,w_i$ for subsequential limits at $q=1$.
+Since $1/2\ge W:m\ge W:B=(1+c)/z$, we have
+\[
+ 1/2+c/z\le\sqrt{\kappa(1+p+e)/z},\qquad 0<\kappa\le c\le z/2-1 .
+\]
+
+For $Y=\omega\cdot T\omega$, $h=\langle 1/Y\rangle$ we have
+$c=(\nu-1)(1-1/h)$ by \eqref{ss:eq:gaussian} and monotone convergence
+of the reciprocal of $Y+(1-q)/q$. Cauchy applied to
+$(Y-1/h)/\sqrt Y$ and $\sqrt Y(Y-1)$ gives
+\[
+ 1-1/h\ge \langle(Y-1)^2\rangle^2/\langle Y(Y-1)^2\rangle
+\]
+also for $h=\infty$. The centered spherical moments of orders two
+and three are $2y/(n+2)$ and $8E(T_i-1)^3/[(n+2)(n+4)]$.
+These follow by expanding $\det(I-2t(T-I))^{-1/2}$ at zero and
+dividing Gaussian moments by the corresponding radial moments.
+As $T_i-1\le\sqrt{ny}$,
+\[
+ y/c\le\frac{n+2}{n-2}\left(1+\frac{4\sqrt{ny}}{n+4}\right)
+       \le19/18+4.01\sqrt{y/n}.
+\]
+We claim $p<0.88$. Otherwise $r=\sqrt{z-1}>1$ and \eqref{ss:eq:pe}
+would give
+\[
+ 1\le\frac{z-2}{2z}\left[\frac{19}{18p}
+       +4.01\sqrt{(1+e/p)/2}\,/r\right]
+ \le\frac{r^2-1}{2(r^2+1)}(1.2+3.6/r)<1 .
+\]
+For the last inequality set $t=r-2.5$ and use
+$2r^3-9r^2+8r+9=4+0.5t+(6+2t)t^2>0$.
+Thus $z(z-1)<0.69 n$, giving $z/n<0.105$, $y/n<0.0924$ and
+$c<\nu-1$. In particular $h<\infty$.
+Formula~\eqref{ss:eq:gaussian} holds directly at $Q=T$ by domination
+for $q\ge1/2$ by the integrable density $\det(I+xT/2)^{-1/2}$.
+
+For $T_i>T_j$ let $b=(T_i+T_j)/2$. The difference quotient satisfies
+\begin{align*}
+ \frac{w_i-w_j}{T_i-T_j}
+ &=\nu M\frac{x}{(1+xT_i)(1+xT_j)}\ge \nu M\frac{x}{(1+xb)^2}\\
+ &\ge \nu(\nu-1-c)\int_0^1\frac{v(1-v)^{\nu-1}}{[1+(b-1)v]^2}\,dv\\
+ &\ge \frac{\nu-1-c}{\nu+1}[1+2(b-1)/(\nu+2)]^{-2}.
+\end{align*}
+Indeed $F\ge(1+x)^{-\nu}$, $\int F=1/(\nu-1-c)$,
+$v=x/(1+x)$, and the last step is Jensen under the density
+proportional to $v(1-v)^{\nu-1}$ with mean $2/(\nu+2)$.
+Since $b-1\le\sqrt{ny/2}$ this lower bound is at least
+\[
+ \frac{n-z}{n+2}[1+\sqrt{8y/n}]^{-2}
+   >\frac{0.895\cdot74}{76\cdot1.86^2}>1/4.
+\]
+Under weights $T_i/n$ on the positive indices, $1-w_i/T_i$ has
+mean zero since $w_i=0$ on zero indices. It increases with $T_i$,
+as does $w_i-T_i/4$ by the slope estimate.
+Their covariance gives $c-\kappa\ge(y-c)/4$.
+Squaring the earlier bound on $1/2+c/z$ yields
+\begin{align*}
+ e&\ge \frac{z}{4\kappa}+\frac{c-\kappa}{\kappa}
+       +\frac{c(c-\kappa)/\kappa-(y-c)}{z}\\
+  &\ge\frac12+\frac1{2\kappa}
+       +\left(\frac{3}{2\kappa}+\frac{c}{\kappa z}-\frac4z\right)
+          (c-\kappa)>\frac12 ,
+\end{align*}
+since $z\ge2(c+1)$ and $c\ge\kappa$. This proves \eqref{ss:eq:threshold}.
+
+For a weakly convex hypersurface the normal direction is parallel
+in the normal bundle wherever $H\ne0$, and $B_\zeta\le0$ there.
+For nonnegative Ricci curvature the same sign follows from Gauss.
+In both settings $H=0$ forces $\mathrm{II}=0$. Thus the conclusion
+for closed immersions follows by considering the maximum set, using
+Subsection~\ref{ss:sec:levels} when $H$ vanishes on the entire set.
+
+\subsection{Point data at maxima}\label{ss:sec:maximum}
+In the following constructions $\varphi=1$ at the origin.
+Split $\mathbb R^n$ into two blocks of dimensions $r=n-21\ge53$ and
+$k=21$ (here $k$ denotes the second block size).
+With small $\epsilon>0$, give the following matrices the indicated
+block eigenvalues
+\[
+ B=(b,c)=(0.49-\epsilon,\epsilon),\quad
+ m=(0.49,1+0.51r/k),\quad S=B-m,\qquad a=n-\operatorname{tr}B .
+\]
+Then $B>0$, $S<0$, $\operatorname{tr}m=n$, $\operatorname{tr}S=-a$,
+and $E_0=|S|^2-|B|^2-a>0$, since at zero parameter it equals
+$(0.51-0.49^2)r+0.51^2r^2/k$.
+
+For $\xi=(y,z)$ put $Y=|y|^2$, $Z=|z|^2$, $R=Y+Z$,
+$A=B\Pi_\theta B$. The potential in \eqref{ss:eq:fourier} is
+$U=a[0.02Y-(1+1.02r/k)Z]/R^2$.
+Set
+\begin{gather*}
+ u=\frac{cY+bZ}{bR},\quad h=21/2,\quad s=1/14,\quad
+ w=\frac{s-u}{s+u},\\
+ v=u^{(r/2+h)/2}(1+u/s)^{-h},\quad \lambda=2uv'/v=r/2+hw .
+\end{gather*}
+Since $A\nabla(cY+bZ)=0$, $A\nabla v=-\lambda v A\xi/R$ and
+$A\xi=(b-c)(bZy,-cYz)/R$. Thus
+\[
+ -\frac{\operatorname{div}(A\nabla v)}v
+ =\frac{\lambda(b-c)(rbZ-kcY)}{R^2}
+  -\frac{(4\lambda+\lambda^2+2u\lambda')(b-c)^2 YZ}{R^3}.
+\]
+After adding $U$ and multiplying by $R$, the formula is continuous
+in $\epsilon$ and $Y/R$ up to $\epsilon=0$. In that limit write
+$a_0=21+0.51r$, $b_0=0.49$, $D=0.02a_0/b_0^2$ and
+$M=a_0(2a_0/21-1)/b_0^2$. At $Z=0$ the result is $0.02a_0$.
+For $Z>0$ divide by $ub_0^2$ to get
+\[
+ F=r\lambda-(4\lambda+\lambda^2)(1-u)+h(1-w^2)(1-u)+D(1/u-1)-M .
+\]
+For fixed $u$ its derivative in $r$ is at least
+$r/2-2-(0.51/b_0^2)(4a_0/21-1)$, an increasing affine function
+exceeding seven at $53$.
+
+At $r=53$ put $C=26.5\cdot30.5$, $T=59s-4$, $j=h^2+h$.
+Substitution of $u=s(1-w)/(1+w)$ gives
+\begin{align*}
+ (1-w^2)F&=p_0+p_1w+w^2(p_2+p_3w+p_4w^2),\\
+ p_0&=596.25-M-D+Cs+D/s+h(1-s),\\
+ p_1&=2(D/s-Cs)+hT,\\
+ p_2&=2(D/s+Cs)-116hs-j(1-s)-p_0,\\
+ p_3&=116hs-2sj-hT,\qquad p_4=j(1+s).
+\end{align*}
+Indeed $(1-w)(57w-1)=(1+w)(59w-1)-116w^2$.
+Here $4.0008<D<4.0009$ and $715.006<M<715.007$, so
+$0.7<p_0<0.8$, $|p_1|<2$, $p_2>26$, $|p_3|<70$, $p_4>129$.
+Completing the square gives
+$(1-w^2)F\ge0.7-2|w|+(26-70^2/516)w^2>0$.
+By compactness in $Y/R$ we can take $\epsilon>0$ small with
+$-\operatorname{div}(A\nabla v)/v+U\ge\delta/R$ for some $\delta>0$.
+The positive smooth $v$ now gives \eqref{ss:eq:fourier} with strict
+margin by the identity
+\begin{equation}\label{ss:eq:ground}
+ \int(A\nabla\chi\cdot\nabla\chi+U\chi^2)
+ =\int v^2 A\nabla(\chi/v)\cdot\nabla(\chi/v)
+   +\int\left(U-\frac{\operatorname{div}(A\nabla v)}v\right)\chi^2 .
+\end{equation}
+
+Realize the data by
+\[
+ X(t)=(t,t\cdot S t/2,a\sqrt{E_0}\,t_1^3/6),\qquad x(t)=-a\,t\cdot B t/2 .
+\]
+At zero the metric has zero derivative, $H$ is $-a$ times the first
+vertical vector, $B_\zeta=S$ and $\nabla\tau=B$. Thus the weight
+equation holds. Tracing the third derivative of the last component
+gives the second vertical component of $\nabla^\perp H$ equal to
+$a\sqrt{E_0}\,dt_1$. Hence $|\nabla^\perp\zeta|^2=E_0$, giving the
+first normal equation by reversing \eqref{ss:eq:normal-id}.
+The second follows by symmetry under
+$(t,y,z)\mapsto(-t,y,-z)$, which preserves the graph and weight.
+Tangential stationarity reduces to the weight equation by reparametrization.
+
+To see the optimality of $1/2$, instead take $r=l^2$, $k=l^3$,
+$b_0=1/2-1/l$ for large integers $l$, with $B=(b_0-\epsilon,\epsilon)$,
+$m=(b_0,1+(1-b_0)r/k)$. At $\epsilon=0$,
+\[
+ E_0/\operatorname{tr}B=[(1-b_0)-b_0^2+(1-b_0)^2r/k]/b_0\to1/2 .
+\]
+Use $v=u^{\lambda/2}$ with constant $\lambda=r/2$.
+At zero parameter the residual multiplied by $R$ is
+\[
+ a(1-2b_0)(1-u)+u[b_0^2\lambda(r-(4+\lambda)(1-u))-a(2a/k-1)] .
+\]
+The bracket is positive for large $l$, since
+$b_0^2(r^2/4-2r)$ has order $l^4$ and $a(2a/k-1)$ has order $l^3$.
+Thus for each such $l$ we can take $\epsilon>0$ small, retaining a
+strict margin and changing the ratio by less than $1/l$.
+The same graph realizes these data, completing
+Theorem~\ref{ss:thm:closed}.
+
+\subsection{Angular improvement and the rank-one obstruction}
+\label{ss:sec:angular}
+Return to unscaled quantities at an extremum in $U$, $n\ge3$.
+Set $v=|B_0|^2$, $K=B_0/\sqrt v$, $d=\theta\cdot K\theta$,
+$e=|K\theta|^2$ and
+\[
+ Y=d^2-\frac{4e}{n+4}+\frac{2}{(n+2)(n+4)} .
+\]
+This is a spherical harmonic of degree four. Indeed the Euclidean
+Laplacian of $(\xi\cdot K\xi)^2$ is $8|K\xi|^2$ and homogenizing
+the other two terms cancels it. Thus $Y$ is orthogonal to quadratics,
+$\langle|\nabla_S Y|^2\rangle=4(n+2)\langle Y^2\rangle$, and
+$|Y|\le1$ since $d^2\le e\le(n-1)/n$.
+The cross term in \eqref{ss:eq:angular} integrates to
+$\alpha\langle\psi^2\operatorname{div}_S(\Pi_\theta B\Pi_\theta B\theta)\rangle$.
+For $b=\theta\cdot B\theta$, $E=|B\theta|^2$ this divergence equals
+$\operatorname{tr}B^2-b\operatorname{tr}B-(n+2)E+(n+2)b^2$,
+by differentiating $\Pi_\theta B^2\theta-b\Pi_\theta B\theta$.
+Thus the degree-four part of the resulting potential pairs with
+$Y$ to give $cv\langle Y^2\rangle$, where $c=\alpha(n+2-\alpha)$.
+Its full mean is $\alpha^2v/(n+2)-a\varphi$.
+
+With $\psi=\sqrt{1-Y/8}$, the gradient term is at most
+$\|B\|_{\rm op}^2(n+2)\langle Y^2\rangle/56$.
+Semidefiniteness gives $\|B\|_{\rm op}\le|\operatorname{tr}B|$ and
+$v\le\kappa(\operatorname{tr}B)^2$ for $\kappa=(n-1)/n$.
+The coefficient $\alpha^2/(n+2)-c\langle Y^2\rangle/8$ is positive
+by $\langle Y^2\rangle=\langle Yd^2\rangle\le2/[n(n+2)]$ and
+$c<4n\alpha^2$. Consequently, for $t=a/\varphi$,
+\[
+ \frac{t}{(n-t)^2}\le\frac{\alpha^2\kappa}{n+2}
+ -\left(\frac{c\kappa}{8}-\frac{n+2}{56}\right)
+     \frac{8}{n(n+2)^2(n+6)} .
+\]
+Indeed the bracket is positive, and with $s=\operatorname{tr}K^4\ge1/n$,
+\[
+ \langle Y^2\rangle=
+ \frac{4+16s}{(n+2)(n+4)^2(n+6)}
+ +\frac4{n(n+2)^2(n+4)}\ge\frac8{n(n+2)^2(n+6)} .
+\]
+For this calculation, expanding the Gaussian generating function
+$\det(I-2uK-2zK^2)^{-1/2}$ gives
+$\langle d^2 e\rangle=(2+8s)/P_3$ and $\langle d^4\rangle=(12+48s)/P_4$,
+where $P_j=n(n+2)\cdots(n+2j-2)$ are the radial moments.
+For $n=3$ the bound is less than $1/31$, giving $t^2-37t+9>0$,
+so at a minimum $t>36$ since $t\ge3$.
+
+Suppose in dimension three at a minimum that $B=-D e_1 e_1^T$,
+$D=a-3\varphi>0$. Write
+\[
+ C=(a/D^2)(m-\varphi I/2)=
+ \begin{pmatrix}-u&z^T\\z&V\end{pmatrix}.
+\]
+Then $\operatorname{tr}C>0$ and \eqref{ss:eq:normal-id} gives
+\[
+ |C|^2-(2a/D)u=(a^2/D^4)(3\varphi^2/4+|\nabla^\perp\zeta|^2)>0 .
+\]
+For a unit vector $l$ in the orthogonal plane let $v=V(l,l)$,
+$b=z\cdot l$. Use $\xi=(\rho\tan\beta,\rho l)$,
+$|\beta|<\pi/2$, $\rho>0$. Only the first derivative enters
+\eqref{ss:eq:fourier}, so localization in $\rho,l$ gives, with
+uniform interval average,
+\[
+ Q(h)=\langle \cos^4\!\beta\,(h')^2
+ -2[-u\sin^2\!\beta+2b\sin\beta\cos\beta+v\cos^2\!\beta]h^2\rangle\ge0 .
+\]
+Here $\partial_1=(\cos^2\beta/\rho)\partial_\beta$ and
+$|\Pi_\theta e_1|^2=\cos^2\beta$. Bounded smooth endpoint tests are
+permitted since the cutoff derivative cost is $O(\epsilon^3)$.
+Direct integration gives
+\begin{align*}
+ Q(1)&=u-v,& Q(\cos\beta)&=1/16+u/4-3v/4,\\
+ Q(\sin\beta)&=5/16+3u/4-v/4,& Q(1,\sin\beta)&=-8b/(3\pi).
+\end{align*}
+Hence $v\le M=\min(u,u/3+1/12)$. As $\operatorname{tr}V>u$,
+we have $0<u<1/2$, $v>0$ and $u-v\le M$ by the other direction.
+Taking $l$ parallel to $z$ when nonzero, positivity on $1,\sin\beta$
+gives $|z|^2\le(3\pi/8)^2M(5/16+3u/4)$. Thus
+\[
+ |C|^2/u\le u+2M^2/u+3(M/u)(5/16+3u/4)<2 .
+\]
+For $u\le1/8$ the right side is $15/16+21u/4\le51/32$.
+On $[1/8,1/2]$ it is the convex function
+$71u/36+11/18+53/(576u)$ with endpoint values $51/32,57/32$.
+This contradicts $a>D$ and the normal identity.
+
+\subsection{Realizing the admissible ranks at a minimum}
+\label{ss:sec:rank-examples}
+
+We construct hypersurface examples, which extend by inclusion.
+For diagonal $D\ge0$ of rank $r$ take $B=-D$, $a=\operatorname{tr}D+n\varphi$,
+$\operatorname{tr}m=n\varphi$ and $S=B-m$. With
+\[
+ X(y)=(y,y\cdot S y/2),\qquad
+ x(y)=(n-1)\log\varphi+(a/2)y\cdot D y+|y|^4
+\]
+the origin is a strict minimum of the desired rank.
+Here $H$ points down and $\nabla^\perp\zeta=0$ at the origin.
+The weight equation holds and the normal equation reduces by
+\eqref{ss:eq:normal-id} to $|m|^2+2D:m=a\varphi$.
+
+\paragraph{Dimensions four and above.}
+Let $D_*=\operatorname{diag}(1,0,\ldots,0)$ and
+$M=\operatorname{diag}(-3/2,1/2,1/2,1/2,0,\ldots,0)$.
+We first obtain a strict margin for
+\[
+ \mathcal L_{D,C}=-\operatorname{div}(D\Pi_\theta D\nabla)
+                              -2 C(\theta,\theta)/|\xi|^2
+\]
+at $D_*,M$. For $\xi'=(\xi_2,\ldots,\xi_n)\ne0$ put
+$t=\xi_1/|\xi'|$, $R=\sqrt{1+t^2/2}$ and $h=\exp(-2\alpha R)$.
+Only the first diagonal entry $1/(1+t^2)$ of the kinetic matrix is
+nonzero. Since $h'/h=-\alpha t/R$,
+\begin{align*}
+ |\xi|^2\mathcal L_{D_*,M}h/h&\ge F_\alpha(t)/(1+t^2),\\
+ F_\alpha(t)&=\alpha(1+t^2)/R^3-\alpha^2t^2(1+t^2)/R^2
+                       -2\alpha t^2/R+3t^2-1 .
+\end{align*}
+With $b=R-1$, $R^3F_1=b(1-b+3b^2+6b^3+2b^4)>0$ for $t\ne0$.
+The quotient extends continuously to infinity with value $3-2\alpha^2$,
+and its $\alpha$ derivative at $t=0$ is one. By compactness
+$\alpha$ slightly above one gives a strictly positive minimum.
+The exponential extends smoothly by zero across the two poles
+of the sphere. Set $v=h+\epsilon$ for small $\epsilon>0$.
+On $|t|\ge1$ the potential multiplied by $|\xi|^2$ is at least one,
+and on $|t|\le1$ the exponential has positive minimum.
+Thus $|\xi|^2\mathcal L_{D_*,M}v\ge\delta v$ for some $\delta>0$.
+Since $v$ is positive smooth and homogeneous of degree zero the
+strict bound persists with $\delta/2$ for nearby matrices by
+compactness. Use \eqref{ss:eq:ground}.
+
+Take $D$ near $D_*$ with first entry one, the next $r-1$ small
+positive and the rest zero. Set
+\[
+ m=\varphi I+\lambda M,\qquad
+ \lambda=\frac{-D:M+\sqrt{(D:M)^2-3\varphi\operatorname{tr}D}}3 .
+\]
+This solves the normal equation since $|M|^2=3$ and
+$\operatorname{tr}M=0$. As $D\to D_*$ and $\varphi\downarrow0$,
+$\lambda\to1$ and $C=a(m-\varphi I/2)\to M$. This gives
+\eqref{ss:eq:fourier} in every positive rank.
+
+\paragraph{Dimension three.}
+For ranks two and three respectively take the following pairs
+\[
+ (D,M)=(\operatorname{diag}(2,1,0),\operatorname{diag}(1,-2,1)),
+ \qquad (D,M)=(\operatorname{diag}(3,2,1),\operatorname{diag}(1,-2,1)).
+\]
+In both cases $\operatorname{tr}M=D:M=0$. Put $T=D_0$,
+$\varphi=\epsilon^2$ and
+\[
+ m=\varphi I+\epsilon M+
+ \left[-1+\sqrt{1-\epsilon^2(\operatorname{tr}D+|M|^2)/|T|^2}\right]T .
+\]
+Expansion gives the normal equation. Write $D_R$ for the positive
+block. For uniform $\omega$ on its unit sphere put
+$d=\omega\cdot D_R\omega$ and
+$\theta=(D_R^{1/2}\omega/\sqrt d,0)$, omitting the last block in full rank.
+Then $\langle M(\theta,\theta)/d\rangle<0$.
+In rank two interchange the first two coordinates in the average
+of $2(\omega_1^2-\omega_2^2)/(1+\omega_1^2)^2$.
+In full rank the angular change to $\theta$ gives covariance
+proportional to that in \eqref{ss:eq:gaussian} for $Q=D$
+with the trace normalization removed. Its diagonal entries are
+values of the same strictly concave function of $D_i$, since
+$xD_i/(1+xD_i)$ is strictly concave for $x>0$ with the integrating
+measure fixed. The second difference at $1,2,3$ is negative.
+
+Use coordinates $\xi=(D_R^{1/2}y,z)$, $y=\rho\omega$.
+Projecting further in the range perpendicular to $D_R^{1/2}\omega$
+gives
+$|\Pi_\theta D\nabla_\xi\chi|^2\ge c_0|\nabla_\omega\chi|^2/\rho^2$
+with $c_0>0$ since the angular derivative is perpendicular to $\omega$.
+Here $\theta=\xi/|\xi|$. At $z=0$ the potential in
+\eqref{ss:eq:fourier} times $\rho^2$ equals
+$-2\epsilon\operatorname{tr}(D) M(\theta,\theta)/d+O(\epsilon^2)$,
+whose first-order coefficient has strictly positive mean.
+Subtract the spherical mean of $\chi$. By Cauchy the cross term costs
+half the positive constant-mode contribution and $O(\epsilon)$ times
+the squared remainder norm, absorbed by the spherical Poincar\'e
+inequality. Hence the angular integral controls
+$c_1\epsilon\rho^{-2}\int|\chi|^2\,d\omega$, $c_1>0$,
+even with half the kinetic term. This proves full rank.
+
+In rank two fix nonzero $z$ and scale $y$ by $|z|$, so $|z|=1$.
+For $\rho\ge R_0$ large the same angular argument applies since the
+rescaled potential changes by $O(\epsilon/\rho^2)$ by block diagonality.
+On $\rho\le R_0$ the potential is at least $-C\epsilon$.
+Choose $R_1>R_0$ so the function equal to $-C$ on the inner ball
+and $c_1/\rho^2$ on the annulus has positive integral, possible by
+logarithmic divergence. On the fixed ball of radius $R_1$ the reserved
+half of the kinetic term controls a positive multiple of
+$|\nabla_y\chi|^2$ since $|z|=1$. Apply the same mean-subtraction
+argument using Poincar\'e on this ball and take $\epsilon$ small.
+Outside it the angular estimate applies directly. Integration over
+$z$ proves the claim and completes Theorem~\ref{ss:thm:ranks}.

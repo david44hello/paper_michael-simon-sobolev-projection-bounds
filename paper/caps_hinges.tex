@@ -1,0 +1,221 @@
+\section{All-Codimension Spherical Cap Convexity, Network Hinge Obstructions, and Treewidth Realization}
+\label{ch:sec:cap-hinges}
+
+This section collects three structural theorems governing the convex-body capacity and finite-partition program for the sharp Michael--Simon--Sobolev inequality in arbitrary codimension:
+\begin{enumerate}
+  \item \textbf{Strict convexity of the spherical-cap Neumann potential and sharp varifold area bound} (Theorems~\ref{ch:thm:cap-convexity} and~\ref{ch:thm:cap-varifold}): for every dimension $n \ge 2$ and every cap level $-1 < s < 0$, the flat-cap Neumann potential $N(t,r) = \Phi(t, |x|^2/2)$ is strictly convex in $(t,q)$ ($q = |x|^2/2$), proving in arbitrary codimension $D \ge n$ that every stationary free-boundary $n$-varifold in the cap $B^D \cap \{u \cdot z \le s\}$ containing the pole $y = -u$ with $n$-dimensional density $\theta(y) \ge \omega_n/2$ has $n$-area at least that of the flat cap $U_s$ (using the companion corner/rim regularity and $(n+2)$-harmonic ratio estimates proved in Section~\ref{gc:sec:main}).
+  \item \textbf{The network hinge obstruction across long parallel wires} (Theorem~\ref{ch:thm:hinge} and Proposition~\ref{ch:prop:hinge-aux}): in every dimension $n \ge 2$ and every $D \ge n+1$, gluing two half-disks in distinct $n$-planes $P_0, P_1$ across long parallel wires produces networks with $Q \to \omega_n$ whose placement mismatch $\Delta$ remains uniformly bounded below by $\kappa > 0$ (or, when routed through auxiliary stars of vanishing volume, forces large Taylor diameter error). In particular, whenever $C_n(B^D) = \omega_n$ (e.g.\ $n=2$ or $D \le n+4$), near-optimality alone cannot force matched centroids across separated resistance scales, and for $n \ge 3$, $D = n+1$ diffuse minimizing sequences need not admit any compatible resistances satisfying the limiting first-moment or truncated-mean hypotheses.
+  \item \textbf{Independent wall rotation and treewidth realization for binary-cut finite partitions} (Theorem~\ref{ch:thm:hinge-realization}): extending the rank-$\le (n+4)$ finite partition theorem for binary cuts to cells of arbitrarily high rank whenever the active-wall co-occurrence graph $\Gamma$ (built solely from walls meeting each leaf's largest section in positive $(n-1)$-measure) admits a tree decomposition whose bags span dimension at most $n+4$ (in particular, any binary-cut counterexample must have treewidth $\ge n+4$).
+\end{enumerate}
+
+\subsection{Strict convexity of the flat-cap Neumann potential and the all-codimension cap area bound}
+\label{ch:subsec:cap-convexity}
+
+Fix $n \ge 2$ and $-1 < s < 0$. Let $U = \{x \in \mathbb{R}^n : |x| \le 1,\, t \le s\}$ be the flat unit cap, where $t := x \cdot e$, $r$ is the distance to the axis $\mathbb{R}e$, and $y := -e$ is the pole. Let $N(t,r)$ solve
+\[
+  \Delta N = c := \frac{n \omega_n}{2|U|} \quad \text{in } U, \qquad \partial_\nu N = 0 \quad \text{on } \partial U \setminus \{y\}, \qquad \nabla N(x) \sim -\frac{x - y}{|x - y|^n} \quad (x \to y).
+\]
+Consider the Hessian condition
+\begin{equation}
+\label{ch:eq:cap-H}
+  \text{(H)} \qquad \lambda_{\min}\bigl(\operatorname{Hess}_{(t,r)} N\bigr) \ge \frac{N_r}{r}.
+\end{equation}
+Write $N(t,r) = \Phi(t,q)$ with $q := |x|^2/2 = (t^2 + r^2)/2$. Direct computation gives
+\[
+  \frac{N_r}{r} = \Phi_q, \qquad N_{rr} - \frac{N_r}{r} = r^2 \Phi_{qq}, \qquad N_{tr} = r(\Phi_{tq} + t\Phi_{qq}), \qquad N_{tt} - \frac{N_r}{r} = \Phi_{tt} + 2t\Phi_{tq} + t^2 \Phi_{qq},
+\]
+and $\det\bigl(\operatorname{Hess}_{(t,r)} N - (N_r/r)I\bigr) = r^2(\Phi_{tt}\Phi_{qq} - \Phi_{tq}^2)$. Thus for $r > 0$, \eqref{ch:eq:cap-H} is equivalent to positive semidefiniteness of $D^2_{(t,q)}\Phi$ (so \eqref{ch:eq:cap-H} on $\{r > 0\}$ implies convexity of $\Phi$ in $(t,q)$ up to the axis by continuity, and conversely convexity of $\Phi$ implies \eqref{ch:eq:cap-H} everywhere on $U \setminus \{y\}$, with equality $N_{rr} = N_r/r$ along the regular axis $r = 0$ by evenness) on the convex domain bounded by the axis parabola $q = t^2/2$, the sphere line $q = 1/2$, and the wall line $t = s$.
+
+\begin{theorem}[Strict $(t,q)$-convexity of the flat-cap Neumann potential]
+\label{ch:thm:cap-convexity}
+For every $n \ge 2$ and every $-1 < s < 0$, $\Phi$ is strictly convex in $(t,q)$ on $U \setminus \{y\}$ (with a positive lower bound on $\lambda_{\min}(D^2_{(t,q)}\Phi)$ up to and including the regular axis $r = 0$), and hence~\eqref{ch:eq:cap-H} holds throughout $U \setminus \{y\}$, strictly for $r > 0$ and with equality on the regular axis $r = 0$.
+\end{theorem}
+
+\begin{proof}
+We propagate strict convexity continuously in $s$ from $s = 0$ across $(-1,0)$, using the companion rim regularity and $(n+2)$-harmonic ratio estimates of Section~\ref{gc:sec:main}.
+
+\emph{Step 1: $(n+4)$-harmonicity of second derivatives.}
+The equation $\Delta N = c$ reads
+\begin{equation}
+\label{ch:eq:cap-LPhi}
+  L \Phi := \Phi_{tt} + 2t\Phi_{tq} + 2q\Phi_{qq} + n\Phi_q = c.
+\end{equation}
+Because the coefficients of $L$ are affine in $(t,q)$, for any constant direction $\xi = (\alpha,\beta) \ne 0$, differentiating~\eqref{ch:eq:cap-LPhi} twice along $\xi$ yields that $v := \Phi_{\xi\xi}$ solves
+\[
+  v_{tt} + 2t v_{tq} + 2q v_{qq} + (n+4) v_q = 0,
+\]
+i.e.\ $v$ is an axially symmetric harmonic function on the cap in $\mathbb{R}^{n+4}$ (where the parabola $q = t^2/2$ is an interior axis). If $\Phi$ is convex and $v = \Phi_{\xi\xi} = 0$ at a point of $U \setminus \{y\}$, then $v \ge 0$ attains its minimum; since $v \not\equiv 0$ by Step~3 below, the strong maximum principle forces the zero onto the wall or sphere, where the Hopf lemma forces the outward normal derivative of $v$ to be strictly negative at any smooth boundary point.
+
+\emph{Step 2: No zero on the open wall.}
+Along $t = s$, the outward normal derivative is $D := \partial_t + s\partial_q$, so $D\Phi = 0$, hence $D\Phi_q = D\Phi_{qq} = 0$, $\Phi_{tq} = -s\Phi_{qq}$, and $\Phi_{\xi\xi} = (D^2\Phi)\alpha^2 + \Phi_{qq}(\beta - s\alpha)^2$. Any null direction is proportional to $(0,1)$ (with $\Phi_{qq} = 0$, giving $D\Phi_{qq} = 0$) or $(1,s)$ (with $D^2\Phi = 0$; rewriting $L = D^2 + 2(t-s)\partial_t\partial_q + (2q-s^2)\partial_q^2 + n\partial_q$ and applying $D$ to~\eqref{ch:eq:cap-LPhi} on $t=s$ gives $D^3\Phi = -2D\Phi_q = 0$). Both contradict the Hopf lemma.
+
+\emph{Step 3: Strict margin at the rim.}
+At the rim ($t=s$, $q=1/2$), the corner angle $\theta = \tfrac{\pi}{2} + \arcsin s < \tfrac{\pi}{2}$ has leading corner exponent $\pi/\theta > 2$, so $\operatorname{Hess} N$ is continuous at the rim (Section~\ref{gc:sec:main}), where $\nabla N = 0$ and both boundary normals are non-parallel, non-orthogonal eigenvectors of $\operatorname{Hess}_{(t,r)} N$. Hence $\operatorname{Hess}_{(t,r)} N = (c/2) I$ and $N_r/r = 0$ at the rim, giving strict margin $c/2 > 0$.
+
+\emph{Step 4: No zero on the open sphere.}
+Set $\phi(t) := \Phi(t,1/2)$ and $w := 1 - t^2$. On $q = 1/2$, $\Phi_q = -t\phi'$, so~\eqref{ch:eq:cap-LPhi} gives $\Phi_{tt} = \phi''$, $\Phi_{tq} = -\phi' - t\phi''$, and $\Phi_{qq} = c - (1-2t^2)\phi'' + (n+2)t\phi'$. Put $A := N_r/r = \Phi_q$ and $B := -\Phi_t$; both are axially symmetric harmonic functions in $\mathbb{R}^{n+2}$ satisfying $B = sA$, $A_\nu = 0$ on the wall, $A = tB$, $B_\nu = -B$ on the sphere, vanishing at the rim, and $A \to -\infty$, $B \to +\infty$ at $y$. If $\max A = M > 0$, it can only occur on the open sphere, where $B = M/t < -M$, forcing a negative minimum of $B$ on the open sphere (contradicting $B_\nu = -B > 0$) or wall (contradicting $B = sA \ge sM > -M$). Hence $A \le 0$ and $B \ge 0$, with $B > 0$ on the open sphere by the Hopf lemma (since $B_\nu = -B = 0$ where $B = 0$). Thus $\phi' = -B < 0$ on the open sphere, excluding any null direction $(1,0)$.
+
+For a null direction $\xi = (a,1)$ at a sphere point, set $\delta := a - t$. The null conditions give $\phi' = \delta \phi''$ (so $\phi'' > 0$, $\delta < 0$, $t\delta > 0$) and $c = \phi''(\delta^2 - nt\delta + w)$. Holding $a = t + \delta$ fixed along the sphere $q = 1/2$, we have $v = (\delta^2 - w)\phi'' + (nt - 2\delta)\phi' + c$, so tangential vanishing $v'(t) = 0$ gives
+\[
+  (\delta^2 - w)\phi''' + \bigl[(n-2)\delta + (n+2)t\bigr]\phi'' = 0.
+\]
+For $\delta^2 = w$ the second coefficient is strictly negative (since $n \ge 2$, $\delta < 0$, $t < 0$, $\phi'' > 0$), so $\delta^2 \ne w$. Setting $E := x\cdot\nabla = t\partial_t + 2q\partial_q$, $g := E\Phi$ ($g = 0$ on $q = 1/2$, $Lg = 2c$, and $Ev = g_{\xi\xi}$ at a null point), and $\gamma := g_q|_{q=1/2} = c - w\phi'' + (n-1)t\phi'$, we obtain $Ev = 2\delta\gamma' + 2c - n\gamma$, which simplifies via the $\phi'''$ relation above to
+\[
+  Ev = \phi'' (w + \delta^2)\,\frac{2w - n\delta^2 - (n+2)t\delta}{w - \delta^2}.
+\]
+Let $x_1(T)$ ($T := |t|$) be the positive root of $n x^2 + (n+2)Tx = 2w$ ($x_1 \le \sqrt{w}$). The Hopf condition $Ev < 0$ forces $x_1 < |\delta| < \sqrt{w}$.
+
+Now apply the $(n+2)$-harmonic ratio lemma (Lemma~\ref{gc:lem:ratio}): for any constant $h > 0$, $B/(h-A)$ is a ratio of positive $(n+2)$-harmonic functions with limit $1$ at $y$, $0$ at the rim, and $<1$ on the wall (where $B = sA$). If $\max B/(h-A) > 1$, it is attained on the open sphere where $A = -TB$; writing $x := h/B$ and $m := x + T = (h-A)/B < 1$, tangential stationarity gives $dB/dt = -B^2/h$, and nonnegative outward derivative gives $A_\nu + A \ge h$, which expands via $A_\nu + A = c + nTB + r B_\tau$ to
+\begin{equation}
+\label{ch:eq:cap-ratio-quad}
+  1 \le m^2 + (n-2)mx - (n - c/h)x^2.
+\end{equation}
+Fix any sphere point $T_0$ (with $w_0 = 1-T_0^2$, $x_0 = x_1(T_0)$, $m_0 = T_0 + x_0 \le 1$). If $x_0 + w_0/x_0 - nT_0 > 0$, choose $h > 0$ by $c/h = \tfrac{n+2}{2} - \tfrac{n-2}{2}\tfrac{T_0}{x_0} > 0$, so $n - c/h = \tfrac{n-2}{2}\tfrac{m_0}{x_0}$. For $n=2$,~\eqref{ch:eq:cap-ratio-quad} reads $1 \le m^2$, contradicting $m < 1$; for $n \ge 3$, maximizing the right-hand side of~\eqref{ch:eq:cap-ratio-quad} over $x$ gives $1 \le (m/m_0)^2$, forcing $m \ge m_0$. Thus in all cases $(h-A)/B \ge m_0$ everywhere, so at $T_0$ we get $h/B \ge x_0$ and hence (trivially as well if $x_0 + w_0/x_0 - nT_0 \le 0$, since $c/B > 0$)
+\[
+  \frac{c}{B} \ge x_0 + \frac{w_0}{x_0} - n T_0.
+\]
+At a null point, $c/B = |\delta| + w/|\delta| - nT$. Since $x \mapsto x + w/x$ strictly decreases on $(0,\sqrt{w})$, this contradicts $x_1 < |\delta| < \sqrt{w}$. Thus no first zero can occur on the open sphere.
+
+\emph{Step 5: Uniform convexity near the pole $y$.}
+Write $N = N_0 + H$, where $N_0$ is the ball Neumann function ($\Delta N_0 = n/2$) and $H$ is smooth up to the sphere near $y$ with $\partial_\nu H = 0$ and $\Delta H = c - n/2$.
+For $n \ge 3$, $N_0 = |x|^2/4 + |x-y|^{2-n}/(n-2) + \tfrac{1}{2}\int_0^1 (|\tau x - y|^{2-n} - 1)\tau^{-1}\,d\tau$ is a positive superposition of exterior axial charges at $-be$ ($b = 1/\tau \ge 1$). Near $y$ at distance $\rho$, charges with $1 \le b \le 1+\rho$ have $|x+be|^2 \le 4\rho^2$ and contribute at least $c'\rho^{1-n} \to +\infty$ to $\lambda_{\min}(D^2 \Phi_0)$, dominating the bounded $D^2 H$.
+For $n = 2$, $N_0 = -\log|x-y| + |x|^2/4$, so $D^2\Phi = 2|x-y|^{-4}(\alpha+\beta)^2 + D^2 H$, and uniform convexity near $y$ is equivalent to $v_0(y) > 0$ for $v_0 := H_{\xi\xi} = \Phi_{\xi\xi}$ with $\xi = (-1,1)$. If $\Phi$ is convex elsewhere and $v_0(y) = 0$, the Hopf lemma in $\mathbb{R}^6$ gives $Ev_0(y) < 0$. At $y$ ($t=-1, q=1/2$), the boundary condition gives $H_q = H_t$, \eqref{ch:eq:cap-LPhi} gives $v_0(y) = (c-1) - 2H_q(y)$, and direct differentiation of $g = EH$ ($Lg = 2(c-1)$) gives $Ev_0(y) = -4H_{q\xi}(y) = 4(3H_q(y) - (c-1)) = 2(c-1) > 0$ (as $c = \pi/|U| > 1$), contradiction.
+
+\emph{Step 6: Continuity method from $s = 0$.}
+Let $\mathcal{S} \subset (-1,0)$ be the set of $s$ where $\lambda_{\min}(D^2\Phi)$ has a positive lower bound on $U \setminus \{y\}$. By the locally uniform $C^2$-up-to-rim continuity on compact subintervals of $(-1,0)$ (where $\lambda = \pi/\theta > 2$ uniformly) and $C^4$-away-from-rim continuity in $s$ (Lemma~\ref{gc:lem:edge}) together with Steps~1--5, $\mathcal{S}$ is both open and closed in $(-1,0)$. At $s=0$, $N$ is the sum of the ball function and its reflection in $t=0$, giving uniform strict convexity of $\Phi$ including the rim, where $\operatorname{Hess}_{(t,r)} N = \operatorname{diag}(a,b)$ with $a,b>0$, $a+b=c$. For $s \uparrow 0$, the rim asymptotic expansion of Lemma~\ref{gc:lem:edge} separates the leading cosine mode $\rho^{\lambda-2}$ ($\lambda = \pi/\theta \in [2, 9/4]$) from a uniformly $O(\rho^{1/2})$ remainder (using $5/2 - \lambda \ge 1/4$, without assuming joint continuity of the corner Hessian at $s = 0$): uniformly near the rim, $\operatorname{Hess}_{(t,r)} N = (c/2)I + k_s \rho^{\lambda - 2} R + O(\rho^{1/2})$ with $R$ symmetric of eigenvalues $\pm 1$, $|k_s| \to |a-b|/2 < c/2$, $\rho^{\lambda-2} \le 1$, and $N_r/r = O(\rho)$. Fixing a small rim radius $\rho_1$ independent of $s$ first, and then taking $s$ close to $0$ outside $\rho_1$ (where convergence is $C^4$), shows $s \in \mathcal{S}$ for all $s$ near $0$. Connectedness gives $\mathcal{S} = (-1,0)$.
+\end{proof}
+
+\begin{theorem}[All-codimension stationary varifold cap area bound]
+\label{ch:thm:cap-varifold}
+Let $n \ge 2$, $-1 < s < 0$, and $D \ge n$. Let $V$ be an $n$-dimensional stationary varifold with free boundary in the cap $B^D \cap \{u \cdot z \le s\}$ (with mass measure $\mu$ and total mass $M$) whose support contains the pole $y = -u$ with $n$-dimensional density $\theta(y) \ge \omega_n / 2$. Then $M \ge |U_s|$.
+\end{theorem}
+
+\begin{proof}
+Set $W := \nabla N(t,r)$ in $\mathbb{R}^D$ ($t = u\cdot x$, $r = |x - tu|$). At each point away from $y$, $DW$ has the two eigenvalues of $\operatorname{Hess}_{(t,r)} N$ and $N_r/r$ with multiplicity $D - 2$. By~\eqref{ch:eq:cap-H}, $\operatorname{tr}_P DW \le \Delta N = c = n\omega_n/(2|U_s|)$ for every $n$-plane $P \subset \mathbb{R}^D$. Moreover $W$ is $C^1$ up to the boundary away from $y$ (Lemma~\ref{gc:lem:edge}) and tangent to both the sphere and the wall.
+
+To handle the singularity at $y$, set $\varrho := |x-y|$ and $Y := x - y - \tfrac{1}{2}\varrho^2 x$ (which is tangent to $S^{D-1}$ since $x\cdot Y = 0$ on $|x|=1$). Choose a smooth cutoff $\eta(\varrho)$ increasing from $0$ to $1$ on $[\rho, 2\rho]$ with $\eta' \le 2/\rho$ and $2\rho < 1 + s$ (avoiding the wall), and put $h(\varrho) := \int_\varrho^\infty \eta'(\sigma)\sigma^{-n}\,d\sigma$. Standard boundary monotonicity via radial cutoffs of $Y$ yields finite density $\theta(y)$ and $\mu(B_\sigma(y)) = O(\sigma^n)$. Stationarity against $hY$ gives $\int \eta' \varrho^{1-n} |P\nabla\varrho|^2\,dV = n\int h\,d\mu + O(\rho) \to n\theta(y) \ge n\omega_n/2$. Testing stationarity against $\eta W$ (where $W = -(x-y)\varrho^{-n} + O(\varrho^{2-n})$ near $y$) gives
+\[
+  c M \ge \int \eta \operatorname{tr}_P DW\,dV = \int \eta' \varrho^{1-n} |P\nabla\varrho|^2\,dV + O(\rho) \longrightarrow n\theta(y) \ge \frac{n\omega_n}{2} = c |U_s|,
+\]
+hence $M \ge |U_s|$.
+\end{proof}
+
+\subsection{Network hinge obstructions across long parallel wires}
+\label{ch:subsec:hinge}
+
+In the discrete resistor-network relaxation of the tensor problem (Section~\ref{gc:sec:main}), let $C_n(K)$ be the capacity of a convex body $K \subset \mathbb{R}^D$ and $Q := R^n / (n^n M^{n-1})$. For each polyhedral star $i$, let $h_{ia}$ be the offsets of its facet centroids from a base point of the star, so a placement $p_i \in \mathbb{R}^D$ assigns facet labels $p_i + h_{ia}$.
+
+\begin{theorem}[Persistent placement mismatch across long parallel wires]
+\label{ch:thm:hinge}
+Fix $n \ge 2$ and $D \ge n+1$. Choose a unit vector $u \in \mathbb{R}^D$ and two distinct $(n-1)$-planes $E_0 \ne E_1$ in $u^\perp$, with $P_k := \mathbb{R}u \oplus E_k$. There exist a sequence of direct-link resistor networks (joining two triangulated half-disks in $P_0, P_1$ via an arbitrary nonnegative transport array $\{a_{ij}\}$ matching their flat-facet areas, with fixed test planes $P_0$ on the left half and $P_1$ on the right half and actual projected polytope centroid offsets $h_{ia}$ from Subsection~\ref{gc:sec:networks}) with $M \to \omega_n$, $R \to n\omega_n$ (hence $Q \to \omega_n$), and a constant $\kappa > 0$ depending only on $(E_0, E_1)$, such that uniformly over \textbf{every} choice of placements $\{p_i\}$ and every nonnegative transport array $\{a_{ij}\}$,
+\begin{equation}
+\label{ch:eq:hinge-delta}
+  \Delta := \sum_{\text{internal } e=ij} |w_e|\,\bigl|(p_i + h_{ie}) - (p_j + h_{je})\bigr|
+           + \sum_{\text{external } f \text{ at } i} |f|\,\bigl|p_i + h_{if} - f/|f|\bigr|
+           \ge \kappa - o(1).
+\end{equation}
+In particular, when $\{a_{ij}\}$ is the one-to-one isometric matching between the two halves, every positive star is already a simplex without facet splitting.
+\end{theorem}
+
+\begin{proof}
+Define the half-disks $G_0 := \{z \in P_0 : |z| \le 1,\, z\cdot u \le 0\}$ and $G_1 := \{z \in P_1 : |z| \le 1,\, z\cdot u \ge 0\}$. For mesh $\delta \to 0$, approximate $G_0$ by a convex polytope in $P_0$ with one flat facet on $z\cdot u = 0$ and all outer facets within $o_\delta(1)$ of their unit outward normals; let the right polytope be its image under an isometry sending $E_0 \to E_1$ and $u \to -u$. Take a regular triangulation of mesh $\delta$ on the left polytope (gradients $X_i = \nabla\phi|_i$ of a strictly bending piecewise-linear convex function $\phi$, so every interior facet vector is a positive conductance multiple of $X_j - X_i$) and its isometric copy on the right. Keep the outer facet vectors as exact external forces (summing to $\mp A u$ on the two halves, $A \to \omega_{n-1}$). On the flat facets $\{z\cdot u = 0\}$, with ideal facet vectors $a_i u$ (centroids $z_i \in E_0$) on the left and $-a'_j u$ (centroids $z'_j \in E_1$) on the right, choose any nonnegative transport array $\{a_{ij}\}$ with marginals $\sum_j a_{ij} = a_i$, $\sum_i a_{ij} = a'_j$ and join left simplex $i$ directly to right simplex $j$ by a wire of conductance $a_{ij}/L$. Fix the test plane $P_0$ on every left star and $P_1$ on every right star, and let $K_i^{(L)}$ be the actual projected minimizing polytope of Subsection~\ref{gc:sec:networks} (translated to its limiting position below).
+
+At a fixed mesh $\delta$, potentials within each half oscillate by $O(1)$ uniformly in $L$ and $\{a_{ij}\}$ (by level cuts), while total cross-cut current is $A u$, so every positive cross wire has displacement $L u + O(1)$ and current $w_{ij}^{(L)} = a_{ij}(u + O(1/L))$ uniformly over the compact polytope of transport arrays $\{a_{ij}\}$. Consequently every unsplit (interior or external) edge current equals its ideal facet vector up to relative error $O(1/L)$, and the sum of cross-wire currents at left star $i$ equals $a_i u + O(1/L)$ (symmetrically on the right). By subsequences on the compact transport polytope, continuity of the support infimum, and uniqueness of the limiting minimizing simplex $S_i$ up to translation (Subsection~\ref{gc:sec:networks}), the translated actual projected polytopes $K_i^{(L)}$ converge in Hausdorff distance to $S_i$ uniformly in $\{a_{ij}\}$ as $L \to \infty$, so taking $L \to \infty$ first and then $\delta \to 0$ gives $M \to \omega_n$, $R \to n\omega_n$, and $Q \to \omega_n$.
+
+We track the facet centroids $h_{ie}^{(L)}$ of $K_i^{(L)}$ as $L \to \infty$ at fixed mesh $\delta$. Each unsplit (interior or external) facet has supporting hyperplane converging to that of the corresponding facet of $S_i$ and $(n-1)$-area converging to the full limiting facet area, so its centroid converges to the ideal facet centroid $z_{ie}$ uniformly in $\{a_{ij}\}$. For each positive split cross-wire link $(i,j)$, the projected current $w_{ij}^{(L)}$ has unit normal converging to $u$ and support height converging to the support height of $S_i$ in direction $u$; hence every limit point of that facet of $K_i^{(L)}$ lies in the original flat facet $S_i \cap \{z\cdot u = 0\}$ (even if its area vanishes or splits across multiple nearly parallel normals). Since that flat facet has diameter $\le \delta$ and contains $z_i$, we obtain
+\[
+  \bigl|h_{i,(ij)}^{(L)} - z_i\bigr| \le \delta + o_L(1), \qquad
+  \bigl|h_{j,(ij)}^{(L)} - z'_j\bigr| \le \delta + o_L(1)
+\]
+uniformly over all $\{a_{ij}\}$ and all positive links $(i,j)$.
+
+In these translated coordinates, write any placement as $q_i$ on the left and $q'_j$ on the right (so ideal labels are $z_{ie} + q_i$ and $z'_{je} + q'_j$). Integrating the telescoping bound for $q$ along lines parallel to $u$ from the outer boundary to the flat facet gives $\sum_i a_i |q_i| \le \Delta_{\mathrm{ideal,left}} + o_\delta(1)$ and symmetrically $\sum_j a'_j |q'_j| \le \Delta_{\mathrm{ideal,right}} + o_\delta(1)$. Each cross link $(i,j)$ contributes $a_{ij}|z_i - z'_j + q_i - q'_j|$ to $\Delta_{\mathrm{ideal}}$, so
+\[
+  \Delta_{\mathrm{ideal}} \ge \sum_{i,j} a_{ij} |z_i - z'_j| - o_\delta(1) \ge \kappa - o_\delta(1), \qquad
+  \kappa := \int_{\{z \in E_0 : |z| \le 1\}} \operatorname{dist}(z, E_1)\,dz > 0.
+\]
+For the true electrical network at fixed mesh $\delta$, the uniform relative current error $O(1/L)$ on every nonzero edge, uniform centroid convergence on unsplit facets, and the $\delta + o_L(1)$ offset bound on split facets (whose total weight $\sum_{i,j} a_{ij} = A \le \omega_{n-1} + o_\delta(1)$ stays bounded) yield, by the triangle inequality,
+\[
+  \Delta \ge (1 - o_L(1))\Delta_{\mathrm{ideal}} - 2 A \delta - o_L(1)
+\]
+uniformly over all placements and all $\{a_{ij}\}$. Choosing $L = L(\delta) \to \infty$ sufficiently fast as $\delta \to 0$ proves~\eqref{ch:eq:hinge-delta}.
+\end{proof}
+
+\begin{remark}[Auxiliary-hub counterexample for $\Delta$ alone, and the corrected Taylor-error obstruction]
+Routing the cross wires through auxiliary vanishing-volume stars can eliminate $\Delta$ itself. For $n=2$, $D=3$, choose the strictly convex piecewise-linear lifting $\phi$ on the left half-disk so that the tangential slopes $s_i = (\nabla\phi|_i)\cdot e_0$ along the flat-edge segments $I_1, \dots, I_m$ (of lengths $a_i$, summing to $A = 2$, ordered along $e_0$) are strictly increasing, and take its isometric copy on the right. Connect each left flat-edge cell $i$ to a left hub $H_0$ by a port wire of conductance $a_i/L$, each right flat-edge cell $j$ to a right hub $H_1$ by a port wire of conductance $a'_j/L$, and join $H_0$ to $H_1$ by a single inter-hub wire of conductance $A/L$. By balance across the cut separating the halves, the single inter-hub wire carries the exact axial current $w_{H_0 H_1} = A u$, giving $X_{H_1} - X_{H_0} = L u$. Inside the left half, the port currents satisfy $w_{H_0, i} = -a_i u + \frac{a_i}{L}(X_i^0 - \bar{X}^0) + O(L^{-2})$ (where $X_i^0 = \nabla\phi|_i$ and $\bar{X}^0 = A^{-1}\sum_i a_i X_i^0$), so the ratios $(w_{H_0, i}\cdot e_0)/(-w_{H_0, i}\cdot u) = (s_i - \bar{s})/L + O(L^{-2})$ strictly order the outgoing port normals around $H_0$ in $P_0$ (up to orientation reversal). The resulting planar convex sliver polygon at $H_0$ has positive area $O(1/L) \to 0$ and height $O(1/L)$; its $m$ port edges converge to the ordered subintervals $I_1, \dots, I_m$ and its return edge (normal $+u$, length $A$) converges to the full segment $[-1,1]e_0$. Placing $H_0$ and $H_1$ at the origin matches every neighbor midpoint up to $o_L(1)$, so taking $L \to \infty$ first and then the mesh $\delta \to 0$ yields $\Delta \to 0$ with $Q \to \omega_2$ while the mismatch moves into the macroscopic hub diameter $2$.
+\end{remark}
+
+\begin{proposition}[Obstruction through auxiliary stars]
+\label{ch:prop:hinge-aux}
+Consider the iterated limit (mesh $\delta \to 0$, with auxiliary parameters chosen at each fixed mesh) obtained by connecting the two triangulated halves of Theorem~\ref{ch:thm:hinge} (with fixed planes $P_0, P_1$ and actual projected polytope labels on the two halves) through a finite network of auxiliary stars without external forces, such that at each fixed mesh:
+\begin{enumerate}
+  \item[\textup{(i)}] every unsplit (interior or external) edge in either half-disk has current matching its ideal facet vector up to relative error $o(1)$, the port currents $w_e$ leaving left star $i$ satisfy $w_e = a_{ie}(u + o(1))$ with nonnegative weights summing to $\sum_e a_{ie} = a_i$ (and symmetrically $a'_{je}(u + o(1))$ summing to $a'_j u$ entering right star $j$), and the projected left/right polytopes converge as in Theorem~\ref{ch:thm:hinge} (so unsplit centroids converge and split port centroids lie within $\delta + o(1)$ of $z_i$ or $z'_j$);
+  \item[\textup{(ii)}] every full-rank auxiliary star $i$ has all outward vectors in one $n$-plane $P_i$ as the facet vectors of a polytope of volume $V_i$ with centroid offsets $h_{ia}$ (and $h_{ia} = 0$ at non-full-rank auxiliary stars);
+  \item[\textup{(iii)}] total auxiliary volume $v := \sum_{\text{aux } i} V_i \to 0$.
+\end{enumerate}
+Letting $\alpha_i$ be the total facet area and $d_i$ the label-set diameter of auxiliary star $i$, there exists $\kappa' > 0$ depending only on $(E_0, E_1)$ such that, uniformly over all placements,
+\begin{equation}
+\label{ch:eq:hinge-aux}
+  \Delta + \sum_{\text{auxiliary } i} \alpha_i \min(d_i, d_i^2) \ge \kappa' - o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a smooth compactly supported vector field $Y$ ($\|Y\|_{C^2} \le 1$) supported near a point of the flat disk $D_0 := \{z \in E_0 : |z| \le 1\}$ outside $E_1$ (hence $Y \equiv 0$ on $D_1 := \{z \in E_1 : |z| \le 1\}$) with $m := \int_{D_0} u\cdot Y\,dz > 0$. Because $\|Y\|_\infty, \|DY\|_\infty \le 1$, at each left port edge $e$ leaving star $i$ we bound the port evaluation difference by
+\[
+  \bigl|w_e \cdot Y(p_i + h_{ie}) - a_{ie} u \cdot Y(z_i)\bigr|
+  \le a_{ie}\bigl(|q_i| + \delta + o(1)\bigr) + \|Y\|_\infty |w_e - a_{ie} u|
+\]
+(and symmetrically on the right, where $Y(z'_j) = 0$). Summing over port edges at star $i$ gives $\sum_e a_{ie} = a_i$ and $\sum_e |w_e - a_{ie} u| = o(1)a_i$. By hypothesis~(i), the relative current error on the interior and external edges of each half yields the half-disk telescoping bounds $\sum_i a_i |q_i| \le (1 + o(1))\Delta_{\mathrm{left}} + o_\delta(1) + o(1)$ and $\sum_j a'_j |q'_j| \le (1 + o(1))\Delta_{\mathrm{right}} + o_\delta(1) + o(1)$ uniformly in all placements. At each auxiliary star $i$ with balanced outward list $\{b_a\}$ and labels $p + h_a$ (choosing $p$ among its labels so $|h_a| \le d_i$), using $\sum_a b_a = 0$, the centroid identity $\sum_a b_a \otimes h_a = V_i P_i$ (or $0$ if $h=0$), and $\|Y\|_{C^2} \le 1$ (Taylor expansion for $d_i < 1$ and the $2\|Y\|_\infty$ bound for $d_i \ge 1$) gives $|\sum_a b_a \cdot Y(p+h_a)| \le c_n[V_i + \alpha_i \min(d_i, d_i^2)]$. Summing over all auxiliary stars cancels opposite wire currents across port and auxiliary wires up to $\Delta$ (since $\|DY\|_\infty \le 1$), while $\sum_i a_i u\cdot Y(z_i) = m - o_\delta(1)$, yielding $m \le C[\Delta + v + \sum \alpha_i \min(d_i, d_i^2)] + o_\delta(1) + o(1)$. Sending $\delta \to 0$ with $v \to 0$ gives~\eqref{ch:eq:hinge-aux}.
+\end{proof}
+
+\paragraph{Consequences of the hinge obstruction.}
+Whenever $C_n(B^D) = \omega_n$ (in particular $n = 2$ in every $D$, and $n \ge 3$ with $D \le n+4$):
+\begin{enumerate}
+  \item[\textup{(a)}] no universal estimate $\Delta \le \psi(Q - C_n(B^D))$ with $\psi(0^+)=0$ holds across all networks;
+  \item[\textup{(b)}] for $n \ge 3$ and $D = n+1$, completing the one-to-one isometric construction of Theorem~\ref{ch:thm:hinge} with marked leaves for all external forces (Lemma~\ref{gc:lem:simplex}) and choosing $L$ diagonally as the mesh vanishes yields a diffuse minimizing sequence ($\max_i V_i \to 0$, $Q \to \omega_n$) whose volume-weighted law of optimal simplex planes (the unique span of outgoing currents at each positive site, Lemma~\ref{gc:lem:simplex}) converges to $\tfrac{1}{2}\delta_{P_0} + \tfrac{1}{2}\delta_{P_1}$. Any choice of \emph{compatible} edge resistances (positive resistances realizing the exact same edge currents) preserves every star's current list and hence this limiting plane law. If any compatible resistances satisfied the limiting first-moment hypothesis of Theorem~\ref{gc:thm:moment}, or even the diffuse truncated-mean hypothesis of Theorem~\ref{gc:thm:averaged}, along a subsequence, the resulting plane measure $V$ of mass $C_n(B^{n+1}) = \omega_n$ would have plane marginal $\tfrac{1}{2}\delta_{P_0} + \tfrac{1}{2}\delta_{P_1}$, contradicting Lemmas~\ref{gc:lem:dense} and~\ref{gc:lem:pole} (which force $V$ to be supported on a single equatorial $n$-plane);
+  \item[\textup{(c)}] $C_n(B^D) = \omega_n$ forces $C_n(K) = \operatorname{vol}_n(K \cap P)$ for every full-dimensional cell $K = B^D \cap \{u_a\cdot z \le s_a\}$ whose wall normals lie in a single $n$-plane $P$: cutting $B^D$ successively by $\{u_a\cdot z = s_a\}$ partitions $B^D$ into full-dimensional cells $K_j$ (including $K$) with $\sum_j \operatorname{vol}_n(K_j \cap P) = \omega_n$; each $K_j$ obeys the axial-plane upper bound $C_n(K_j) \le \operatorname{vol}_n(K_j \cap P)$ (testing with networks supported in $P$, since $\Pi_P(K_j) = K_j \cap P$), while cut subadditivity (Proposition~\ref{gc:prop:cuts}) gives $\omega_n = C_n(B^D) \le \sum_j C_n(K_j)$, forcing equality on every piece.
+\end{enumerate}
+
+\subsection{Independent wall rotation and treewidth realization for binary cuts}
+\label{ch:subsec:hinge-realization}
+
+Fix $n \ge 2$ and partition the closed unit ball $B \subset \mathbb{R}^d$ by a finite binary tree of hyperplane cuts: each internal node $k$ has a unit normal $u_k$ and level $s_k$, dividing its piece along $u_k\cdot z = s_k$, so each leaf $i$ is the cell $K_i = B \cap \{z : \varepsilon_{ik}(u_k\cdot z - s_k) \le 0\text{ for all ancestors }k\text{ of }i\}$ ($\varepsilon_{ik} = \pm 1$). Prune first every node whose cut fails to divide its piece into two parts with interior (discarded leaves contribute nonnegative terms). Assign each leaf an $n$-plane $P_i$, write $A_P(K) := \max_{y \perp P} \operatorname{vol}_n(K \cap (P+y))$, and for any subset $N_i$ of ancestors of $i$ set $\widehat{K}_i := B \cap \{z : \varepsilon_{ik}(u_k\cdot z - s_k) \le 0\text{ for }k \in N_i\} \supset K_i$. Call $N_i$ \emph{sufficient} if $A_{P_i}(\widehat{K}_i) = A_{P_i}(K_i)$.
+
+\begin{lemma}[Touching walls in $(n-1)$-measure suffice]
+\label{ch:lem:touching-n-1}
+Let $U$ be a largest section of $K_i$ by a translate of $P_i$ with $|U| > 0$, and suppose $N_i$ contains every ancestor wall $H_k = \{u_k\cdot z = s_k\}$ for which $\mathcal{H}^{n-1}(U \cap H_k) > 0$ (including the case $U \subset H_k$). Then $N_i$ is sufficient.
+\end{lemma}
+
+\begin{proof}
+Suppose $\widehat{K}_i$ had a section $U'$ parallel to $P_i$ with $|U'| > |U|$, and set $U_t := (1-t)U + tU' \subset \widehat{K}_i$. By Brunn--Minkowski, $|U_t| \ge |U| + a t$ for some $a > 0$ and small $t > 0$. Omitted walls missing $U$ have strict slack on $U$ and hence hold on $U_t$ for small $t$. Any omitted wall $H_k$ meeting $U$ has $u_k \not\perp P_i$ (else $U \subset H_k$) and $\mathcal{H}^{n-1}(U \cap H_k) = 0$; on $U_t$ the omitted constraint is violated by at most $Ct$, so the violating subset has $n$-volume at most $C' t$ times the maximal $(n-1)$-volume of slices of $U_t$ at heights $[0, Ct]$. As $t \to 0$, these slices accumulate only in $U \cap H_k$, so by upper semicontinuity of volume for compact convex sets their $(n-1)$-volumes tend to $0$. Thus the violating region has volume $o(t)$, leaving a subset of $U_t$ inside a section of $K_i$ with volume $> |U|$, contradiction.
+\end{proof}
+
+\begin{theorem}[Binary-cut independent wall rotation and treewidth realization]
+\label{ch:thm:hinge-realization}
+Suppose that for every leaf $i$ of the pruned binary tree, a subset $N_i$ of ancestors is chosen and there exist unit vectors $u'_k$ in some finite-dimensional Euclidean space satisfying
+\begin{equation}
+\label{ch:eq:gram-realize}
+  u'_k \cdot u'_l = u_k \cdot u_l \qquad \text{whenever } k, l \in N_i \text{ for some leaf } i,
+\end{equation}
+such that each cell $K'_i$ with interior cut out of the unit ball by the same tree with $u'_k$ in place of $u_k$ (same levels and sides) can be defined by cutting normals spanning dimension at most $n+4$ (automatic whenever all $u'_k$ lie in $\mathbb{R}^{n+4}$). Then
+\begin{equation}
+\label{ch:eq:realize-quant}
+  \sum_i A_{P_i}(\widehat{K}_i) \ge \omega_n,
+  \qquad \text{and hence} \qquad
+  \sum_i A_{P_i}(K_i) \ge \omega_n - \sum_i \bigl[A_{P_i}(\widehat{K}_i) - A_{P_i}(K_i)\bigr].
+\end{equation}
+In particular, if every $N_i$ is sufficient, then $\sum_i A_{P_i}(K_i) \ge \omega_n$.
+
+Moreover, let $\Gamma$ be the co-occurrence graph on internal nodes with an edge between $k$ and $l$ whenever some $N_i$ contains both. If $\Gamma$ admits a tree decomposition whose bags $X$ all satisfy $\dim\operatorname{span}\{u_k : k \in X\} \le n+4$ (in particular, if $\operatorname{treewidth}(\Gamma) \le n+3$), then~\eqref{ch:eq:gram-realize} admits a solution in $\mathbb{R}^{n+4}$ and~\eqref{ch:eq:realize-quant} holds.
+\end{theorem}
+
+\begin{proof}
+By cylindrical extension (which preserves every $A_P(K)$ and all cutting ranks), regard all $u_k$ and $u'_k$ as vectors in a common $\mathbb{R}^D$. Cutting $B^D$ by the same tree using $u'_k$ (omitting trivial cuts and empty leaves) yields a partition $\{K'_i\}$ of $B^D$ up to null sets. By~\eqref{ch:eq:gram-realize}, for each leaf $i$ the tuples $\{u_k\}_{k \in N_i}$ and $\{u'_k\}_{k \in N_i}$ share the same Gram matrix, so there exists an orthogonal map $T_i \in O(D)$ with $T_i u_k = u'_k$ for all $k \in N_i$. Then $T_i \widehat{K}_i \supset K'_i$, giving
+\[
+  A_{T_i P_i}(K'_i) \le A_{T_i P_i}(T_i \widehat{K}_i) = A_{P_i}(\widehat{K}_i).
+\]
+Because every nonempty $K'_i$ has cutting rank $\le n+4$, applying the finite partition theorem (Section~\ref{gc:sec:inverse-profiles}) to $\{K'_i\}$ with planes $\{T_i P_i\}$ gives $\sum_i A_{T_i P_i}(K'_i) \ge \omega_n$, proving~\eqref{ch:eq:realize-quant}.
+
+For the tree-decomposition criterion, map the span of a root bag isometrically into $\mathbb{R}^{n+4}$ and walk outward across the tree: at each adjacent bag $X'$, the normals shared with the parent bag already have images with the exact inner products, and because $\dim\operatorname{span}\{u_k : k \in X'\} \le n+4$, this partial linear isometry extends to $\operatorname{span}\{u_k : k \in X'\}$. Running-intersection connectedness of bags containing $k$ ensures each $u'_k$ is uniquely defined, and every edge of $\Gamma$ lies in a bag, preserving all inner products in~\eqref{ch:eq:gram-realize}.
+\end{proof}

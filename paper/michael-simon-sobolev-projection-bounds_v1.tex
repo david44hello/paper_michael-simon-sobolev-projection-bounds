@@ -1,0 +1,96 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Random Projections Break the Dimension Barrier in the Michael-Simon-Sobolev (1973) Inequality},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\FB}{\mathrm{FB}}
+
+\title[Random Projections and the Michael--Simon--Sobolev Inequality]{Random Projections Break the Dimension Barrier in the Michael--Simon--Sobolev (1973) Inequality}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53A10, 49Q15; Secondary 53C42, 46E35}
+\keywords{Michael--Simon--Sobolev inequality, anisotropic tensor inequality, Haar projection, minimal submanifolds, free-boundary Morse index, spherical-cap varifolds, symmetric graph capacity}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25522576}{December 22, 2026, 10:29 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SDXTM.GZXXL}{mathpreprints.org/SDXTM.GZXXL}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We investigate the sharp Euclidean Michael--Simon--Sobolev inequality for compact smooth immersed $n$-dimensional submanifolds in arbitrary dimension $n \ge 2$ and codimension $m \ge 1$. While the general scalar conjecture for $n \ge 3$ and $m \ge 5$ remains open, we establish four bodies of unconditional theorems and sharp obstructions. First, we prove a sharp rank-loss anisotropic tensor inequality in dimension $n = 2$ for \emph{all} codimensions $m \ge 1$ (extending the sharp square-root inequality to non-orientable surfaces and characterizing equality with zeros of the weight) and in all dimensions $n \ge 2$ for codimension $m \le 4$. An exact cylindrical lift extends the sharp all-codimension inequality unconditionally to arbitrary compact domains in $\R^{n-2} \times \Sigma^2$ with varying weights, and Haar-uniform $(n+4)$-plane projections yield an unconditional Michael--Simon--Sobolev and tensor inequality across \emph{all} $n \ge 3$ and $m \ge 5$ (and in $\ell^2$) with closed-form constants $\kappa_{n,m} > \kappa_{n,\infty} > e^{-1/2} \approx 0.60653$ uniform in both dimension and codimension (e.g.\ $\kappa_{3,5} \approx 0.98096$, $\kappa_{3,\infty} \approx 0.87841$). Second, for smooth local minima of the scalar quotient under joint immersion-weight variations (without assuming existence of minimizers), ellipsoidal Fourier blowup and Gaussian comparison exclude every closed smooth weakly convex hypersurface in $\R^{n+1}$ ($n \ge 2$), every closed smooth immersion with $\Ric_\Sigma \ge 0$ in every finite codimension for $2 \le n \le 73$, and all round spheres, matching our codimension-$2$ point data for $n \ge 74$, optimal normal-derivative bound $|\nabla^\perp(H/|H|)|^2 > \frac{1}{2}\varphi(n\varphi - |H|)$, and exact weight-minimum Hessian ranks. Third, polar-free Schauder boundary regularity proves all-order interior-force flatness at $\partial\Sigma$, one-component flat-ball rigidity ($C_i > (n-1)(1-p_i)$ on every boundary component of any non-ball minimum), unconditional free-boundary fold instability across critical catenoids, the critical M\"obius band in $B^4$, $O(p+1)\times O(q+1)$ hypersurfaces, product/rotational/trigonometric boundary arcs, and narrow spectral bands, plus the all-codimension Morse index bound $\ind_{\FB}(\Sigma|_{\spanop(\Sigma)}) \ge n+2$. Fourth, we prove strict $(t,q)$-convexity of the flat-cap Neumann potential in all $n \ge 2$ and $-1 < s < 0$ (yielding the sharp all-codimension spherical-cap varifold area bound and flat-section rigidity), unconditional finite convex-partition bounds for conical partitions, thick products, and treewidth-$\le(n+3)$ cuts alongside an explicit $n=3$ degree-$4$ tree certificate $18\sqrt{2} > 8\pi$, and conditional graph capacity $C_n(B^D) = \omega_n$ ($n \ge 3$) under limiting first moments and diffuse truncated mean $o((\log T/\log\log T)^2)$ (including weak $L^1$), together with exact hinge, wall-force, and terminal-aggregation obstructions isolating the remaining $n \ge 3, m \ge 5$ gap.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://mathpreprints.org/SDXTM.GZXXL}{mathpreprints.org/SDXTM.GZXXL} master record and \href{https://github.com/david44hello/paper_michael-simon-sobolev-projection-bounds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 10:28 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly at \href{https://github.com/david44hello/paper_michael-simon-sobolev-projection-bounds/tree/v1}{github.com/david44hello/paper\_michael-simon-sobolev-projection-bounds/tree/v1} (public tag).
+\item \textbf{2026-12-22, 10:29 UTC} --- v1 (Zenodo / DataCite DOI \& MathPreprints): Registered \href{https://doi.org/10.5281/zenodo.25522576}{doi:10.5281/zenodo.25522576} (latest version at \href{https://doi.org/10.5281/zenodo.25522575}{doi:10.5281/zenodo.25522575} and MathPreprints proof at \href{https://mathpreprints.org/SDXTM.GZXXL/mv1/}{mathpreprints.org/SDXTM.GZXXL/mv1/} online).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\input{intro}
+\input{tensor_low}
+\input{proj_lift}
+\input{scalar_rigidity}
+\input{fold_stability}
+\input{ellipsoidal_blowup}
+\input{scalar_stability}
+\input{caps_hinges}
+\input{graph_capacity}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,91 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Allard1972}
+William~K. Allard, \emph{On the first variation of a varifold}, Annals of
+  Mathematics (2) \textbf{95} (1972), no.~3, 417--491.
+
+\bibitem{Almgren1986}
+Frederick~J. Almgren, Jr., \emph{Optimal isoperimetric inequalities}, Indiana
+  University Mathematics Journal \textbf{35} (1986), no.~3, 451--547.
+
+\bibitem{Aronszajn1957}
+Nachman Aronszajn, \emph{A unique continuation theorem for solutions of
+  elliptic partial differential equations or inequalities of second order},
+  Journal de Math\'ematiques Pures et Appliqu\'ees (9) \textbf{36} (1957),
+  235--249.
+
+\bibitem{Brendle2012}
+Simon Brendle, \emph{A sharp bound for the area of minimal surfaces in the unit
+  ball}, Geometric and Functional Analysis \textbf{22} (2012), no.~3, 621--626.
+
+\bibitem{Brendle2021}
+\bysame, \emph{The isoperimetric inequality for a minimal submanifold in
+  {E}uclidean space}, Journal of the American Mathematical Society \textbf{34}
+  (2021), no.~2, 595--603.
+
+\bibitem{Chen1971}
+Bang-Yen Chen, \emph{On the total curvature of immersed manifolds, {I}},
+  American Journal of Mathematics \textbf{93} (1971), no.~1, 148--162.
+
+\bibitem{FraserSargent2021}
+Ailana Fraser and Pam Sargent, \emph{Existence and classification of
+  ${S}^1$-invariant free boundary annuli and {M}\"obius bands in
+  $\mathbb{B}^n$}, Journal of Geometric Analysis \textbf{31} (2021), no.~3,
+  2703--2725.
+
+\bibitem{FraserSchoen2011}
+Ailana Fraser and Richard Schoen, \emph{The first {S}teklov eigenvalue,
+  conformal geometry, and minimal surfaces}, Advances in Mathematics
+  \textbf{226} (2011), no.~5, 4011--4030.
+
+\bibitem{FraserSchoen2016}
+\bysame, \emph{Sharp eigenvalue bounds and minimal surfaces in the ball},
+  Inventiones Mathematicae \textbf{203} (2016), no.~3, 823--890.
+
+\bibitem{HanXu2026}
+Bang-Xian Han and Zhe-Feng Xu, \emph{Optimal transport and the {ABP} method in
+  higher codimension}, 2026, arXiv:2608.27248v1 [math.DG], August 27, 2026.
+
+\bibitem{LiWuZhou2026}
+Yuxiang Li, Yunqing Wu, and Jie Zhou, \emph{The sharp isoperimetric inequality
+  for minimal surfaces in arbitrary codimension}, 2026, arXiv:2612.22244v1
+  [math.DG], December 14, 2026.
+
+\bibitem{Medvedev2021}
+Vladimir Medvedev, \emph{On the index of the critical {M}\"obius band in
+  $\mathbb{B}^4$}, 2021, arXiv:2112.04883 [math.DG].
+
+\bibitem{MichaelSimon1973}
+J.~H. Michael and L.~M. Simon, \emph{Sobolev and mean-value inequalities on
+  generalized submanifolds of $\mathbb{R}^n$}, Communications on Pure and
+  Applied Mathematics \textbf{26} (1973), no.~3, 361--379.
+
+\bibitem{Morrey1966}
+Charles~B. Morrey, Jr., \emph{Multiple integrals in the calculus of
+  variations}, Die Grundlehren der mathematischen Wissenschaften, vol. 130,
+  Springer-Verlag, Berlin--Heidelberg--New York, 1966.
+
+\bibitem{SimonPDE}
+Leon Simon, \emph{Lectures on {PDE}}, 2000, Lecture notes, Stanford University.
+
+\bibitem{SmithSternTranZhou2017}
+Graham Smith, Ari Stern, Hung Tran, and Detang Zhou, \emph{On the {M}orse index
+  of higher-dimensional free boundary minimal catenoids}, 2017,
+  arXiv:1709.00977 [math.DG].
+
+\bibitem{SmithZhou2019}
+Graham Smith and Detang Zhou, \emph{The {M}orse index of the critical
+  catenoid}, Geometriae Dedicata \textbf{201} (2019), 13--19.
+
+\bibitem{Tran2020}
+Hung Tran, \emph{Index characterization for free boundary minimal surfaces},
+  Communications in Analysis and Geometry \textbf{28} (2020), no.~1, 189--222.
+
+\end{thebibliography}

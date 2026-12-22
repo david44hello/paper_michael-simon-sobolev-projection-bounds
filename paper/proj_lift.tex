@@ -1,0 +1,450 @@
+\section{Universal Projection Constants, Cylindrical Dimension Lifts, Tree Certificates, and Conical Partitions}
+\label{ip:sec:haar-projection}
+
+This section applies the rank-loss tensor inequalities of Section~\ref{tl:sec:tensor-n2-m4} to establish four unconditional results across arbitrary codimension: (i) exact finite-codimension Haar projection constants $\kappa_{n,m} > \kappa_{n,\infty} > e^{-1/2}$ for all $n \ge 3$ and $m \ge 5$ (and in separable Hilbert space $\ell^2$); (ii) the sharp cylindrical dimension lift extending~\eqref{ip:eq:mss} to arbitrary compact domains in $\R^{n-2} \times \Sigma^2$ with varying weights; (iii) an explicit telescoping quadratic certificate on degree-$4$ trees in $n = 3$ with constant $18\sqrt{2} > 8\pi$; and (iv) an exact Gaussian central-slice theorem establishing the finite convex-partition conjecture for all origin-centered conical partitions of $B^D$ in every dimension and codimension, alongside the polyhedral-tube obstruction to cellwise dominance.
+
+\subsection{Finite-codimension Haar projection constants and the universal \texorpdfstring{$e^{-1/2}$}{e\^{}(-1/2)} bound}
+\label{ip:subsec:haar}
+
+Fix $n \ge 3$, $m \ge 5$, $D = n + m$, $k = n + 4$, $p = \frac{1}{n-1}$, and $q = np = \frac{n}{n-1}$. Define the closed-form constants
+\begin{equation}
+\label{ip:eq:kappa-def}
+  \kappa_{n,m} := \left[\frac{\displaystyle\prod_{j=1}^n \frac{\Gamma\!\left(\frac{k+1-j+p}{2}\right)\Gamma\!\left(\frac{D+1-j}{2}\right)}{\Gamma\!\left(\frac{k+1-j}{2}\right)\Gamma\!\left(\frac{D+1-j+p}{2}\right)}}{\displaystyle\frac{\Gamma\!\left(\frac{k+q}{2}\right)\Gamma\!\left(\frac{D}{2}\right)}{\Gamma\!\left(\frac{k}{2}\right)\Gamma\!\left(\frac{D+q}{2}\right)}}\right]^{\frac{n-1}{n}},
+  \qquad
+  \kappa_{n,\infty} := \left[\frac{\displaystyle\prod_{j=1}^n \frac{\Gamma\!\left(\frac{k+1-j+p}{2}\right)}{\Gamma\!\left(\frac{k+1-j}{2}\right)}}{\displaystyle\frac{\Gamma\!\left(\frac{k+q}{2}\right)}{\Gamma\!\left(\frac{k}{2}\right)}}\right]^{\frac{n-1}{n}}.
+\end{equation}
+
+Unlike immersed-submanifold theorems in codimension $m \le 4$~\cite{HanXu2026}, Theorem~\ref{tl:thm:codim4-tensor} keeps the intrinsic tensor density $A$ fixed while allowing arbitrary rank loss and folds of the target map $X$. Consequently, linear projections onto $(n+4)$-planes apply directly.
+
+\begin{theorem}[Universal Haar and Gaussian projection bounds]
+\label{ip:thm:haar-projection}
+Let $(U, g_0)$, $A$, $X \in H^1(U; \R^D)$, $F = DX \cdot A$, and the $L^1$ force measure $\nu$ satisfy the standing hypotheses of Theorem~\ref{tl:thm:codim4-tensor} in arbitrary ambient dimension $D = n + m$ ($n \ge 3$, $m \ge 5$). Then
+\begin{equation}
+\label{ip:eq:haar-tensor}
+  n \omega_n^{1/n} \kappa_{n,m} \left(\int_U (\Jac F)^{\frac{1}{n-1}}\,dx\right)^{\frac{n-1}{n}} \le \|\nu\|_{\TV}.
+\end{equation}
+In particular, for every compact smooth immersed $n$-dimensional submanifold $X \colon \Sigma^n \to \R^{n+m}$ ($n \ge 3$, $m \ge 5$, possibly disconnected or non-orientable) and every nonnegative $f \in C^\infty(\Sigma)$,
+\begin{equation}
+\label{ip:eq:haar-mss}
+  \int_\Sigma |\nabla^\Sigma f + f H|\,d\mu + \int_{\partial\Sigma} f\,d\sigma
+  \ge \kappa_{n,m}\, n \omega_n^{1/n} \left(\int_\Sigma f^{\frac{n}{n-1}}\,d\mu\right)^{\frac{n-1}{n}}.
+\end{equation}
+Moreover, for every $n \ge 3$ and every $m \ge 5$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item $\kappa_{n,m} > \kappa_{n,\infty} > e^{-1/2} \approx 0.606531$, with $\lim_{n\to\infty} \kappa_{n,\infty} = e^{-1/2}$. The inequalities~\eqref{ip:eq:haar-tensor}--\eqref{ip:eq:haar-mss} hold with $\kappa_{n,\infty}$ in separable Hilbert space $\ell^2$ as well.
+  \item Selected numerical values are recorded in Table~\ref{ip:tab:kappa}.
+  \item For the symmetric graph capacity $C_n(B^D)$ of Section~\ref{gc:sec:main}, we have $C_n(B^D) \ge \kappa_{n,m}^n\,\omega_n$ for all $D = n + m \ge n + 5$, and defining $C_n(B^{\ell^2})$ as the infimum over all finite simplex networks with $\ell^2$-valued forces and finite-dimensional test $n$-planes gives $C_n(B^{\ell^2}) \ge \kappa_{n,\infty}^n\,\omega_n$. In particular, $C_3(B^8) \ge 0.94395\,\omega_3$ and $C_3(B^D) \ge 0.67779\,\omega_3$ for all $D \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact Haar projection constant ratios $\kappa_{n,m}$ and $\ell^2$ limits $\kappa_{n,\infty}$.}
+\label{ip:tab:kappa}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $\kappa_{n,5}$ & $\kappa_{n,6}$ & $\kappa_{n,8}$ & $\kappa_{n,\infty}$ \\
+\midrule
+$3$ & $0.98096$ & $0.96709$ & $0.94824$ & $0.87841$ \\
+$4$ & $0.97808$ & $0.96190$ & $0.93955$ & $0.85283$ \\
+$5$ & $0.97634$ & $0.95862$ & $0.93380$ & $0.83255$ \\
+$6$ & $0.97528$ & $0.95653$ & $0.92990$ & $0.81594$ \\
+$\infty$ & $1$ & $1$ & $1$ & $e^{-1/2} \approx 0.60653$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{Step 1: Haar averaging.}
+Let $\Pi \colon \R^D \to \R^k$ ($k = n+4$) consist of the top $k$ rows of a Haar-uniform orthogonal matrix $O \in O(D)$, so $\Pi\Pi^T = I_k$. For fixed $\Pi$, put $X_\Pi := \Pi \circ X \in H^1(U; \R^{n+4})$ and $F_\Pi := DX_\Pi \cdot A = \Pi F$. Since $\Pi$ is a constant linear map, the force distribution of $F_\Pi$ is the linear pushforward $\nu_\Pi(Z) = \int_U (\Pi F) : DZ = \nu(\Pi^T Z)$, with $L^1$ volume and boundary densities $\Pi\rho_{\mathrm{vol}}$ and $\Pi\rho_{\mathrm{bdy}}$, and total variation $\|\nu_\Pi\|_{\TV} = \int |\Pi\,d\nu|$.
+
+Applying Theorem~\ref{tl:thm:codim4-tensor} to $(X_\Pi, A)$ and raising both sides to the power $q = \frac{n}{n-1}$ gives
+\begin{equation}
+\label{ip:eq:haar-pointwise}
+  \bigl(n\omega_n^{1/n}\bigr)^q \int_U \bigl(\Jac(\Pi F)\bigr)^p\,dx \le \left(\int |\Pi\,d\nu|\right)^q.
+\end{equation}
+Take expectation over Haar-uniform $\Pi$. At each $x \in U$ where $\operatorname{rank} F(x) = n$, let $P(x) = \operatorname{im} F(x) \in \Gr(n, D)$. Factoring $F(x)$ through an orthonormal basis of $P(x)$ yields $\Jac(\Pi F(x)) = \Jac(F(x))\cdot \Jac_n(\Pi|_{P(x)})$, while both sides vanish wherever $\operatorname{rank} F(x) < n$. By $O(D)$-invariance of Haar measure, $\alpha_{n,k,D} := \E[\Jac_n(\Pi|_P)^p]$ is independent of $P \in \Gr(n, D)$, so Tonelli's theorem gives
+\[
+  \E\left[\int_U (\Jac(\Pi F))^p\,dx\right] = \alpha_{n,k,D} \int_U (\Jac F)^p\,dx.
+\]
+On the right-hand side of~\eqref{ip:eq:haar-pointwise}, since $q > 1$, Minkowski's integral inequality in $L^q(O(D))$ yields
+\[
+  \left(\E\left[\left(\int |\Pi\,d\nu|\right)^q\right]\right)^{1/q}
+  \le \int \left(\E\bigl[|\Pi \hat{\nu}|^q\bigr]\right)^{1/q} d|\nu|
+  = \beta_{n,k,D}^{1/q}\,\|\nu\|_{\TV},
+\]
+where $\beta_{n,k,D} := \E[|\Pi e_1|^q]$ is independent of the unit vector $\hat{\nu} \in S^{D-1}$ by $O(D)$-invariance. Dividing the expectation of~\eqref{ip:eq:haar-pointwise} by $\beta_{n,k,D}$ and taking $q$-th roots yields~\eqref{ip:eq:haar-tensor} with constant $(\alpha_{n,k,D}/\beta_{n,k,D})^{1/q}$.
+
+For~\eqref{ip:eq:haar-mss} on a connected compact smooth immersed $\Sigma^n$, take the induced metric $g$ as reference metric and set $A = f I$ (in coordinates with volume $dx$, $A = f g^{-1}\sqrt{\det g}$ gives $\Jac F = \Jac(DX)\det A = f^n(\det g)^{(n-1)/2}$), first for $f + \varepsilon > 0$ smooth and then letting $\varepsilon \downarrow 0$; then $(\Jac F)^{1/(n-1)}\,dx = f^{n/(n-1)}\,d\mu$ and $\|\nu\|_{\TV} = \int_\Sigma |\nabla^\Sigma f + f H|\,d\mu + \int_{\partial\Sigma} f\,d\sigma$. For disconnected compact $\Sigma$, apply~\eqref{ip:eq:haar-mss} to each connected component $\Sigma_i$ and sum, using $\sum_i a_i^{1/q} \ge (\sum_i a_i)^{1/q}$ since $1/q = \frac{n-1}{n} \in (0,1)$.
+
+\emph{Step 2: Exact computation of $\alpha_{n,k,D}$ and $\beta_{n,k,D}$.}
+Let $\tilde{G} \in \R^{D \times n}$ have i.i.d.\ $N(0,1)$ entries. Almost surely $\tilde{G}$ has full rank $n$, admitting the polar decomposition $\tilde{G} = U S^{1/2}$ with $S := \tilde{G}^T \tilde{G} \in \mathrm{Sym}_+^n$ and $U := \tilde{G} S^{-1/2} \in V_n(\R^D)$. For every $O \in O(D)$, $O\tilde{G} \stackrel{d}{=} \tilde{G}$ leaves $S$ unchanged while replacing $U$ by $OU$; hence $U$ is Haar-uniform on the Stiefel manifold $V_n(\R^D)$ and independent of $S$.
+
+Let $\Pi_0 \colon \R^D \to \R^k$ denote projection onto the first $k$ coordinates. By $O(D)$-invariance, $\Jac_n(\Pi|_P) \stackrel{d}{=} \Jac_n(\Pi_0 U)$. Setting $W := \Pi_0 \tilde{G} = (\Pi_0 U) S^{1/2} \in \R^{k \times n}$ (which has i.i.d.\ $N(0,1)$ entries), taking determinants to the power $p/2$, and using independence of $U$ and $S$ gives
+\begin{equation}
+\label{ip:eq:alpha-ratio}
+  \alpha_{n,k,D} = \E\bigl[\Jac_n(\Pi_0 U)^p\bigr] = \frac{\E\bigl[\det(W^T W)^{p/2}\bigr]}{\E\bigl[\det(S)^{p/2}\bigr]}.
+\end{equation}
+For any $M \in \R^{r \times n}$ ($r \ge n$) with i.i.d.\ $N(0,1)$ entries and columns $m_1, \dots, m_n$, Gram--Schmidt orthogonalization gives $\det(M^T M) = \prod_{j=1}^n |P_{j-1}^\perp m_j|^2$, where $P_{j-1}^\perp$ is the orthogonal projection onto $\spanop(m_1, \dots, m_{j-1})^\perp$. Conditioned on $m_1, \dots, m_{j-1}$, we have $|P_{j-1}^\perp m_j| \sim \chi_{r+1-j}$ independently of $m_1, \dots, m_{j-1}$. Since $\E[\chi_\nu^s] = 2^{s/2}\Gamma((\nu+s)/2)/\Gamma(\nu/2)$,
+\[
+  \E\bigl[\det(M^T M)^{p/2}\bigr] = \prod_{j=1}^n \E[\chi_{r+1-j}^p] = 2^{np/2} \prod_{j=1}^n \frac{\Gamma\!\left(\frac{r+1-j+p}{2}\right)}{\Gamma\!\left(\frac{r+1-j}{2}\right)}.
+\]
+Substituting $r = k$ and $r = D$ into~\eqref{ip:eq:alpha-ratio} cancels $2^{np/2}$ and produces the numerator of $\kappa_{n,m}^q$. Applying the same polar factorization with $n = 1$ and exponent $q$ gives
+\[
+  \beta_{n,k,D} = \E\bigl[|\Pi e_1|^q\bigr] = \frac{\E[\chi_k^q]}{\E[\chi_D^q]} = \frac{\Gamma\!\left(\frac{k+q}{2}\right)\Gamma\!\left(\frac{D}{2}\right)}{\Gamma\!\left(\frac{k}{2}\right)\Gamma\!\left(\frac{D+q}{2}\right)}.
+\]
+Hence $(\alpha_{n,k,D}/\beta_{n,k,D})^{1/q} = \kappa_{n,m}$.
+
+\emph{Step 3: Proof that $\kappa_{n,m} > \kappa_{n,\infty} > e^{-1/2}$ and $\lim_{n\to\infty} \kappa_{n,\infty} = e^{-1/2}$.}
+From Step~2,
+\[
+  \left(\frac{\kappa_{n,m}}{\kappa_{n,\infty}}\right)^q = \frac{\E[\chi_D^q]}{\prod_{j=1}^n \E[\chi_{D+1-j}^p]}.
+\]
+Since $\chi_{D+1-j}^2$ is stochastically strictly smaller than $\chi_D^2$ for $j \ge 2$, we have $\E[\chi_{D+1-j}^p] < \E[\chi_D^p]$ for $2 \le j \le n$. By strict Jensen's inequality for $t \mapsto t^n$ ($n \ge 3$) on the nondegenerate variable $\chi_D^p$, $(\E[\chi_D^p])^n < \E[\chi_D^{np}] = \E[\chi_D^q]$. Therefore $\kappa_{n,m} > \kappa_{n,\infty}$.
+
+To bound $\kappa_{n,\infty}$ from below, observe that by strict log-convexity of $\Gamma$ on $(0,\infty)$, for every $x > 1$ and $s \in (0,1)$,
+\[
+  (x + s - 1)^s < \frac{\Gamma(x+s)}{\Gamma(x)} < x^s,
+\]
+obtained from $x+s = (1-s)x + s(x+1)$ and $x = s(x+s-1) + (1-s)(x+s)$ respectively. Applying the upper bound with $x = k/2 = (n+4)/2 > 1$ and $s = q/2 = \frac{n}{2(n-1)} \in (\frac{1}{2}, \frac{3}{4}]$ to the denominator of $\kappa_{n,\infty}^q$, and the lower bound with $x_j = (k+1-j)/2 \ge 5/2 > 1$ and $s = p/2 = \frac{1}{2(n-1)} \in (0, \frac{1}{4}]$ to each numerator factor, gives
+\[
+  \kappa_{n,\infty}^q > \frac{\prod_{j=1}^n \left(\frac{n+3-j+p}{2}\right)^{p/2}}{\left(\frac{n+4}{2}\right)^{q/2}}
+  = \left(\prod_{j=1}^n \frac{n+3-j+p}{n+4}\right)^{p/2}.
+\]
+Since $p/(2q) = \frac{1}{2n}$ and $p > 0$, taking $q$-th roots and relabeling $r = n+3-j \in \{3, \dots, n+2\}$ yields
+\begin{align*}
+  \ln \kappa_{n,\infty} &> \frac{1}{2n} \sum_{r=3}^{n+2} \ln\!\left(\frac{r}{n+4}\right)
+  > \frac{1}{2n} \int_2^{n+2} \ln\!\left(\frac{x}{n+4}\right) dx \\
+  &= \frac{1}{2n}\left[-n + (n+2)\ln\!\left(\frac{n+2}{n+4}\right) + 2\ln\!\left(\frac{n+4}{2}\right)\right].
+\end{align*}
+Using $\ln\!\left(\frac{n+2}{n+4}\right) = -\ln\!\left(1 + \frac{2}{n+2}\right) > -\frac{2}{n+2}$, the bracket exceeds
+\[
+  -n - 2 + 2\ln\!\left(\frac{n+4}{2}\right) = -n + 2\left(\ln\!\left(\frac{n+4}{2}\right) - 1\right).
+\]
+For every $n \ge 3$, $\frac{n+4}{2} \ge \frac{7}{2} > e$, so $\ln\!\left(\frac{n+4}{2}\right) - 1 > 0$ and hence $\ln \kappa_{n,\infty} > -\frac{1}{2}$, i.e.\ $\kappa_{n,\infty} > e^{-1/2}$.
+
+Moreover, the two log-convexity bounds yield $\ln\Gamma(x+s) - \ln\Gamma(x) = s\ln x + O(s/x)$ uniformly for $x \ge 5/2$ and $s \in (0,1)$. Summing over $j = 1,\dots,n$ with $s = p/2 = \frac{1}{2(n-1)}$ and $x_j = r/2$ ($r = 5,\dots,n+4$) gives error $O(\ln n / n)$, and the denominator contributes $O(1/n)$. Dividing by $q \to 1$ gives
+\[
+  \ln\kappa_{n,\infty} = \frac{1}{2n}\sum_{r=5}^{n+4}\ln\!\left(\frac{r}{n+4}\right) + O\!\left(\frac{\ln n}{n}\right)
+  = \frac{1}{2}\int_0^1 \ln u\,du + O\!\left(\frac{\ln n}{n}\right) \longrightarrow -\frac{1}{2},
+\]
+so $\lim_{n\to\infty} \kappa_{n,\infty} = e^{-1/2}$. Writing $\kappa_{n,m} = F(n+4)/F(n+m)$, where
+\[
+  F(d) := \left[\frac{\Gamma(d/2)}{\Gamma((d+q)/2)} \prod_{r=d-n+1}^{d} \frac{\Gamma((r+p)/2)}{\Gamma(r/2)}\right]^{1/q}
+\]
+(so $F(n+4) = \kappa_{n,\infty}$), applying the exact same asymptotic estimate at $d = n + m$ (for fixed $m \ge 5$) gives $\lim_{n\to\infty} F(n+m) = e^{-1/2}$, whence $\lim_{n\to\infty} \kappa_{n,m} = 1$ for every fixed $m \ge 5$ (the bottom row of Table~\ref{ip:tab:kappa}).
+
+For maps into separable Hilbert space $\ell^2$, let $P_D \colon \ell^2 \to \R^D$ be orthogonal projection onto the first $D$ coordinates. Then $\Jac(P_D F) \uparrow \Jac F$ monotonically pointwise and $\|P_D \nu\|_{\TV} \le \|\nu\|_{\TV}$; applying~\eqref{ip:eq:haar-tensor} with $\kappa_{n,D-n} > \kappa_{n,\infty}$ and letting $D \to \infty$ by monotone convergence yields~\eqref{ip:eq:haar-tensor}--\eqref{ip:eq:haar-mss} with $\kappa_{n,\infty}$ in $\ell^2$.
+
+\emph{Step 4: Graph capacity.}
+For a finite simplex network in $\R^D$ with leaf forces $f_\ell$ and simple $n$-vectors $B_i$ given by the wedge of $n$ incident currents at star $i$ spanning an $n$-plane $P_i$ (Lemma~\ref{gc:lem:simplex}), linearity of the electrical solution implies that replacing $f_\ell$ by $\Pi f_\ell$ replaces $B_i$ by $(\Lambda^n \Pi) B_i$, of norm $|B_i|\Jac_n(\Pi|_{P_i})$. Applying the sharp $D \le n+4$ graph capacity $C_n(B^{n+4}) = \omega_n$ pointwise in $\Pi$ gives
+\[
+  (n!\,\omega_n)^{\frac{1}{n-1}} \sum_i |B_i|^{\frac{1}{n-1}} \Jac_n(\Pi|_{P_i})^{\frac{1}{n-1}}
+  \le \left(\sum_\ell |\Pi f_\ell|\right)^{\frac{n}{n-1}}.
+\]
+Taking $\E_\Pi$ and applying Minkowski's inequality in $L^q(O(D))$ exactly as in Step~1 gives $C_n(B^D) \ge (\alpha_{n,k,D}/\beta_{n,k,D})^{n-1}\,\omega_n = \kappa_{n,m}^n\,\omega_n$. For any finite network with $\ell^2$-valued forces and finite-dimensional test planes, restricting to the finite-dimensional linear span $V \subset \ell^2$ of all forces and test planes yields $C_n(B^{\ell^2}) \ge \kappa_{n,\infty}^n\,\omega_n$.
+\end{proof}
+
+\subsection{Sharp cylindrical dimension lift for block-diagonal tensors}
+\label{ip:subsec:cylindrical}
+
+\begin{theorem}[Sharp cylindrical dimension lift]
+\label{ip:thm:cyl-lift}
+Let $n \ge 3$ and $d \ge n$. Let $N$ be a smooth $(n-1)$-manifold (with or without boundary), let $Y \colon N \to \R^{d-1}$ be smooth, and let $\Omega \subset \R \times N$ be a compact smooth $n$-dimensional domain with smooth boundary. Set $X(s, x') = (s, Y(x')) \in \R \times \R^{d-1}$, and let $A(s, x') = \operatorname{diag}(a_0(s, x'), A'(s, x'))$ be a smooth positive symmetric tensor density on $\Omega$ that is block-diagonal with respect to $\R \oplus TN$. Put $F = DX \cdot A$ and $m_n = (\Jac_n F)^{\frac{1}{n-1}}$.
+
+Suppose that for Lebesgue-almost every $s \in \R$, the slice $\Omega_s = \{x' \in N : (s, x') \in \Omega\}$ satisfies the sharp $(n-1)$-dimensional tensor inequality for $(Y|_{\Omega_s}, A'(s, \cdot))$:
+\begin{equation}
+\label{ip:eq:cyl-slice-hyp}
+  (n-1)\omega_{n-1}^{\frac{1}{n-1}} \left(\int_{\Omega_s} \bigl(\Jac_{n-1}(DY\,A')\bigr)^{\frac{1}{n-2}}\,dx'\right)^{\frac{n-2}{n-1}}
+  \le \int_{\Omega_s} |\divg_{x'}(DY\,A')|\,dx' + \int_{\partial\Omega_s} |(DY\,A')\nu_{\Omega_s}|\,d\sigma_{x'}.
+\end{equation}
+Then
+\begin{equation}
+\label{ip:eq:cyl-conc}
+  n\omega_n^{1/n} \left(\int_\Omega m_n\,dx\right)^{\frac{n-1}{n}}
+  \le \int_\Omega |\divg F|\,dx + \int_{\partial\Omega} |F\eta|\,d\sigma.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[All-codimension sharp Michael--Simon--Sobolev on domains in $\R^{n-2} \times \Sigma^2$]
+\label{ip:cor:cyl-mss}
+Let $n \ge 2$, $m \ge 1$, and let $Y \colon \Sigma^2 \to \R^{2+m}$ be any smooth immersion of a compact smooth $2$-surface (possibly non-orientable, disconnected, with or without boundary). For every compact smooth domain $\Omega \subset \R^{n-2} \times \Sigma^2$ with smooth boundary (endowed with the product immersion $X(s, x') = (s, Y(x')) \in \R^{n+m}$) and every nonnegative $f \in C^\infty(\Omega)$,
+\[
+  n\omega_n^{1/n} \left(\int_\Omega f^{\frac{n}{n-1}}\,d\mu\right)^{\frac{n-1}{n}}
+  \le \int_\Omega |\nabla^\Omega f + f H|\,d\mu + \int_{\partial\Omega} f\,d\sigma.
+\]
+More generally,~\eqref{ip:eq:cyl-conc} holds for any block-diagonal smooth positive tensor $A = \operatorname{diag}(a_1, \dots, a_{n-2}, A_\Sigma)$ on any compact smooth domain $\Omega \subset \R^{n-2} \times \Sigma^2$, with no codimension cap.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{ip:thm:cyl-lift} and Corollary~\ref{ip:cor:cyl-mss}]
+If $\Omega$ meets $\R \times \partial N$, first extend $N$, $Y$, and $A$ smoothly across $\partial N$ into a slightly larger open manifold without boundary so that $\Omega \subset \operatorname{int}(\R \times N)$ and $\partial\Omega_s = \{x' : (s, x') \in \partial\Omega\}$ for every regular value $s$. Fix a smooth reference volume $dx'$ on $N$ and product volume $dx = ds\,dx'$ on $\R \times N$. Writing $F = \operatorname{diag}(a_0, F_s)$ with $F_s(x') = DY(x') A'(s, x')$, we have
+\[
+  \Jac_n(F) = a_0 \Jac_{n-1}(F_s), \qquad m_n(s, x') = a_0(s, x')^{\frac{1}{n-1}} m_{n-1}(s, x')^{\frac{n-2}{n-1}},
+\]
+where $m_{n-1} := (\Jac_{n-1} F_s)^{\frac{1}{n-2}}$. By Sard's theorem, for a.e.\ $s \in \R$, $\Omega_s$ is a compact smooth $(n-1)$-manifold with smooth boundary $\partial\Omega_s = \{x' : (s, x') \in \partial\Omega\}$ (possibly empty), and along $\partial\Omega_s$ the outward unit conormal $\eta = (\eta_s, \eta_{x'})$ to $\partial\Omega$ satisfies $|\eta_{x'}| > 0$, with outward unit conormal $\nu_{\Omega_s} = \eta_{x'}/|\eta_{x'}|$ to $\partial\Omega_s$ in $N$.
+
+Define for $s \in \R$:
+\begin{align*}
+  A_0(s) &:= \int_{\Omega_s} a_0(s, x')\,dx', \qquad
+  M_{n-1}(s) := \int_{\Omega_s} m_{n-1}(s, x')\,dx', \\
+  B_0(s) &:= \int_{\Omega_s} |\divg_{x'} F_s|\,dx' + \int_{\partial\Omega_s} |F_s \nu_{\Omega_s}|\,d\sigma_{x'}.
+\end{align*}
+Then $A_0 \in \mathrm{BV}(\R)$ is nonnegative and compactly supported, and $B_0 \in L^1(\R)$ is nonnegative.
+
+\emph{Step 1: Coarea force inequality.}
+Decompose $\partial\Omega$ into the non-horizontal set $\Gamma = \{(s, x') \in \partial\Omega : |\eta_{x'}| > 0\}$ and the horizontal set $\partial\Omega \setminus \Gamma = \{|\eta_{x'}| = 0\}$. On $\Gamma$, the coarea formula for $(s, x') \mapsto s$ gives $d\sigma_{\partial\Omega} = |\eta_{x'}|^{-1} d\sigma_{\partial\Omega_s}\,ds$. Because $F = \operatorname{diag}(a_0, F_s)$ has orthogonal $\R$ and $\R^{d-1}$ blocks,
+\begin{align*}
+  |\divg F| &= \sqrt{(\partial_s a_0)^2 + |\divg_{x'} F_s|^2} &&\text{on } \Omega,\\
+  |F\eta|\,|\eta_{x'}|^{-1} &= \sqrt{(a_0 \eta_s / |\eta_{x'}|)^2 + |F_s \nu_{\Omega_s}|^2} &&\text{on } \Gamma,\\
+  |F\eta| &= a_0 &&\text{on } \partial\Omega \setminus \Gamma.
+\end{align*}
+Let $dA_0 = A_0'\,ds + d^s A_0$ be the Lebesgue decomposition of the distributional derivative of $A_0$. Integrating by parts against $\phi \in C_c^\infty(\R)$ on $\Omega$ yields
+\[
+  -\int_\R \phi'(s) A_0(s)\,ds = \int_\Omega \phi(s)\,\partial_s a_0\,dx - \int_{\partial\Omega} \phi(s) a_0 \eta_s\,d\sigma_{\partial\Omega}.
+\]
+Hence $A_0'(s) = \int_{\Omega_s} \partial_s a_0\,dx' - \int_{\partial\Omega_s} a_0 (\eta_s/|\eta_{x'}|)\,d\sigma_{\partial\Omega_s}$ for a.e.\ $s$, while the singular part $d^s A_0$ is supported on the projection of $\partial\Omega \setminus \Gamma$ with total variation $|d^s A_0|(\R) \le \int_{\partial\Omega \setminus \Gamma} a_0\,d\sigma_{\partial\Omega}$. By Minkowski's integral inequality on $\Omega_s \sqcup \partial\Omega_s$,
+\[
+  \int_{\Omega_s} |\divg F|\,dx' + \int_{\partial\Omega_s} |F\eta|\,|\eta_{x'}|^{-1}\,d\sigma_{\partial\Omega_s}
+  \ge \sqrt{A_0'(s)^2 + B_0(s)^2} \qquad \text{for a.e.\ } s.
+\]
+Integrating in $s$ and adding the horizontal boundary contribution on $\partial\Omega \setminus \Gamma$ yields
+\begin{equation}
+\label{ip:eq:cyl-tv}
+  \int_\Omega |\divg F|\,dx + \int_{\partial\Omega} |F\eta|\,d\sigma \ge \|(dA_0, B_0\,ds)\|_{\TV(\R)}.
+\end{equation}
+
+\emph{Step 2: Slice H\"older and revolution isoperimetry.}
+For a.e.\ $s \in \R$, H\"older's inequality with exponents $n-1$ and $\frac{n-1}{n-2}$ on $\Omega_s$, combined with~\eqref{ip:eq:cyl-slice-hyp}, gives
+\[
+  \int_{\Omega_s} m_n(s, x')\,dx' \le A_0(s)^{\frac{1}{n-1}} M_{n-1}(s)^{\frac{n-2}{n-1}}
+  \le \frac{A_0(s)^{\frac{1}{n-1}} B_0(s)}{(n-1)\omega_{n-1}^{\frac{1}{n-1}}}.
+\]
+Integrating in $s$ gives
+\begin{equation}
+\label{ip:eq:cyl-vol}
+  \int_\Omega m_n\,dx \le \frac{1}{(n-1)\omega_{n-1}^{\frac{1}{n-1}}} \int_\R A_0(s)^{\frac{1}{n-1}} B_0(s)\,ds.
+\end{equation}
+We claim that every compactly supported nonnegative $A_0 \in \mathrm{BV}(\R)$ and nonnegative $B_0 \in L^1(\R)$ satisfy
+\begin{equation}
+\label{ip:eq:cyl-rev}
+  n\omega_n^{1/n} \left(\frac{1}{(n-1)\omega_{n-1}^{\frac{1}{n-1}}} \int_\R A_0^{\frac{1}{n-1}} B_0\,ds\right)^{\frac{n-1}{n}}
+  \le \|(dA_0, B_0\,ds)\|_{\TV(\R)}.
+\end{equation}
+Replacing $B_0$ by $B_0 \mathbf{1}_{[s_0, s_3]}$ on a compact interval containing $\supp A_0$ leaves the left-hand side of~\eqref{ip:eq:cyl-rev} unchanged and does not increase the right-hand side, so we may assume $B_0$ is also compactly supported. Convolve $A_0$ and $B_0$ with a smooth nonnegative compactly supported mollifier $\rho_\delta$ of integral $1$, giving smooth compactly supported $A_{0,\delta}, B_{0,\delta} \ge 0$ with $\int_\R \sqrt{A_{0,\delta}'^2 + B_{0,\delta}^2}\,ds \le \|(dA_0, B_0\,ds)\|_{\TV(\R)}$. With $p = \frac{1}{n-1}$, the splitting
+\[
+  |A_{0,\delta}^p B_{0,\delta} - A_0^p B_0| \le (\sup A_0)^p |B_{0,\delta} - B_0| + |A_{0,\delta}^p - A_0^p|\,B_0
+\]
+yields $\int_\R A_{0,\delta}^p B_{0,\delta}\,ds \to \int_\R A_0^p B_0\,ds$ by dominated convergence as $\delta \downarrow 0$. Pick $[s_1, s_2]$ containing the supports of $A_{0,\delta}$ and $B_{0,\delta}$, fix $\varepsilon > 0$, and put $\tilde{A} = A_{0,\delta} + \varepsilon$, $\tilde{B} = B_{0,\delta} + \varepsilon$ on $[s_1, s_2]$. Define the smooth positive profile radius $r(s) := (\tilde{A}(s)/\omega_{n-1})^{1/(n-1)}$ and the strictly increasing vertical coordinate
+\[
+  y(s) := \int_{s_1}^s \frac{\tilde{B}(t)}{(n-1)\omega_{n-1} r(t)^{n-2}}\,dt, \qquad H_E := y(s_2).
+\]
+Inverting $s = s(y)$ on $[0, H_E]$ defines the compact Lipschitz axially symmetric body of revolution
+\[
+  E := \bigl\{(y, z) \in [0, H_E] \times \R^{n-1} : |z| \le r(s(y))\bigr\} \subset \R^n.
+\]
+Direct change of variables $dy = y'(s)\,ds$ gives
+\[
+  \vol_n(E) = \int_0^{H_E} \omega_{n-1} r(s(y))^{n-1}\,dy
+  = \frac{1}{(n-1)\omega_{n-1}^{\frac{1}{n-1}}} \int_{s_1}^{s_2} \tilde{A}(s)^{\frac{1}{n-1}} \tilde{B}(s)\,ds,
+\]
+and the surface area (lateral boundary plus the two flat end disks of area $\tilde{A}(s_1) + \tilde{A}(s_2) = 2\varepsilon$) is
+\begin{align*}
+  \operatorname{Area}(\partial E)
+  &= 2\varepsilon + \int_0^{H_E} (n-1)\omega_{n-1} r^{n-2}\sqrt{1 + (dr/dy)^2}\,dy\\
+  &= 2\varepsilon + \int_{s_1}^{s_2} \sqrt{A_{0,\delta}'(s)^2 + (B_{0,\delta}(s) + \varepsilon)^2}\,ds\\
+  &\le 2\varepsilon + \varepsilon(s_2 - s_1) + \int_\R \sqrt{A_{0,\delta}'(s)^2 + B_{0,\delta}(s)^2}\,ds.
+\end{align*}
+Applying the Euclidean isoperimetric inequality $n\omega_n^{1/n}\vol_n(E)^{(n-1)/n} \le \operatorname{Area}(\partial E)$ and sending $\varepsilon \downarrow 0$ and then $\delta \downarrow 0$ establishes~\eqref{ip:eq:cyl-rev}. Combining~\eqref{ip:eq:cyl-tv},~\eqref{ip:eq:cyl-vol}, and~\eqref{ip:eq:cyl-rev} proves~\eqref{ip:eq:cyl-conc}.
+
+For Corollary~\ref{ip:cor:cyl-mss}, induct on $k = 2, \dots, n$ over compact smooth domains $\Omega \subset \R^{k-2} \times \Sigma^2$ with block-diagonal tensors $A = \operatorname{diag}(a_1, \dots, a_{k-2}, A_\Sigma)$. The base case $k = 2$ is Theorem~\ref{tl:thm:surface-tree}. For $k \ge 3$, almost every $s_1$-slice lies in the same class for $k - 1$, closing the induction by Theorem~\ref{ip:thm:cyl-lift}. Specializing to $A = f g^{-1}\sqrt{\det g}$ (via $f + \delta > 0$, $\delta \downarrow 0$) completes the proof.
+\end{proof}
+
+\subsection{An explicit \texorpdfstring{$n = 3$}{n=3} degree-\texorpdfstring{$4$}{4} tree certificate for scalar quadratic duality}
+\label{ip:subsec:tree-cert}
+
+In the scalar quadratic-duality framework of Section~\ref{gc:sec:main} for $n = 3$, let $T$ be a finite tree with $b \ge 2$ marked leaves (pruning unmarked degree-$1$ vertices so every leaf is marked and carries positive probability $\eta_\ell > 0$, $\sum_{\ell=1}^b \eta_\ell = 1$) and all interior vertices of degree $\le 4$. Each internal edge cuts $T$ into two subtrees of complementary $\eta$-masses $m$ and $1 - m$. Define the odd rational weight
+\[
+  f(m) := \frac{1}{m} - \frac{1}{1-m} = \frac{1 - 2m}{m(1-m)}, \qquad g(m) := \frac{1}{f(m)} = \frac{m(1-m)}{1 - 2m}.
+\]
+At each interior vertex $i$ of degree $4$ with incident branch masses $m_1, m_2, m_3, m_4 > 0$ ($\sum_{r=1}^4 m_r = 1$) and outgoing tree currents $x_1, x_2, x_3, x_4$ ($\sum_{r=1}^4 x_r = 0$), assign the quadratic form
+\[
+  Q_i(x) := \sum_{r=1}^4 f(m_r) x_r^2 = (T_i x)^T A_i (T_i x), \qquad
+  A_i = \operatorname{diag}\bigl(f(m_1), f(m_2), f(m_3)\bigr) + f(m_4)\mathbf{1}\mathbf{1}^T.
+\]
+At any marked leaf or any interior vertex of degree $2$ or $3$, set $D_i := 0$ (with $Q_i := 0$ at marked leaves, while retaining the nonnegative quadratic form $Q_i(x) = \sum_{r=1}^{\deg(i)} f(m_r) x_r^2$ at unmarked interior vertices of degree $2$ or $3$ in the telescoping sum below). Here $R := \sum_{\ell=1}^b |f_\ell|$ is the total leaf force and $D_i := |w_{i1} \wedge w_{i2} \wedge w_{i3}|$ is the simple $3$-vector norm of the outgoing currents at each degree-$4$ interior vertex $i$.
+
+\begin{theorem}[Explicit $n = 3$ degree-$4$ tree certificate]
+\label{ip:thm:tree-cert}
+For every finite degree-$4$ tree $T$ with $b \ge 2$ marked leaves and every strictly positive probability vector $\eta = (\eta_1, \dots, \eta_b)$ on its leaves:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item Every matrix $A_i$ is positive definite, and for every balanced leaf current vector $x$ ($\sum_{\ell=1}^b x_\ell = 0$),
+  \[
+    \sum_{i \in T,\,\deg(i)=4} (T_i x)^T A_i (T_i x) \le \sum_{i \in T} Q_i(x)
+    = \sum_{\ell=1}^b \left(\frac{1}{\eta_\ell} - \frac{1}{1-\eta_\ell}\right) x_\ell^2 \le \sum_{\ell=1}^b \frac{x_\ell^2}{\eta_\ell}.
+  \]
+  \item The inverse-determinant budget obeys the explicit uniform bound
+  \begin{equation}
+  \label{ip:eq:tree-det-budget}
+    \sum_{i \in T,\,\deg(i)=4} \frac{1}{\det A_i} \le \frac{1}{24} < \frac{27}{64\pi^2}.
+  \end{equation}
+\end{enumerate}
+Consequently, every degree-$4$ tree in every finite ambient dimension $d \ge 3$ satisfies
+\begin{equation}
+\label{ip:eq:tree-strict-ball}
+  18\sqrt{2}\left(\sum_{i \in T} D_i^{1/2}\right)^2 \le R^3,
+\end{equation}
+strictly improving the $3$-ball constant $6\omega_3 = 8\pi \approx 25.1327$ to $18\sqrt{2} \approx 25.4558$.
+\end{theorem}
+
+\begin{proof}
+Assign $Q_i(x) := \sum_{r=1}^{\deg(i)} f(m_r) x_r^2$ at every unmarked interior vertex $i \in T$. A degree-$2$ vertex has $m_1 + m_2 = 1$ and $x_1 + x_2 = 0$, so $Q_i(x) \equiv 0$; a degree-$3$ vertex has $Q_i(x) \ge 0$ by the superadditivity of $g$ below. Across every internal edge the two incident masses sum to $1$ and the currents are negatives, so $f(m) + f(1-m) = 0$ telescopes $\sum_{i \in T} Q_i(x)$ identically to $\sum_{\ell=1}^b f(\eta_\ell) x_\ell^2 \le \sum_{\ell=1}^b x_\ell^2/\eta_\ell$. Discarding the nonnegative degree-$3$ terms proves~(a) once $A_i \succ 0$ is verified.
+
+On $(0, 1/2)$, $4g(m) = (1-2m)^{-1} - (1-2m)$ is strictly positive, increasing, and strictly convex with $g(0) = 0$, hence strictly superadditive. At a degree-$4$ vertex $i$, either all $m_r \le 1/2$ (so $f(m_r) \ge 0$ with at most one zero, giving $A_i \succ 0$), or one mass (say $m_4$) exceeds $1/2$. In the latter case $m_1 + m_2 + m_3 = 1 - m_4 < 1/2$, so $f(m_1), f(m_2), f(m_3) > 0$, $f(m_4) = -1/g(1-m_4) < 0$, and the matrix determinant lemma gives
+\[
+  \det A_i = \frac{\sum_{r=1}^4 g(m_r)}{\prod_{r=1}^4 g(m_r)}
+  = \frac{g(m_1+m_2+m_3) - g(m_1) - g(m_2) - g(m_3)}{g(m_1)g(m_2)g(m_3)g(m_1+m_2+m_3)} > 0,
+\]
+with Sylvester's criterion confirming $A_i \succ 0$ by superadditivity on every sub-sum.
+
+\emph{Subtree Bellman bound.}
+For any rooted subtree of total leaf mass $t \in (0, 1/2]$ whose root splits $t = a + b + c$ ($a, b, c > 0$; at $t = 1/2$ read $w(a,b,c)$ in the cancelled rational form below, and if a subtree root has degree $2$ or $3$ it adds $0$ to the degree-$4$ sum while $\sum a_j^2 \le t^2$ preserves the induction), we claim
+\begin{equation}
+\label{ip:eq:tree-bellman}
+  w(a,b,c) := \frac{g(a)g(b)g(c)g(t)}{g(t) - g(a) - g(b) - g(c)} \le \frac{1}{6}(ab + bc + ca) = \frac{1}{12}(t^2 - a^2 - b^2 - c^2).
+\end{equation}
+Writing $g(x) = \frac{x}{2} + \frac{x}{2(1-2x)}$, the linear terms cancel and
+\[
+  g(t) - g(a) - g(b) - g(c) = \frac{1}{1-2t}\left(\frac{a(b+c)}{1-2a} + \frac{b(c+a)}{1-2b} + \frac{c(a+b)}{1-2c}\right).
+\]
+Cancelling $(1-2t)^{-1}$ and clearing denominators gives $w(a,b,c) = abc\,t(1-t)(1-a)(1-b)(1-c) / D$, where $D := a(b+c)(1-2b)(1-2c) + b(c+a)(1-2c)(1-2a) + c(a+b)(1-2a)(1-2b)$. Putting $s := 1 - 2t \ge 0$ so that $1 - 2a = s + 2(b+c)$ and cyclically, expanding $D$ in powers of $s$ yields the exact identity
+\[
+  D = 2s^2(ab+bc+ca) + 6s\bigl(t(ab+bc+ca) - abc\bigr) + 4t(a+b)(b+c)(c+a).
+\]
+Since $3abc \le t(ab+bc+ca)$ and $9abc \le t(ab+bc+ca)$ (by AM--GM: $a+b+c \ge 3(abc)^{1/3}$ and $ab+bc+ca \ge 3(abc)^{2/3}$), we have $t(ab+bc+ca) - abc \ge \frac{2}{3}t(ab+bc+ca)$ and $(a+b)(b+c)(c+a) = t(ab+bc+ca) - abc \ge \frac{8}{9}t(ab+bc+ca)$, so
+\[
+  D \ge \left(2s^2 + 4st + \frac{32}{9}t^2\right)(ab+bc+ca) = \left(2 - 4t + \frac{32}{9}t^2\right)(ab+bc+ca).
+\]
+In the numerator, $3abc\,t \le (ab+bc+ca)^2$ and $(1-a)(1-b)(1-c) \le (1 - t/3)^3$, so
+\[
+  6abc\,t(1-t)(1-a)(1-b)(1-c) \le 2(1-t)\left(1 - \frac{t}{3}\right)^3 (ab+bc+ca)^2.
+\]
+Since $(2 - 4t + \frac{32}{9}t^2) - 2(1-t)(1 - t/3)^3 = \frac{8}{9}t^2 + \frac{2}{27}t^3(10 - t) \ge 0$ for all $t \in [0, 1/2]$, inequality~\eqref{ip:eq:tree-bellman} holds identically. By induction from the leaves, every rooted subtree of mass $t \le 1/2$ satisfies $\sum (\det A_i)^{-1} \le \frac{1}{12}t^2$.
+
+\emph{Centroid root bound.}
+Pick a centroid of $T$ for the leaf measure $\eta$:
+\begin{itemize}[leftmargin=1.8em]
+  \item If a leaf $\ell$ has $\eta_\ell \ge 1/2$, the rest of $T$ is a single rooted subtree of mass $1 - \eta_\ell \le 1/2$, giving $\sum (\det A_i)^{-1} \le \frac{1}{12}(1-\eta_\ell)^2 \le \frac{1}{48} < \frac{1}{24}$.
+  \item If an internal edge splits $T$ into two subtrees of masses $1/2$ and $1/2$, the subtree bound on each gives $\le \frac{1}{12}(\frac{1}{4} + \frac{1}{4}) = \frac{1}{24}$.
+  \item Otherwise the centroid is an interior vertex $i_0$ whose incident branch masses satisfy $0 \le m_r \le 1/2$ and $\sum_{r=1}^4 m_r = 1$ (padding with zeros if $\deg(i_0) \le 3$, where there is no degree-$4$ root term and $\frac{1}{12}\sum m_r^2 \le \frac{1}{24}$ immediately). By the subtree bound,~\eqref{ip:eq:tree-det-budget} reduces to
+  \begin{equation}
+  \label{ip:eq:tree-centroid}
+    \frac{1}{\det A_{i_0}} \le \frac{1}{24}\left(1 - 2\sum_{r=1}^4 m_r^2\right).
+  \end{equation}
+\end{itemize}
+Set $b_r := 1 - 2m_r \in [0, 1]$, so $\sum_{r=1}^4 b_r = 2$, $1 - 2\sum m_r^2 = \frac{1}{2}\sum_{r=1}^4 b_r(1-b_r)$, and $g(m_r) = \frac{1-b_r^2}{4b_r}$. Writing $u_r := b_r/(1-b_r^2)$, inequality~\eqref{ip:eq:tree-centroid} is equivalent to
+\[
+  P(b) := \left(\sum_{r=1}^4 b_r(1-b_r)\right)\left(\sum_{r=1}^4 \prod_{s \ne r} u_s\right) \ge \frac{3}{4}.
+\]
+Order $1 \ge b_1 \ge b_2 \ge b_3 \ge b_4 \ge 0$, set $c_1 := 1-b_1$, $c_2 := 1-b_2$, $S := c_1 + c_2 = b_3 + b_4 \in (0, 1]$ (if $S = 0$ then $(\det A_{i_0})^{-1} = 0$), and put $p := c_1 c_2 \in [0, S^2/4]$ and $q := b_3 b_4 \in [0, S^2/4]$. Direct algebra gives $\sum_{r=1}^4 b_r(1-b_r) = 2(S(1-S) + p + q)$ and
+\begin{align*}
+  u_1 u_2 &= \frac{1 - S + p}{p(4 - 2S + p)}, &
+  u_1 + u_2 &= \frac{(S - p)(2 - S)}{p(4 - 2S + p)}, \\
+  u_3 u_4 &= \frac{q}{(1+q)^2 - S^2}, &
+  u_3 + u_4 &= \frac{S(1-q)}{(1+q)^2 - S^2},
+\end{align*}
+whence
+\[
+  P(b) = \frac{2(S(1-S) + q + p)}{p} \cdot \frac{S(1-S) + qS + p(S - 2q)}{(4 - 2S + p)\bigl((1+q)^2 - S^2\bigr)}.
+\]
+Since $p \le S^2/4$, the first factor is $\ge \frac{2(S(1-S) + q + S^2/4)}{S^2/4}$. In the second factor, $(S - 2q)(4 - 2S) - (S(1-S) + qS) \ge 3S(1 - S/2)^2 \ge 0$ (using $q \le S^2/4$), so it is nondecreasing in $p \ge 0$ and bounded below by its value at $p = 0$. Cancelling $1 - S + q$ from $(1+q)^2 - S^2 = (1-S+q)(1+S+q)$ gives
+\[
+  P(b) \ge L(S, q) := \frac{4S - 3S^2 + 4q}{S(2-S)(1+S+q)}.
+\]
+Since $\partial_q L > 0$ (as $4(1+S) - (4S - 3S^2) = 4 + 3S^2 > 0$):
+\begin{itemize}[leftmargin=1.8em]
+  \item For $S \in (0, 2/3]$, $L(S, q) \ge L(S, 0) = \frac{4 - 3S}{(2-S)(1+S)} \ge \frac{9}{10} > \frac{3}{4}$ because $10(4-3S) - 9(2+S-S^2) = (3S-2)(3S-11) \ge 0$.
+  \item For $S \in [2/3, 1]$, $b_3 \le b_2 = 1 - c_2 \le 1 - S/2$ forces $b_4 = S - b_3 \ge \frac{3S}{2} - 1$, hence $q \ge q_{\min}(S) := (1 - S/2)(3S/2 - 1)$. Setting $u := 1 - S \in [0, 1/3]$,
+  \[
+    L(S, q_{\min}) = \frac{8(1 - 3u^2)}{3(1-u^2)(3 - 2u - u^2)} \ge \frac{8}{9} > \frac{3}{4},
+  \]
+  because $3(1 - 3u^2) - (1-u^2)(3 - 2u - u^2) = u(2 - 5u - 2u^2 - u^3) \ge \frac{2}{27}u \ge 0$ on $[0, 1/3]$.
+\end{itemize}
+Thus $P(b) \ge 8/9 > 3/4$, proving~\eqref{ip:eq:tree-det-budget} and, by scalar quadratic duality (Section~\ref{gc:sec:main}),~\eqref{ip:eq:tree-strict-ball} with constant $(3^3 \cdot 24)^{1/2} = 18\sqrt{2} > 8\pi$.
+\end{proof}
+
+\begin{remark}
+The same odd weight $f(m) = \frac{1}{m} - \frac{1}{1-m}$ yields a uniformly bounded inverse-determinant budget $\sum_{i \in T} (\det A_i)^{-1/(n-2)} \le C_n$ on all degree-$(n+1)$ trees for every $n \ge 3$. Indeed, on a rooted subtree of mass $t \le 1/2$ splitting $t = \sum_{j=1}^n a_j$ with largest child $a_1 \ge t/n$ and $\varepsilon = t - a_1$, cancelling $(1-2t)^{-1}$ from $g(t) - \sum_{j=1}^n g(a_j)$ leaves a denominator term containing $a_1(t - a_1)\prod_{j=2}^n (1 - 2a_j)$ where each factor $1 - 2a_j \ge 1/2$ (since $a_j \le t/2 \le 1/4$ for $j \ge 2$). Hence $(\det A_i)^{-1} \le C_n t(t - a_1)^{n-2}$, so $(\det A_i)^{-\beta} \le C_n' t^\beta \varepsilon$ with $\beta = \frac{1}{n-2}$, while the subtree potential $t^{1+\beta}$ satisfies $t^{1+\beta} - \sum_{j=1}^n a_j^{1+\beta} \ge \beta t^\beta \varepsilon$, closing the subtree induction. At a centroid vertex (all $m_r \le 1/2$), the only near-degenerate case occurs when two masses approach $1/2$ and the remaining $n-1$ masses sum to $\varepsilon$; then one of the two large masses has $f \gtrsim \varepsilon$ while each small mass has $f \gtrsim 1/\varepsilon$, bounding $\det A_{i_0}$ uniformly from below.
+\end{remark}
+
+\subsection{Gaussian central-slice theorem and origin-centered conical partitions}
+\label{ip:subsec:conical-fcp}
+
+Let $d = n + m$ with $n \ge 1$, $m \ge 5$, and $\ell = m - 4$. For any compact convex set $C \subset \R^d$ and $n$-plane $P \in \Gr(n, \R^d)$, write $A_P(C) := \max_{b \perp P} \vol_n(C \cap (P + b))$ for its largest parallel $n$-section volume. The finite convex-partition conjecture \textup{(FCP)} asserts that $\sum_{i=1}^N A_{P_i}(C_i) \ge \omega_n$ for every finite convex partition $\{C_i\}_{i=1}^N$ of $B^d$ and every choice of $n$-planes $P_i$. Let $\gamma_{k,\sigma}$ denote the centered Gaussian probability measure on $\R^k$ with covariance $\sigma^2 I_k$, and write $\gamma_k = \gamma_{k,1}$.
+
+\begin{theorem}[Gaussian central-slice inequality]
+\label{ip:thm:gaussian-slice}
+Let $C \subset \R^d$ be a closed convex set, let $P \subset \R^d$ be an $n$-dimensional linear subspace with $m = d - n \ge 5$, and set $\ell = m - 4$. Then for every $\sigma > 0$ there exists an $\ell$-plane $W \in \Gr(\ell, P^\perp)$ such that
+\begin{equation}
+\label{ip:eq:gaussian-slice}
+  \gamma_{n+4,\sigma}(C \cap W^\perp) \ge \gamma_{d,\sigma}(C).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We induct one dimension at a time: for any closed convex $C \subset \R^k$ and linear subspace $V \subset \R^k$ with $\dim V \ge 2$, we prove there exists $w \in S(V)$ with
+\begin{equation}
+\label{ip:eq:gaussian-step}
+  \gamma_{k-1,\sigma}(C \cap w^\perp) \ge \gamma_{k,\sigma}(C).
+\end{equation}
+Assuming $C \ne \emptyset$, set $C_\varepsilon = C + \varepsilon B^k$ for $\varepsilon > 0$ and convolve $\mathbf{1}_{C_\varepsilon}$ with an isotropic Gaussian kernel $g_\delta$ of variance $\delta^2$. The convolution $h_{\varepsilon,\delta} = \mathbf{1}_{C_\varepsilon} * g_\delta$ is $C^\infty$, strictly positive, and log-concave on $\R^k$. By the Pr\'ekopa--Leindler inequality, for each $w \in S(V)$, the slice integral
+\[
+  f_{w,\varepsilon,\delta}(t) := \int_{w^\perp} h_{\varepsilon,\delta}(\zeta + tw)\,d\gamma_{k-1,\sigma}(\zeta)
+\]
+is $C^\infty$, strictly positive, and log-concave in $t \in \R$. Since $f_{-w,\varepsilon,\delta}(t) = f_{w,\varepsilon,\delta}(-t)$, the map $w \mapsto f'_{w,\varepsilon,\delta}(0)$ is an odd continuous function on the connected sphere $S(V)$ ($\dim V \ge 2$). By the intermediate value theorem, there exists $w_{\varepsilon,\delta} \in S(V)$ with $f'_{w_{\varepsilon,\delta},\varepsilon,\delta}(0) = 0$. By log-concavity, $t = 0$ globally maximizes $f_{w_{\varepsilon,\delta},\varepsilon,\delta}$, so
+\[
+  \int_{\R^k} h_{\varepsilon,\delta}(z)\,d\gamma_{k,\sigma}(z)
+  = \int_\R f_{w_{\varepsilon,\delta},\varepsilon,\delta}(t)\,(2\pi\sigma^2)^{-1/2} e^{-t^2/(2\sigma^2)}\,dt
+  \le f_{w_{\varepsilon,\delta},\varepsilon,\delta}(0).
+\]
+Send $\delta \downarrow 0$ along a convergent subsequence $w_{\varepsilon,\delta} \to w_\varepsilon \in S(V)$, choosing $Q_\delta \in SO(k)$ with $Q_\delta w_\varepsilon = w_{\varepsilon,\delta}$ and $Q_\delta \to I$. Since $h_{\varepsilon,\delta} \le 1$ everywhere and $h_{\varepsilon,\delta}(Q_\delta z) \to 0$ whenever $z \notin C_\varepsilon$, we have $\limsup_{\delta\downarrow 0} h_{\varepsilon,\delta}(Q_\delta z) \le \mathbf{1}_{C_\varepsilon}(z)$ on $w_\varepsilon^\perp$, so reverse Fatou yields $\gamma_{k,\sigma}(C_\varepsilon) \le \gamma_{k-1,\sigma}(C_\varepsilon \cap w_\varepsilon^\perp)$. Next send $\varepsilon \downarrow 0$ along a convergent subsequence $w_\varepsilon \to w \in S(V)$ with $Q_\varepsilon \in SO(k)$ rotating $w_\varepsilon$ to $w$ and $Q_\varepsilon \to I$; since $C$ is closed and $C_\varepsilon \downarrow C$, reverse Fatou again gives
+\[
+  \gamma_{k,\sigma}(C) \le \liminf_{\varepsilon\downarrow 0} \gamma_{k,\sigma}(C_\varepsilon)
+  \le \limsup_{\varepsilon\downarrow 0} \gamma_{k-1,\sigma}(C_\varepsilon \cap w_\varepsilon^\perp)
+  \le \gamma_{k-1,\sigma}(C \cap w^\perp),
+\]
+proving~\eqref{ip:eq:gaussian-step}. Starting from $V_0 = P^\perp$ ($\dim V_0 = m \ge 5$) and iterating~\eqref{ip:eq:gaussian-step} $\ell = m - 4$ times on $C_j = C_{j-1} \cap w_j^\perp$ inside $P \oplus V_j$, with slicing normals chosen from $V_j = V_{j-1} \cap w_j^\perp$ ($\dim V_j = m - j \ge 5 \ge 2$ for $0 \le j \le \ell - 1$), yields an orthonormal tuple $w_1, \dots, w_\ell \in P^\perp$ whose span $W$ satisfies~\eqref{ip:eq:gaussian-slice}.
+\end{proof}
+
+\begin{corollary}[Origin-centered conical \textup{(FCP)} in all dimensions and codimensions]
+\label{ip:cor:conical-fcp}
+Let $\{C_i\}_{i=1}^N$ be a finite conical convex partition of $B^d$ with common apex at the origin ($C_i = K_i \cap B^d$ for closed convex cones $K_i \subset \R^d$ with apex $0$) and arbitrary $n$-planes $P_i$ ($n \ge 1$, $m \ge 1$). Then
+\begin{equation}
+\label{ip:eq:conical-fcp}
+  \sum_{i=1}^N A_{P_i}(C_i) \ge \omega_n.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For $m \le 4$,~\eqref{ip:eq:conical-fcp} holds for all convex partitions by the inverse radial profile bound of Section~\ref{gc:sec:inverse-profiles} (valid for all $n \ge 1$; for any finite convex partition, separating hyperplanes between full-dimensional cell pairs cut out each closed cell inside the ball by density of the cell interiors). For $m \ge 5$, apply Theorem~\ref{ip:thm:gaussian-slice} with $\sigma = 1$ to each cone $K_i$ to obtain $W_i \in \Gr(\ell, P_i^\perp)$ with $\gamma_{n+4}(K_i \cap W_i^\perp) \ge \gamma_d(K_i)$. On the conical slice $E_i = C_i \cap W_i^\perp \subset B^{n+4}$, homogeneity gives $V_{E_i}(t) := \vol_{n+4}(E_i \cap B^{n+4}(\sqrt{t})) = t^{(n+4)/2}\vol_{n+4}(E_i) = t^{(n+4)/2}\omega_{n+4}\gamma_{n+4}(K_i \cap W_i^\perp)$. Differentiating twice at $t = 1^-$ and using $\frac{(n+4)(n+2)}{4}\omega_{n+4} = 2\omega_4\omega_n$ yields $V_{E_i}''(1^-) = 2\omega_4\omega_n \gamma_{n+4}(K_i \cap W_i^\perp)$. By the inverse radial profile estimate $V_{E_i}''(1^-) \le 2\omega_4 A_{P_i}(E_i)$ (Section~\ref{gc:sec:inverse-profiles}),
+\[
+  2\omega_4 A_{P_i}(C_i) \ge 2\omega_4 A_{P_i}(E_i) \ge V_{E_i}''(1^-) = 2\omega_4\omega_n \gamma_{n+4}(K_i \cap W_i^\perp) \ge 2\omega_4\omega_n \gamma_d(K_i).
+\]
+Summing over $i = 1, \dots, N$ yields $\sum_{i=1}^N A_{P_i}(C_i) \ge \omega_n \sum_{i=1}^N \gamma_d(K_i) = \omega_n$.
+\end{proof}
+
+\begin{remark}[Low-rank wall normal span and polyhedral tubes]
+\label{ip:rem:wall-span-tube}
+\mbox{}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item If the wall normals of a finite convex partition of $B^d$ span a subspace $U$ with $\dim U \le 4$, then $\dim(P_i^\perp \cap U^\perp) \ge m - 4 = \ell$. Choosing $W_i \in \Gr(\ell, P_i^\perp \cap U^\perp)$ makes $C_i \cap W_i^\perp$ isometric to $C_i \cap W_0^\perp$ for a fixed $W_0 \in \Gr(\ell, U^\perp)$, establishing \textup{(FCP)} directly from the $m = 4$ inverse radial profile bound of Section~\ref{gc:sec:inverse-profiles}. (General shifted and distinct cone apices are established in Section~\ref{gc:sec:main}.)
+  \item By contrast, cellwise dominance of central $(n+4)$-sections fails strictly for non-conical polyhedral cells. Consider the polyhedral central tube $T_Q = \{(z_1, z') \in B^6 : z' \in Q\}$ where $Q \subset r B^5$ ($0 < r < 1$) is a $5$-polytope containing a small ball around $0$ ($n = 1, m = 5, P_0 = \spanop(e_1)$). Padding the five transverse coordinates by one unused coordinate $z_7$ as in Section~\ref{gc:sec:inverse-profiles} gives a $7$-dimensional cell $\widetilde{T}_Q = \{(z_1, z', z_7) \in B^7 : z' \in Q\}$ whose squared-radius volume profile for $t \in (r^2, 1]$ is
+  \[
+    V_{\widetilde{T}_Q}(t) = \int_Q \pi(t - |x'|^2)\,dx',
+  \]
+  which is affine in $t$ near $t = 1$, so its normalized third derivative vanishes identically near $1$. On the other hand, for every admissible $w \in S(P_0^\perp) = S(e_1^\perp)$, the $5$-dimensional slice $T_Q \cap w^\perp$ has $V_{T_Q \cap w^\perp}(s) = \int_{Q \cap w^\perp} 2\sqrt{s - |x''|^2}\,dx''$, giving a uniformly strictly negative normalized second derivative
+  \[
+    \pi^{-2} V_{T_Q \cap w^\perp}''(1^-) = -\frac{1}{2\pi^2} \int_{Q \cap w^\perp} (1 - |x''|^2)^{-3/2}\,dx'' \le -c(Q) < 0
+  \]
+  (since $Q$ contains a fixed ball around $0$). Thus no single slice $w \in S(P_0^\perp)$ dominates the zero ambient boundary density on $T_Q$.
+\end{enumerate}
+\end{remark}

@@ -1,0 +1,132 @@
+\section{Ellipsoidal Fourier Blowup at Critical Points of the Weight}
+\label{eb:sec:ellipsoidal}
+
+We now turn to the scalar variational problem: smooth local minima (and interior-jointly stable critical points) of the Michael--Simon--Sobolev quotient under simultaneous variations of a compact smooth immersion $X \colon \Sigma^n \to \R^{n+p}$ ($n \ge 2$, codimension $p \ge 1$) and a smooth positive weight $f > 0$. Following the normalization used throughout Sections~\ref{sr:sec:main}--\ref{ss:sec:main}, write
+\[
+  x = \log f, \qquad a^2 = |\nabla x|^2 + |H|^2, \qquad k = n - 1, \qquad q = \frac{n}{k}, \qquad \varphi = f^{1/k},
+\]
+with $G = \int_\Sigma f^q\,d\mu$, $J = \int_\Sigma f a\,d\mu + \int_{\partial\Sigma} f\,d\sigma = n G$ after scaling, and $U = \{q_0 \in \operatorname{int}(\Sigma) : a(q_0) > 0\}$. By \emph{interior joint stability} we mean that the first and second variation inequalities for $J/G^{1/q}$ hold on all smooth variations of $(X, f)$ compactly supported in $U$.
+
+At an interior critical point $q_0 \in U$ of $x$ (so $\nabla x(q_0) = 0$ and $a = |H(q_0)| > 0$), set $\zeta = -H(q_0)/a$, $(B_\zeta)_{ij} = \langle \II_{ij}(q_0), \zeta \rangle$ (so $\tr B_\zeta = -a$), and write $(B_\zeta)_0 = B_\zeta + (a/n) I$ for its traceless part. As derived in Section~\ref{ss:sec:main}, the polar tangent derivative and joint stability tensor at $q_0$ are
+\[
+  B = -\frac{\Hess x(q_0)}{a}, \qquad m = B - B_\zeta, \qquad \tr B = n\varphi - a, \qquad \tr m = n\varphi,
+\]
+and the frequency-blowup stability inequality asserts that every $\chi \in C_c^\infty(\R^n \setminus \{0\})$ satisfies
+\begin{equation}
+\label{eb:eq:fourier-blowup}
+  \int_{\R^n} \left( \frac{|\Pi_\theta B \nabla\chi|^2}{a} + \frac{\varphi - 2 m(\theta,\theta)}{|\xi|^2}\,|\chi|^2 \right) d\xi \ge 0,
+\end{equation}
+where $\theta = \xi / |\xi|$ and $\Pi_\theta = I - \theta\theta^T$. In dimension $n = 2$, Section~\ref{ss:sec:main} already excludes every interior critical point in $U$; the regularized ellipsoidal test below operates across all dimensions $n \ge 2$ and provides the key input to the sharp $73/74$ threshold in Section~\ref{ss:sec:main}.
+
+\begin{theorem}[Regularized ellipsoidal test for semidefinite Hessian]
+\label{eb:thm:ellipsoid}
+Suppose $(X, f)$ is interior-jointly stable, and let $q_0 \in U$ be an interior critical point of $x$ at which $B$ is semidefinite ($\varepsilon B \ge 0$ for a sign $\varepsilon \in \{+1, -1\}$; in particular, at any interior local maximum or minimum of $x$ in $U$, degenerate or nondegenerate). For each $\delta > 0$, set $A_\delta := (\varepsilon B + \delta I)^{-1} > 0$, $H_\delta(\theta) := (\theta \cdot A_\delta \theta)^{-(n-2)/4}$, and define the positive definite trace-one covariance matrix
+\[
+  W_\delta := \frac{\displaystyle\int_{S^{n-1}} (\theta \otimes \theta)\, H_\delta(\theta)^2\,d\sigma(\theta)}{\displaystyle\int_{S^{n-1}} H_\delta(\theta)^2\,d\sigma(\theta)}.
+\]
+Then for every $\delta > 0$,
+\begin{equation}
+\label{eb:eq:ellipsoid-delta}
+  2\tr(W_\delta m) \le \varphi + \frac{(n-2)^2}{4a}\,\delta(\|B\| + \delta).
+\end{equation}
+In particular, along any convergent subsequence $W_\delta \to W_0$ ($\delta \to 0^+$, $W_0 \ge 0$, $\tr W_0 = 1$),
+\begin{equation}
+\label{eb:eq:ellipsoid-limit}
+  \lambda_{\min}(m) \le \tr(W_0 m) \le \frac{\varphi}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Extend $H_\delta(\xi) = (\xi \cdot A_\delta \xi)^{-(n-2)/4}$ to $\R^n \setminus \{0\}$, where it is smooth and homogeneous of degree $-(n-2)/2$. Differentiating gives
+\[
+  \nabla H_\delta(\xi) = -\frac{n-2}{2} (\xi \cdot A_\delta \xi)^{-(n+2)/4} A_\delta \xi.
+\]
+Using the identity $\varepsilon B A_\delta = I - \delta A_\delta$, we have
+\[
+  \varepsilon B \nabla H_\delta(\xi) = -\frac{n-2}{2} (\xi \cdot A_\delta \xi)^{-(n+2)/4} (\xi - \delta A_\delta \xi).
+\]
+Applying $\Pi_\theta$ annihilates $\xi$, leaving
+\[
+  \Pi_\theta B \nabla H_\delta(\xi) = \varepsilon \frac{n-2}{2}\,\delta (\xi \cdot A_\delta \xi)^{-(n+2)/4} \Pi_\theta(A_\delta \xi).
+\]
+On the unit sphere $|\xi| = 1$ ($\xi = \theta$), let $\lambda_1, \dots, \lambda_n \ge 0$ be the eigenvalues of $\varepsilon B$ in an orthonormal eigenbasis. Since $\lambda_i \le \|B\|$,
+\[
+  \delta^2 |A_\delta \theta|^2 = \sum_{i=1}^n \frac{\delta^2 \theta_i^2}{(\lambda_i + \delta)^2}
+  \le \delta \sum_{i=1}^n \frac{\theta_i^2}{\lambda_i + \delta} = \delta (\theta \cdot A_\delta \theta),
+  \qquad
+  \theta \cdot A_\delta \theta \ge (\|B\| + \delta)^{-1}.
+\]
+Consequently, uniformly for all $\theta \in S^{n-1}$,
+\begin{equation}
+\label{eb:eq:ellipsoid-pointwise}
+  |\Pi_\theta B \nabla H_\delta(\theta)|^2
+  \le \frac{(n-2)^2}{4} (\theta \cdot A_\delta \theta)^{-(n+2)/2} \delta^2 |A_\delta \theta|^2
+  \le \frac{(n-2)^2}{4}\,\delta(\|B\| + \delta)\, H_\delta(\theta)^2.
+\end{equation}
+Fix a nonzero $\psi \in C_c^\infty(\R)$ with $\int_\R \psi^2 = 1$, and for $L > 0$ test~\eqref{eb:eq:fourier-blowup} with the cutoff $\chi_{\delta,L}(\xi) = H_\delta(\xi)\psi((\log|\xi|)/L) \in C_c^\infty(\R^n \setminus \{0\})$. Setting $\rho = |\xi| = e^s$ and using the homogeneity identities $H_\delta(\rho\theta) = \rho^{-(n-2)/2} H_\delta(\theta)$ and $\nabla H_\delta(\rho\theta) = \rho^{-n/2}\nabla H_\delta(\theta)$, we obtain
+\[
+  \Pi_\theta B \nabla\chi_{\delta,L}(\rho\theta)
+  = \rho^{-n/2}\Bigl[\psi(s/L)\,\Pi_\theta B \nabla H_\delta(\theta) + L^{-1}\psi'(s/L)\,H_\delta(\theta)\,\Pi_\theta B\theta\Bigr].
+\]
+Integrating against $d\xi = \rho^n\,ds\,d\sigma(\theta)$, the cross term vanishes because $\int_\R \psi(s/L)\psi'(s/L)\,ds = 0$, leaving
+\[
+  0 \le L \int_{S^{n-1}} \left(\frac{|\Pi_\theta B \nabla H_\delta(\theta)|^2}{a} + (\varphi - 2m(\theta,\theta)) H_\delta(\theta)^2\right) d\sigma(\theta) + O(L^{-1}),
+\]
+with finite $O(L^{-1})$ coefficient for each fixed $\delta > 0$. Dividing by $L$ and sending $L \to \infty$ yields
+\[
+  \int_{S^{n-1}} \left(\frac{|\Pi_\theta B \nabla H_\delta(\theta)|^2}{a} + (\varphi - 2m(\theta,\theta)) H_\delta(\theta)^2\right) d\sigma(\theta) \ge 0.
+\]
+Inserting~\eqref{eb:eq:ellipsoid-pointwise} and dividing by $\int_{S^{n-1}} H_\delta(\theta)^2\,d\sigma(\theta) > 0$ proves~\eqref{eb:eq:ellipsoid-delta}, and~\eqref{eb:eq:ellipsoid-limit} follows by compactness as $\delta \to 0^+$.
+\end{proof}
+
+\begin{theorem}[Non-umbilicality at interior maxima]
+\label{eb:thm:nonumbilic}
+Suppose $(X, f)$ is interior-jointly stable. At every interior local maximum $q_0 \in U$ of $x$ (degenerate or nondegenerate),
+\begin{equation}
+\label{eb:eq:nonumbilic}
+  \lambda_{\max}\bigl((B_\zeta)_0\bigr) = \lambda_{\max}(B_\zeta) + \frac{a}{n} \ge \frac{\varphi}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At an interior local maximum of $x$, $B = -\Hess x(q_0)/a \ge 0$ ($\varepsilon = +1$). Work in an orthonormal eigenbasis of $B$ with eigenvalues $b_1 \ge b_2 \ge \dots \ge b_n \ge 0$. By coordinate sign-flip symmetry of $H_\delta(\theta)^2 = (\sum_k \theta_k^2/(b_k + \delta))^{-(n-2)/2}$, $W_\delta$ is diagonal with entries $W_{\delta,i} > 0$, $\sum_i W_{\delta,i} = 1$. For $i < j$, $b_i \ge b_j$ implies $(b_i+\delta)^{-1} \le (b_j+\delta)^{-1}$; swapping coordinates $i$ and $j$ via $S_{ij}$ shows that whenever $\theta_i^2 > \theta_j^2$, $H_\delta(\theta)^2 \ge H_\delta(S_{ij}\theta)^2$, whence
+\[
+  \int_{S^{n-1}} (\theta_i^2 - \theta_j^2) H_\delta(\theta)^2\,d\sigma(\theta)
+  = \frac{1}{2}\int_{S^{n-1}} (\theta_i^2 - \theta_j^2)\bigl(H_\delta(\theta)^2 - H_\delta(S_{ij}\theta)^2\bigr)\,d\sigma(\theta) \ge 0,
+\]
+so $W_{\delta,1} \ge W_{\delta,2} \ge \dots \ge W_{\delta,n}$. By Chebyshev's sum inequality,
+\[
+  \tr(W_\delta B) = \sum_{i=1}^n W_{\delta,i} b_i \ge \frac{1}{n}\left(\sum_{i=1}^n b_i\right)\left(\sum_{i=1}^n W_{\delta,i}\right) = \frac{1}{n}\tr B = \varphi - \frac{a}{n}.
+\]
+Since $m = B - B_\zeta$ and $\tr(W_\delta B_\zeta) \le \lambda_{\max}(B_\zeta)$,~\eqref{eb:eq:ellipsoid-delta} implies
+\[
+  \varphi - \frac{a}{n} - \lambda_{\max}(B_\zeta) \le \tr(W_\delta m) \le \frac{\varphi}{2} + \frac{(n-2)^2}{8a}\,\delta(\|B\| + \delta).
+\]
+Letting $\delta \to 0^+$ yields~\eqref{eb:eq:nonumbilic}.
+\end{proof}
+
+\begin{corollary}[Round spheres and low-dimensional convex hypersurfaces]
+\label{eb:cor:spheres}
+\mbox{}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item For every dimension $n \ge 2$ and codimension $p \ge 1$, no closed connected totally umbilical immersed submanifold $\Sigma^n \subset \R^{n+p}$ (in particular, no round sphere $S^n(R)$ of any radius $R > 0$) with any smooth positive weight $f$ is jointly stable. On any compact immersed domain $\Sigma^n \subset S^n(R)$ with boundary, an interior-jointly stable smooth positive weight $f$ has no interior local maxima (and at any smooth local minimum of $J/G^{1/q}$ with nonempty boundary, Theorem~\ref{sr:thm:boundary} forces $H = 0$ on $\partial\Sigma$, ruling out all domains in $S^n(R)$ directly).
+  \item For $2 \le n \le 5$ and arbitrary codimension $p \ge 1$, if $(X, f)$ is interior-jointly stable then no interior local maximum $q_0 \in U$ of $x$ can satisfy $B_\zeta(q_0) \le 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(a), a closed connected totally umbilical Euclidean submanifold ($n \ge 2$) is a round sphere $S^n(R)$, which has $|H| = n/R > 0$ and $(B_\zeta)_0 \equiv 0$ everywhere; any interior local maximum of $x$ violates~\eqref{eb:eq:nonumbilic} since $\varphi/2 > 0$. For~(b), if $B_\zeta(q_0) \le 0$ at an interior maximum $q_0 \in U$, then~\eqref{eb:eq:nonumbilic} forces $t := a/\varphi \ge n/2$, while $\tr B = n\varphi - a \ge 0$ gives $t \in [n/2, n]$. Substituting $(n-t)^2 \le n^2/4$ and $t \ge n/2$ into the Hardy bound
+\[
+  (n-1)(n-2)^2(n-t)^2 \ge 4n(n+2)t
+\]
+of Section~\ref{ss:sec:main} gives $(n-1)(n-2)^2 \ge 8(n+2)$, which fails for $2 \le n \le 5$.
+\end{proof}
+
+\begin{remark}[High-dimensional limit of the standalone Fourier inequality]
+\label{eb:rem:high-n-fourier}
+Section~\ref{ss:sec:main} sharpens Corollary~\ref{eb:cor:spheres}(b) all the way to the exact threshold $2 \le n \le 73$ in arbitrary codimension and excludes all closed weakly convex hypersurfaces in every $n \ge 2$. By contrast, the standalone Fourier inequality~\eqref{eb:eq:fourier-blowup} cannot exclude all $B_\zeta \le 0$ maxima in arbitrarily high dimension: already for every even $n = 2d \ge 112$ (equivalently $(d-4)^2/4 \ge 6n$), splitting $\R^n = \R^d_y \times \R^d_z$ with $\varphi = 1$, $B = \frac{1}{2} I_y \oplus 0_z \ge 0$, $a = \frac{3}{4}n = \frac{3}{2}d$, and $B_\zeta = 0_y \oplus (-\frac{3}{2}I_z) \le 0$ satisfies $\tr B = n - a$, $\tr B_\zeta = -a$, and $\varphi - 2m(\theta,\theta) = -2|z|^2/(|y|^2 + |z|^2)$. Dropping the spherical part of $\nabla_y \chi$ reduces~\eqref{eb:eq:fourier-blowup} (at $|z| = 1$, $r = |y|$) to
+\[
+  \int_0^\infty \frac{r^{d-1}}{1+r^2}\,(\partial_r \chi)^2\,dr \ge 6n \int_0^\infty \frac{r^{d-1}}{(1+r^2)^2}\,\chi^2\,dr,
+\]
+which holds for all $\chi$ via the positive supersolution $v(r) = (1+r^2)^{-\gamma}$ with $2\gamma = (d-4)/2$, since $-(r^{d-1} v'/(1+r^2))' \ge 4\gamma^2 r^{d-1}(1+r^2)^{-2} v$ and $(d-4)^2/4 \ge 6n$. Section~\ref{ss:sec:main} sharpens this pointwise barrier all the way down to $n \ge 74$ using a two-block supersolution in codimension $2$, matching the $2 \le n \le 73$ exclusion to the exact integer.
+\end{remark}
