@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: >-
+    Degree-four tree quadratic certificate from Random Projections Break the Dimension Barrier in
+    the Michael-Simon-Sobolev (1973) Inequality
+  description: >-
+    Self-contained Lean 4 formalization of Theorem 3.4 (the n = 3 degree-four tree certificate for
+    scalar quadratic duality) from Random Projections Break the Dimension Barrier in the
+    Michael-Simon-Sobolev (1973) Inequality, together with auxiliary library modules proving
+    selected analytic, spectral, and variational results from the same paper. For every finite
+    degree-four tree T with at least two leaves and every strictly positive probability vector eta
+    on its leaves, Theorem 3.4 establishes: (a) positive definiteness of every 3x3 vertex matrix
+    A_i = diag(f(m_0), f(m_1), f(m_2)) + f(m_3) 1 1^T built from the odd rational weight
+    f(m) = 1/m - 1/(1 - m) on branch masses, and the telescoping scalar quadratic bound
+    sum_{deg(i)=4} (T_i x)^T A_i (T_i x) <= sum_i Q_i(x) = sum_l f(eta_l) x_l^2 <= sum_l x_l^2 / eta_l
+    for every balanced leaf current x; (b) the uniform inverse-determinant budget
+    sum_{deg(i)=4} (det A_i)^(-1) <= 1/24 < 27/(64 pi^2); and (c) in every finite ambient
+    dimension d >= 3, the strict 3-ball beating inequality 18 sqrt(2) (sum_i sqrt(D_i))^2 <= R^3
+    (with 8 pi < 18 sqrt(2)) for all balanced leaf force assignments F : V -> R^d, where D_i is
+    the exterior norm of the three outgoing tree vector currents at degree-4 vertices.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DG, math.MG, math.CO, math.AP]
+  msc2020: [53A10, 49Q15, 05C05, 52A40]
+sources:
+- title: Random Projections Break the Dimension Barrier in the Michael-Simon-Sobolev (1973) Inequality
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25522576
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25522576
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026 (GitHub: david44hello/paper_michael-simon-sobolev-projection-bounds).
+    The DOI is the Zenodo record for version 1 (concept DOI: 10.5281/zenodo.25522575). Partial formalization: the compared theorem in
+    comparator.json is Theorem 3.4 (ip:thm:tree-cert); additional proved library modules cover the
+    pointwise spectral-Fourier 73/74 threshold and sharpness (Theorems 6.1, 6.2, Cor. 6.3(b),
+    Theorem 7.1 pointwise core), Theorems 5.6-5.8, Propositions 4.4 and 5.9, Theorem 3.1 constant
+    bounds, and Theorem 8.7 Gram realization.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+summary:
+  title: >-
+    Degree-four tree quadratic certificate and strict 3-ball bound (Theorem 3.4)
+  abstract: >-
+    This Lean 4 package formalizes Theorem 3.4 of Dave Goel's paper on random projections and the
+    Michael-Simon-Sobolev inequality, establishing a uniform inverse-determinant budget <= 1/24
+    for 3x3 vertex matrices on arbitrary finite degree-four trees and the resulting dimension-free
+    bound 18 sqrt(2) (sum_i sqrt(D_i))^2 <= R^3 strictly improving the 3-ball constant 8 pi in all
+    ambient dimensions d >= 3, together with a concrete kernel-checked star-4 witness and auxiliary
+    zero-sorry library modules for the paper's pointwise 73/74 Fourier threshold, free-boundary
+    minimal instabilities, spectral variance bounds, Haar constants, and treewidth Gram realization.
+status:
+  completeness: partial
+  scope: >-
+    Partial formalization of the paper. The compared declaration MSS251.thm_3_4_tree_cert is fully
+    proved unconditionally with zero custom axioms and zero hidden hypotheses. Auxiliary library
+    modules prove 14 additional theorem declarations with zero sorries and standard axioms, while
+    the paper's geometric-measure-theory and submanifold-PDE theorems (including Theorems 2.1, 2.4,
+    2.5, 3.1 integral bound, 3.2/3.3, 3.6/3.7, 4.1, 4.3, 4.5, 4.6, 5.2, 5.3, 5.11-5.13, the
+    submanifold PDE derivation of PointwiseCriticalData and Section 7.6 realization in Theorem 7.1,
+    Theorem 7.2, Theorems 8.1-8.3, and Theorems 9.1, 9.4, 9.9, 9.10, 9.15, 9.20) remain outside
+    this release.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    For the compared theorem MSS251.thm_3_4_tree_cert (Theorem 3.4), there are no divergences from
+    the printed statement: every vertex of degree 1 is a marked leaf, branch masses and Kirchhoff
+    currents are defined directly on finite SimpleGraph trees, and the 3-vector exterior norm D_i
+    is defined as sqrt(det G_i) of the 3x3 Gram matrix of the three outgoing tree vector currents.
+    In the auxiliary library modules (not listed in comparator.json): Theorems 6.1, 6.2, Corollary
+    6.3(b), and Theorem 7.1 Parts 1-2 take SatisfiesPointwiseFourier / PointwiseCriticalData as
+    explicit hypotheses rather than deriving them from smooth submanifold PDEs; Corollary 6.3(a)
+    on round spheres and the Section 7.6 codimension-2 graph realization in Theorem 7.1 Part 3 are
+    omitted; Propositions 4.4 and 5.9 take explicit spectral-moment structures (with the strict
+    variance inequality n - dB < varB supplied explicitly in Prop. 4.4(4)); Theorem 5.8 quantifies
+    over smooth O(p+1) x O(q+1) profiles OpqMinimalProfile p q; Theorem 3.1 formalizes the constant
+    inequalities, limits, and 5-digit numerical bounds rather than the Haar projection integral;
+    and Theorem 8.7 proves Gram realization unconditionally and reduces the area bound to an
+    explicit Theorem 9.1 low-rank conical profile hypothesis.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel, nanoda, and lake comparator checked the proofs."
+alignment:
+  namespace: MSS251
+  statements:
+  - source: "Theorem 3.4 (ip:thm:tree-cert, Section 3.3): explicit n = 3 degree-four tree certificate for scalar quadratic duality, uniform inverse-determinant budget <= 1/24 < 27/(64 pi^2), and strict 3-ball beating bound 18 sqrt(2) (sum_i sqrt(D_i))^2 <= R^3 with 8 pi < 18 sqrt(2) in all ambient dimensions d >= 3."
+    lean: MSS251.thm_3_4_tree_cert
+    module: RegistryChallenge
+    status: proved
