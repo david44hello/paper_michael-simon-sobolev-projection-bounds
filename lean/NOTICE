@@ -1,0 +1,8 @@
+Copyright (C) Dave Goel 2026--now.
+
+This package includes adapted Lean 4 modules in
+`MSS251/Upstream/IsoperimetricBasic.lean`,
+`MSS251/Upstream/PrekopaLeindler.lean`, and
+`MSS251/Upstream/BrunnMinkowski.lean`
+derived from LeanPool (Copyright (c) 2026 Jonathan Ho),
+licensed under the Apache License, Version 2.0.

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MSS251.thm_3_6_gaussian_slice",
+    "MSS251.volume_second_diff_le_codim4",
+    "MSS251.fcp_codim_le4",
+    "MSS251.cor_3_7_conical_fcp",
+    "MSS251.cor_3_7_conical_cover_countable",
+    "MSS251.rem_3_8a_low_rank_wall_span_fcp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

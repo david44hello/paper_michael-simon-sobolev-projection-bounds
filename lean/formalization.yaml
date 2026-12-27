@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: >-
+    Gaussian central slices, codimension-four inverse radial profiles, and all-codimension conical
+    finite convex partitions from Random Projections Break the Dimension Barrier in the
+    Michael-Simon-Sobolev (1973) Inequality
+  description: >-
+    Self-contained Lean 4 formalization of six unconditional convex-geometry theorems from
+    Sections 3.4 and 9.1 of Random Projections Break the Dimension Barrier in the
+    Michael-Simon-Sobolev (1973) Inequality: (1) Theorem 3.6 (ip:thm:gaussian-slice), proving that
+    for every closed convex set C in R^d, n-plane P (n >= 1, d >= n + 5), and sigma > 0 there
+    exists a (d - n - 4)-plane W in P^perp such that gamma_{d,sigma}(C) <= gamma_{n+4,sigma}(C cap
+    W^perp); (2) the codimension-four inverse radial profile second-difference bound
+    V_C(t + h) - 2 V_C(t) + V_C(t - h) <= pi^2 A_P(C) h^2 (eq. gc:eq:profiles, m = 4) for every
+    n >= 1, closed convex C in B^{n+4}, n-plane P, and 0 < h, 0 <= t - h, t + h <= 1; (3) the
+    codimension-<= 4 Finite Convex-Partition Theorem sum_i A_{P_i}(C_i) >= omega_n for every
+    finite convex partition {C_i} of B^d and arbitrary n-planes P_i (1 <= n <= d <= n + 4);
+    (4) Corollary 3.7 (ip:cor:conical-fcp), proving sum_i A_{P_i}(K_i cap B^d) >= omega_n for
+    every finite origin-centered conical convex partition of B^d in all dimensions n >= 1 and all
+    codimensions m = d - n >= 0; (5) the countable overlapping origin-centered conical cover bound
+    omega_n <= sum'_i A_{P_i}(K_i cap B^d) in [0, infinity] (Theorem 9.1 common-vertex remark at
+    apex 0) in all 1 <= n <= d; and (6) Remark 3.8(a) (ip:rem:wall-span-tube), proving
+    sum_i A_{P_i}(C_i) >= omega_n in all 1 <= n <= d for any finite convex partition of B^d
+    cylindrical orthogonal to a subspace U of dimension <= 4 (which holds when every cell is cut
+    out inside the ball by half-spaces with normals in U). Concrete kernel-checked witnesses for all six compared theorems live in
+    MSS251/Witness/ConicalFCPWitness.lean, and additional zero-sorry library modules (including
+    Theorem 3.4, pointwise 73/74 Fourier threshold and sharpness, free-boundary minimal
+    instabilities, spectral bounds, Haar constants, and treewidth Gram realization) are retained
+    outside comparator.json.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.DG, math.FA, math.PR]
+  msc2020: [52A40, 52A20, 53A10, 49Q15]
+sources:
+- title: Random Projections Break the Dimension Barrier in the Michael-Simon-Sobolev (1973) Inequality
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25522575
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25522575
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026 (manuscript draft title: Anisotropic Tensor Inequalities, Universal
+    Projection Bounds, Joint Stability Obstructions, and Graph Capacity for the Sharp
+    Michael-Simon-Sobolev Inequality; GitHub:
+    david44hello/paper_michael-simon-sobolev-projection-bounds; Zenodo concept DOI
+    10.5281/zenodo.25522575, version 1 record 10.5281/zenodo.25522576). Partial formalization:
+    the six compared theorems in comparator.json formalize Theorem 3.6 (ip:thm:gaussian-slice),
+    the codimension-4 inverse radial profile bound (eq. gc:eq:profiles), the codimension-<= 4
+    core of Theorem 9.1 (gc:thm:profiles), Corollary 3.7 (ip:cor:conical-fcp), the countable
+    overlapping origin-centered conical cover remark of Theorem 9.1, and Remark 3.8(a)
+    (ip:rem:wall-span-tube). Additional proved library modules outside comparator.json cover
+    Theorem 3.4, the pointwise spectral-Fourier 73/74 bound and sharpness (Theorems 6.1, 6.2,
+    Cor. 6.3(b), Theorem 7.1 pointwise implication and sharpness), Theorem 5.7, profile
+    calculations for Theorems 5.6 and 5.8, conditional spectral calculations for Propositions
+    4.4 and 5.9, Theorem 3.1 constant bounds, and Theorem 8.7 Gram realization.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+summary:
+  title: >-
+    Gaussian central slices, codimension-4 inverse radial profiles, and all-codimension conical
+    finite convex partitions (Theorem 3.6, Corollary 3.7, Remark 3.8(a), Section 9.1)
+  abstract: >-
+    This Lean 4 package formalizes unconditionally six convex-geometry theorems from Sections 3.4
+    and 9.1 of Dave Goel's paper on random projections and the Michael-Simon-Sobolev inequality:
+    the Prékopa-Leindler Gaussian central-slice theorem (Theorem 3.6), the codimension-4 inverse
+    radial profile second-difference estimate V_C'' <= pi^2 A_P(C) via Brunn-Minkowski and the
+    raywise distributional upper bound (rho^4)'' <= 2, the unrestricted codimension-<= 4 finite convex-partition
+    theorem sum_i A_{P_i}(C_i) >= omega_n, the all-codimension origin-centered conical finite
+    convex-partition theorem (Corollary 3.7) and its countable overlapping cover extension, and
+    the all-codimension low-rank wall-normal span theorem (Remark 3.8(a)). All six compared
+    theorems have concrete kernel-checked geometric witnesses and zero hidden hypotheses; upstream
+    Apache-2.0 Prékopa-Leindler and Brunn-Minkowski modules adapted from LeanPool (Jonathan Ho,
+    2026) are included with attribution in NOTICE.
+status:
+  scope: >-
+    Partial formalization of the paper. All six compared declarations in comparator.json
+    (MSS251.thm_3_6_gaussian_slice, MSS251.volume_second_diff_le_codim4, MSS251.fcp_codim_le4,
+    MSS251.cor_3_7_conical_fcp, MSS251.cor_3_7_conical_cover_countable, and
+    MSS251.rem_3_8a_low_rank_wall_span_fcp) are proved unconditionally with zero sorries, zero
+    custom axioms, and zero unproved steps of the paper assumed. Auxiliary library modules outside
+    comparator.json prove 14 additional theorem declarations (including Theorem 3.4) with zero
+    sorries and standard axioms. The higher-codimension (m >= 5) cylinder-tilting and
+    shifted/distinct-apex cases of Theorem 9.1, together with the paper's geometric-measure-theory
+    and submanifold-PDE theorems (Theorems 2.1, 2.4, 2.5, Theorem 3.1 integral bound, Theorem
+    3.2, Corollary 3.3, Theorems 4.1, 4.3, 4.5, 4.6, 5.2, 5.3, 5.11-5.13, general rotational
+    collar reduction in Theorem 5.6, the submanifold PDE derivation of PointwiseCriticalData,
+    closed-immersion exclusion, and Section 7.6 realization in Theorem 7.1, Theorem 7.2, Theorems
+    8.1-8.3, unconditional Theorem 8.7 area bound, and Theorems 9.4, 9.9, 9.10, 9.13, 9.15,
+    9.20), remain outside this release.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    For the six compared theorems in comparator.json: (1) MSS251.thm_3_6_gaussian_slice matches
+    Theorem 3.6 (ip:thm:gaussian-slice) verbatim for all n >= 1, d >= n + 5, closed convex C,
+    n-plane P, and sigma > 0, stated basis-independently for every linear isometry
+    e : Euc (n + 4) ≃ₗᵢ[ℝ] W^perp; (2) MSS251.volume_second_diff_le_codim4 proves the symmetric
+    second-difference inequality V_C(t + h) - 2 V_C(t) + V_C(t - h) <= pi^2 A_P(C) h^2 for all
+    0 < h, 0 <= t - h, t + h <= 1, equivalent to the distributional bound V_C'' <= pi^2 A_P(C) in
+    eq. gc:eq:profiles (m = 4); (3) MSS251.fcp_codim_le4 proves the codimension m <= 4 case
+    (1 <= n <= d <= n + 4) of Theorem 9.1 (gc:thm:profiles) for arbitrary finite convex partitions
+    of B^d, while arbitrary codimension m >= 5 with cutting-rank <= n + 4 (cylinder tilting) and
+    shifted/distinct cone apices are omitted; (4) MSS251.cor_3_7_conical_fcp matches Corollary 3.7
+    (ip:cor:conical-fcp) verbatim and additionally covers m = 0 (d = n);
+    (5) MSS251.cor_3_7_conical_cover_countable proves the countable overlapping common-vertex
+    conical cover statement of Theorem 9.1 (graph_capacity.tex:25-26) in [0, infinity] for common
+    apex at the origin (nonzero shifted common vertex b != 0 is omitted); and
+    (6) MSS251.rem_3_8a_low_rank_wall_span_fcp proves Remark 3.8(a) (ip:rem:wall-span-tube) under
+    the hypothesis that every cell is cylindrical orthogonal to a subspace U of dimension <= 4
+    inside B^d (which holds when every cell is cut out inside the ball by half-spaces with normals
+    in U). In the
+    auxiliary library modules outside comparator.json: Theorem 3.4 matches print unconditionally;
+    Theorems 6.1, 6.2, Corollary 6.3(b), and Theorem 7.1 pointwise implication (7.1) take
+    SatisfiesPointwiseFourier / PointwiseCriticalData (with trace equations and normal Euler
+    identity (7.7)) as explicit hypotheses; Corollary 6.3(a), closed-immersion exclusion, and
+    Section 7.6 realization in Theorem 7.1 sharpness are omitted; Propositions 4.4 and 5.9 take
+    explicit spectral-moment structures (with |X| = 1, X . B = 0, X . AB = |B|^2, positivity,
+    centering, spectral identities, shifted-coordinate stability, and strict variance n - dB < varB
+    supplied explicitly in Prop. 4.4); Theorem 5.6 omits the general rotational collar reduction; Theorem 5.8 quantifies
+    over OpqMinimalProfile p q (assuming arclength/minimality ODEs and free-boundary condition);
+    Theorem 3.1 formalizes constant inequalities, two five-decimal lower bounds, and an e^{-1/2}
+    enclosure; and Theorem 8.7 proves Gram realization unconditionally when every bag's normal
+    span has dimension <= n + 4 and reduces the area bound to Theorem 9.1 for finite partitions
+    whose full-dimensional cells have cutting rank <= n + 4.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel, nanoda, and lake comparator checked the proofs."
+alignment:
+  namespace: MSS251
+  statements:
+  - source: "Theorem 3.6 (ip:thm:gaussian-slice, Section 3.4, proj_lift.tex:384-416): Gaussian central-slice inequality gamma_{d,sigma}(C) <= gamma_{n+4,sigma}(C cap W^perp) for closed convex C in R^d, n-plane P (n >= 1, d >= n + 5), and sigma > 0."
+    lean: MSS251.thm_3_6_gaussian_slice
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 9.1 inverse radial profile bound (eq. gc:eq:profiles, m = 4, graph_capacity.tex:29-68): V_C(t + h) - 2 V_C(t) + V_C(t - h) <= pi^2 A_P(C) h^2 for closed convex C in B^{n+4}, n-plane P (n >= 1), and 0 < h, 0 <= t - h, t + h <= 1."
+    lean: MSS251.volume_second_diff_le_codim4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 9.1 codimension <= 4 core (gc:thm:profiles, Section 9.1, graph_capacity.tex:14-68): sum_i A_{P_i}(C_i) >= omega_n for every finite convex partition {C_i} of B^d and arbitrary n-planes P_i (1 <= n <= d <= n + 4)."
+    lean: MSS251.fcp_codim_le4
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.7 (ip:cor:conical-fcp, Section 3.4, proj_lift.tex:418-432): origin-centered conical Finite Convex-Partition inequality sum_i A_{P_i}(K_i cap B^d) >= omega_n in all dimensions n >= 1 and all codimensions m = d - n >= 0."
+    lean: MSS251.cor_3_7_conical_fcp
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 9.1 common-vertex countable overlapping conical cover at apex 0 (Section 9.1, graph_capacity.tex:25-26): ENNReal.ofReal (omega n) <= sum'_i ENNReal.ofReal (A_{P_i}(K_i cap B^d)) for any countable overlapping cover of B^d by closed convex cones with apex 0 in all 1 <= n <= d."
+    lean: MSS251.cor_3_7_conical_cover_countable
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark 3.8(a) (ip:rem:wall-span-tube, Section 3.4, proj_lift.tex:436-440): low-rank wall-normal span Finite Convex-Partition inequality sum_i A_{P_i}(C_i) >= omega_n in all 1 <= n <= d for finite convex partitions of B^d cylindrical orthogonal to a subspace U with dim U <= 4."
+    lean: MSS251.rem_3_8a_low_rank_wall_span_fcp
+    module: RegistryChallenge
+    status: proved
