@@ -1,0 +1,4 @@
+/.lake
+/*.log
+/scripts/audit_output.log
+/versions

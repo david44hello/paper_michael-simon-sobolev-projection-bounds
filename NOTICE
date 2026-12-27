@@ -1,0 +1,87 @@
+Copyright (C) Dave Goel 2026--now.
+
+New version 3 Lean work and documentation are governed by the root `LICENSE` of this repository.
+
+## 1. Preserved Earlier Public Apache-2.0 Files (Version 2, `db20287c`, Tag `v1.01`)
+
+The following files were published earlier in version 2 (`db20287c8990d82a336cf702390a1c276e7d0d77`,
+tag `v1.01`, https://github.com/david44hello/paper_michael-simon-sobolev-projection-bounds/tree/main/lean)
+by Dave Goel under the Apache License, Version 2.0, remain byte-for-byte unchanged from that
+release, and retain their original Apache-2.0 grant (full text in `third_party/Apache-2.0.txt`):
+
+- `lean/MSS251/Defs/Basic.lean`
+- `lean/MSS251/Defs/CritCatenoid.lean`
+- `lean/MSS251/Defs/CritMobius.lean`
+- `lean/MSS251/Defs/OpqHypersurfaces.lean`
+- `lean/MSS251/Defs/PointwiseFourier.lean`
+- `lean/MSS251/Defs/SpectralBounds.lean`
+- `lean/MSS251/Defs/Thresh74Gauss.lean`
+- `lean/MSS251/Defs/TreeCert.lean`
+- `lean/MSS251/Proofs/ConicalFCP.lean`
+- `lean/MSS251/Proofs/CritCatenoid.lean`
+- `lean/MSS251/Proofs/CritMobius.lean`
+- `lean/MSS251/Proofs/EllipsoidCore.lean`
+- `lean/MSS251/Proofs/GaussianSlice.lean`
+- `lean/MSS251/Proofs/InverseProfiles.lean`
+- `lean/MSS251/Proofs/OpqHypersurfaces.lean`
+- `lean/MSS251/Proofs/Opt74.lean`
+- `lean/MSS251/Proofs/PolarGauss.lean`
+- `lean/MSS251/Proofs/RayFourthPow.lean`
+- `lean/MSS251/Proofs/SpectralBounds.lean`
+- `lean/MSS251/Proofs/Thresh74.lean`
+- `lean/MSS251/Proofs/Thresh74Bridge1.lean`
+- `lean/MSS251/Proofs/Thresh74Bridge2.lean`
+- `lean/MSS251/Proofs/TreeCert.lean`
+- `lean/MSS251/Proofs/TreewidthGram.lean`
+- `lean/MSS251/Statements/CritCatenoid.lean`
+- `lean/MSS251/Statements/CritMobius.lean`
+- `lean/MSS251/Statements/HaarConstants.lean`
+- `lean/MSS251/Statements/OpqHypersurfaces.lean`
+- `lean/MSS251/Statements/SpectralBounds.lean`
+- `lean/MSS251/Witness/ConicalFCPWitness.lean`
+- `lean/MSS251/Witness/TreeCertWitness.lean`
+- `lean/lakefile.toml`
+- `lean/scripts/check.sh`
+
+Note on `lean/MSS251/Proofs/EllipsoidCore.lean` and `lean/MSS251/Proofs/Thresh74.lean`:
+both files were authored by Dave Goel in version 1/2 (carrying the original `"Copyright (c) 2026–now the author."`
+header), are byte-for-byte unchanged from `db20287c`, and retain their original Apache-2.0 grant.
+
+## 2. File Extracted From Public Version 2 Apache-2.0 (`db20287c`)
+
+- `lean/MSS251/Defs/ConvexPartitions.lean`: extracted/trimmed from the earlier public
+  version 2 (`db20287c`) `ConvexPartitions.lean` with no new lines of Lean code (the shared challenge
+  definitions were moved into `lean/MSS251/Defs/ConicalChallengeDefs.lean`). This file
+  retains its original Apache-2.0 grant.
+
+## 3. Earlier Public Version 2 Files Modified in Version 3
+
+The earlier version 2 (`db20287c`) versions of the following files retain their original Apache-2.0
+grant; the new version 3 additions and modifications are governed by the root `LICENSE`:
+
+- `lean/MSS251.lean`
+- `lean/MSS251/Defs/ConicalChallengeDefs.lean`
+- `lean/MSS251/Paper/Statements.lean`
+- `lean/PrintAxioms.lean`
+- `lean/RegistryChallenge.lean`
+- `lean/RegistrySolution.lean`
+
+New version 3 Lean files governed by the root `LICENSE`:
+
+- `lean/MSS251/Proofs/CuttingRankFCP.lean`
+- `lean/MSS251/Proofs/CylinderTilting.lean`
+- `lean/MSS251/Proofs/CylinderTiltingMain.lean`
+- `lean/MSS251/Proofs/CylinderTiltingOneAngle.lean`
+- `lean/MSS251/Witness/CuttingRankWitness.lean`
+
+## 4. Third-Party Upstream Adapted Modules (Apache-2.0)
+
+This package includes adapted Lean 4 modules in
+- `lean/MSS251/Upstream/IsoperimetricBasic.lean`
+- `lean/MSS251/Upstream/PrekopaLeindler.lean`
+- `lean/MSS251/Upstream/BrunnMinkowski.lean`
+
+derived from LeanPool (Copyright (c) 2026 Jonathan Ho, licensed under the Apache License,
+Version 2.0). Our changes port and adapt these modules to Lean `v4.35.0` / Mathlib `v4.35.0`
+and the `MSS251` namespace (byte-for-byte unchanged from version 2 `db20287c`). The full text of
+the Apache License, Version 2.0 is included at `third_party/Apache-2.0.txt`.
