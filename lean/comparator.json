@@ -8,7 +8,9 @@
     "MSS251.fcp_codim_le4",
     "MSS251.cor_3_7_conical_fcp",
     "MSS251.cor_3_7_conical_cover_countable",
-    "MSS251.rem_3_8a_low_rank_wall_span_fcp"
+    "MSS251.rem_3_8a_low_rank_wall_span_fcp",
+    "MSS251.thm_9_1_cutting_rank_fcp",
+    "MSS251.thm_8_7_hinge_realization"
   ],
   "permitted_axioms": [
     "propext",

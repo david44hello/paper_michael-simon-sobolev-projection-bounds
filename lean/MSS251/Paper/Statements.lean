@@ -1,13 +1,11 @@
-/-
-Copyright (c) 2026–now Dave Goel.
-Released under the Apache License, Version 2.0.
--/
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import MSS251.Defs.Basic
 public import MSS251.Defs.ConvexPartitions
 public import MSS251.Defs.TreeCert
 import MSS251.Proofs.ConicalFCP
+import MSS251.Proofs.CuttingRankFCP
 import MSS251.Proofs.GaussianSlice
 import MSS251.Proofs.InverseProfiles
 import MSS251.Proofs.TreeCert
@@ -18,9 +16,10 @@ import MSS251.Proofs.TreeCert
 # Main Statements — `MSS251`
 
 Top-level paper theorem declarations in namespace `MSS251`, matching `RegistryChallenge.lean`
-verbatim for the six compared convex-geometry theorems (Theorem 3.6, Inverse Radial Profile
+verbatim for the eight compared convex-geometry theorems (Theorem 3.6, Inverse Radial Profile
 eq. `gc:eq:profiles`, Codimension-`≤ 4` FCP, Corollary 3.7, Countable Overlapping Origin-Centered
-Conical Cover, and Remark 3.8(a)), together with the v1 library declaration `thm_3_4_tree_cert`.
+Conical Cover, Remark 3.8(a), Cutting-Rank-`≤ n + 4` Theorem 9.1, and Unconditional Theorem 8.7),
+together with the v1 library declaration `thm_3_4_tree_cert`.
 -/
 
 namespace MSS251
@@ -116,6 +115,61 @@ theorem rem_3_8a_low_rank_wall_span_fcp {n d M : ℕ} (hn : 1 ≤ n) (hnd : n �
     (P : Fin M → Submodule ℝ (Euc d)) (hP : ∀ i, Module.finrank ℝ (P i) = n) :
     omega n ≤ ∑ i : Fin M, maxParallelSection n (P i) (C i) :=
   MSS251.ConicalFCP.rem_3_8a_low_rank_wall_span_fcp hn hnd hpart U hU_dim hU_cyl P hP
+
+/-- **Theorem 9.1 (Cutting-Rank `≤ n + 4` Finite Convex-Partition Inequality, `gc:thm:profiles`,
+`graph_capacity.tex:14–120`)**:
+For every `1 ≤ n ≤ d`, every finite convex partition `{C_i}` of `B^d` whose full-dimensional cells
+each have cutting rank `≤ n + 4` (with individual `(n+4)`-dimensional cutting subspaces allowed to
+vary arbitrarily by cell), and arbitrary `n`-planes `P_i`, `∑_i A_{P_i}(C_i) ≥ ω_n`. -/
+theorem thm_9_1_cutting_rank_fcp {n d M : ℕ} (hn : 1 ≤ n) (hnd : n ≤ d)
+    {C : Fin M → Set (Euc d)}
+    (hpart : IsFiniteConvexPartition (Metric.closedBall (0 : Euc d) 1) C)
+    (P : Fin M → Submodule ℝ (Euc d)) (hP : ∀ i, Module.finrank ℝ (P i) = n)
+    (hcut : ∀ i, (interior (C i)).Nonempty → HasCuttingRankAtMost (n + 4) (C i)) :
+    omega n ≤ ∑ i : Fin M, maxParallelSection n (P i) (C i) :=
+  MSS251.CuttingRankFCP.thm_9_1_cutting_rank_fcp hn hnd hpart P hP hcut
+
+/-- **Theorem 8.7 (`ch:thm:hinge-realization`, `caps_hinges.tex:196–215`)**:
+Unconditional binary-cut independent wall rotation and tree-decomposition Gram realization in
+`ℝ^{n+4}`: for every `2 ≤ n ≤ d`, every binary hyperplane-cut tree `T` of `B^d`, arbitrary
+`n`-planes `P_i`, and ancestor subsets `N_i ⊆ T.anc i`:
+(1) any unit-normal relabeling `u'` in any `ℝ^{d'}` preserving intra-`N_i` inner products with
+    cutting rank `≤ n + 4` on full-dimensional relabeled cells implies both
+    `ω_n ≤ ∑_i A_{P_i}(K̂_i)` and the drop-defect bound
+    `ω_n - ∑_i (A_{P_i}(K̂_i) - A_{P_i}(K_i)) ≤ ∑_i A_{P_i}(K_i)`;
+(2) any tree decomposition of the co-occurrence graph `Γ(T, N)` whose bags each have normal span
+    dimension `≤ n + 4` yields a unit-normal realization `u'` in `ℝ^{n+4}` preserving intra-`N_i`
+    inner products and unconditionally implies `ω_n ≤ ∑_i A_{P_i}(K̂_i)`. -/
+theorem thm_8_7_hinge_realization
+    {n d : ℕ} (hn : 2 ≤ n) (hd : n ≤ d)
+    (T : BinaryCutTree d)
+    (P : T.Leaf → Submodule ℝ (Euc d))
+    (hP_dim : ∀ i, Module.finrank ℝ (P i) = n)
+    (N : T.Leaf → Finset T.InternalNode)
+    (hN_sub : ∀ i, N i ⊆ T.anc i) :
+    ((∃ (d' : ℕ) (u' : T.InternalNode → Euc d'),
+        (∀ k, ‖u' k‖ = 1) ∧
+        (∀ i : T.Leaf, ∀ k ∈ N i, ∀ l ∈ N i,
+          inner ℝ (u' k) (u' l) = inner ℝ (T.normal k) (T.normal l)) ∧
+        (∀ i : T.Leaf,
+          (interior (T.relabeledCell u' i)).Nonempty →
+          HasCuttingRankAtMost (n + 4) (T.relabeledCell u' i))) →
+      omega n ≤ ∑ i : T.Leaf, maxParallelSection n (P i) (T.cellSubset i (N i)) ∧
+      omega n - ∑ i : T.Leaf,
+          (maxParallelSection n (P i) (T.cellSubset i (N i)) -
+            maxParallelSection n (P i) (T.cell i)) ≤
+        ∑ i : T.Leaf, maxParallelSection n (P i) (T.cell i)) ∧
+    ((∃ td : TreeDecomposition (cooccurrenceGraph T N),
+        ∀ t : Fin td.B,
+          Module.finrank ℝ
+            (Submodule.span ℝ ((fun k => T.normal k) '' (td.bag t : Set T.InternalNode))) ≤
+            n + 4) →
+      (∃ u' : T.InternalNode → Euc (n + 4),
+        (∀ k, ‖u' k‖ = 1) ∧
+        (∀ i : T.Leaf, ∀ k ∈ N i, ∀ l ∈ N i,
+          inner ℝ (u' k) (u' l) = inner ℝ (T.normal k) (T.normal l))) ∧
+      omega n ≤ ∑ i : T.Leaf, maxParallelSection n (P i) (T.cellSubset i (N i))) :=
+  MSS251.CuttingRankFCP.thm_8_7_hinge_realization hn hd T P hP_dim N hN_sub
 
 /-- Theorem 3.4 (`ip:thm:tree-cert`, `proj_lift.tex:276–297`, retained in the library;
 not listed in `v2` `comparator.json`):

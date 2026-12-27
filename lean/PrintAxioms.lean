@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 import MSS251
@@ -6,10 +6,12 @@ import MSS251
 /-!
 # Axiom Probe — `MSS251`
 
-Checks types and prints axioms for all six compared convex-geometry theorems
+Checks types and prints axioms for all eight compared convex-geometry theorems
 (`thm_3_6_gaussian_slice`, `volume_second_diff_le_codim4`, `fcp_codim_le4`,
-`cor_3_7_conical_fcp`, `cor_3_7_conical_cover_countable`, `rem_3_8a_low_rank_wall_span_fcp`),
-their concrete kernel-checked witnesses (`MSS251.WitnessConical.*`), and all auxiliary proved
+`cor_3_7_conical_fcp`, `cor_3_7_conical_cover_countable`, `rem_3_8a_low_rank_wall_span_fcp`,
+`thm_9_1_cutting_rank_fcp`, `thm_8_7_hinge_realization`),
+their concrete kernel-checked witnesses (`MSS251.WitnessConical.*`, `MSS251.WitnessCuttingRank.*`),
+the Cylinder Tilting theorem (`MSS251.CylinderTilting.cylinder_tilting`), and all auxiliary proved
 theorems across the `MSS251` library (including `thm_3_4_tree_cert` and its star-4 witness).
 -/
 
@@ -26,8 +28,16 @@ theorems across the `MSS251` library (including `thm_3_4_tree_cert` and its star
 #print axioms MSS251.cor_3_7_conical_cover_countable
 #check @MSS251.rem_3_8a_low_rank_wall_span_fcp
 #print axioms MSS251.rem_3_8a_low_rank_wall_span_fcp
+#check @MSS251.thm_9_1_cutting_rank_fcp
+#print axioms MSS251.thm_9_1_cutting_rank_fcp
+#check @MSS251.thm_8_7_hinge_realization
+#print axioms MSS251.thm_8_7_hinge_realization
 
--- Concrete kernel-checked geometric witnesses for all six compared theorems
+-- Cylinder Tilting core comparison theorem (Section 9.1, graph_capacity.tex:69-134)
+#check @MSS251.CylinderTilting.cylinder_tilting
+#print axioms MSS251.CylinderTilting.cylinder_tilting
+
+-- Concrete kernel-checked geometric witnesses for all eight compared theorems
 #check @MSS251.WitnessConical.witness_thm_3_6
 #print axioms MSS251.WitnessConical.witness_thm_3_6
 #check @MSS251.WitnessConical.witness_volume_second_diff
@@ -40,6 +50,10 @@ theorems across the `MSS251` library (including `thm_3_4_tree_cert` and its star
 #print axioms MSS251.WitnessConical.witness_cor_3_7_countable
 #check @MSS251.WitnessConical.witness_rem_3_8a
 #print axioms MSS251.WitnessConical.witness_rem_3_8a
+#check @MSS251.WitnessCuttingRank.witness_thm_9_1
+#print axioms MSS251.WitnessCuttingRank.witness_thm_9_1
+#check @MSS251.WitnessCuttingRank.witness_thm_8_7
+#print axioms MSS251.WitnessCuttingRank.witness_thm_8_7
 
 -- Additional library theorems (v1 package, retained outside comparator.json)
 #check @MSS251.thm_3_4_tree_cert

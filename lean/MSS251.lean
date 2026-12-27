@@ -1,7 +1,4 @@
-/-
-Copyright (c) 2026–now Dave Goel.
-Released under the Apache License, Version 2.0.
--/
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import MSS251.Defs.ConicalChallengeDefs
@@ -16,7 +13,12 @@ public import MSS251.Proofs.GaussianSlice
 public import MSS251.Proofs.RayFourthPow
 public import MSS251.Proofs.InverseProfiles
 public import MSS251.Proofs.ConicalFCP
+public import MSS251.Proofs.CylinderTilting
+public import MSS251.Proofs.CylinderTiltingOneAngle
+public import MSS251.Proofs.CylinderTiltingMain
+public import MSS251.Proofs.CuttingRankFCP
 public import MSS251.Witness.ConicalFCPWitness
+public import MSS251.Witness.CuttingRankWitness
 public import MSS251.Witness.TreeCertWitness
 public import MSS251.Defs.CritMobius
 public import MSS251.Statements.CritMobius
