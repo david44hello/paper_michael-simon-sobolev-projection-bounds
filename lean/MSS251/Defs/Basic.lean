@@ -4,6 +4,7 @@ Released under the Apache License, Version 2.0.
 -/
 module
 
+public import MSS251.Defs.ConicalChallengeDefs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -26,15 +27,8 @@ open scoped RealInnerProductSpace BigOperators
 
 namespace MSS251
 
-/-- Standard `n`-dimensional Euclidean space `ℝ^n`. -/
-abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
-
 /-- Separable real Hilbert space `ℓ²`. -/
 abbrev Ell2 := lp (fun _ : ℕ => ℝ) 2
-
-/-- Volume `ω_n = |B^n| = π^{n/2} / Γ(n/2 + 1)` of the unit Euclidean `n`-ball. -/
-noncomputable def omega (n : ℕ) : ℝ :=
-  (Real.sqrt Real.pi) ^ n / Real.Gamma ((n : ℝ) / 2 + 1)
 
 lemma omega_pos (n : ℕ) : 0 < omega n := by
   unfold omega

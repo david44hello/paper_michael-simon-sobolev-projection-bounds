@@ -6,15 +6,44 @@ import MSS251
 /-!
 # Axiom Probe — `MSS251`
 
-Checks types and prints axioms for the compared theorem (`MSS251.thm_3_4_tree_cert`),
-its concrete kernel-checked witness (`MSS251.Witness34.*`), and all auxiliary proved
-theorems across the `MSS251` library.
+Checks types and prints axioms for all six compared convex-geometry theorems
+(`thm_3_6_gaussian_slice`, `volume_second_diff_le_codim4`, `fcp_codim_le4`,
+`cor_3_7_conical_fcp`, `cor_3_7_conical_cover_countable`, `rem_3_8a_low_rank_wall_span_fcp`),
+their concrete kernel-checked witnesses (`MSS251.WitnessConical.*`), and all auxiliary proved
+theorems across the `MSS251` library (including `thm_3_4_tree_cert` and its star-4 witness).
 -/
 
--- Compared flagship theorem (Theorem 3.4) & concrete star-4 witness
+-- Compared flagship convex-geometry theorems (comparator.json)
+#check @MSS251.thm_3_6_gaussian_slice
+#print axioms MSS251.thm_3_6_gaussian_slice
+#check @MSS251.volume_second_diff_le_codim4
+#print axioms MSS251.volume_second_diff_le_codim4
+#check @MSS251.fcp_codim_le4
+#print axioms MSS251.fcp_codim_le4
+#check @MSS251.cor_3_7_conical_fcp
+#print axioms MSS251.cor_3_7_conical_fcp
+#check @MSS251.cor_3_7_conical_cover_countable
+#print axioms MSS251.cor_3_7_conical_cover_countable
+#check @MSS251.rem_3_8a_low_rank_wall_span_fcp
+#print axioms MSS251.rem_3_8a_low_rank_wall_span_fcp
+
+-- Concrete kernel-checked geometric witnesses for all six compared theorems
+#check @MSS251.WitnessConical.witness_thm_3_6
+#print axioms MSS251.WitnessConical.witness_thm_3_6
+#check @MSS251.WitnessConical.witness_volume_second_diff
+#print axioms MSS251.WitnessConical.witness_volume_second_diff
+#check @MSS251.WitnessConical.witness_fcp_codim_le4
+#print axioms MSS251.WitnessConical.witness_fcp_codim_le4
+#check @MSS251.WitnessConical.witness_cor_3_7
+#print axioms MSS251.WitnessConical.witness_cor_3_7
+#check @MSS251.WitnessConical.witness_cor_3_7_countable
+#print axioms MSS251.WitnessConical.witness_cor_3_7_countable
+#check @MSS251.WitnessConical.witness_rem_3_8a
+#print axioms MSS251.WitnessConical.witness_rem_3_8a
+
+-- Additional library theorems (v1 package, retained outside comparator.json)
 #check @MSS251.thm_3_4_tree_cert
 #print axioms MSS251.thm_3_4_tree_cert
-
 #check @MSS251.Witness34.star4_isDegFourTree
 #print axioms MSS251.Witness34.star4_isDegFourTree
 #check @MSS251.Witness34.etaStar4_isPosLeafProb

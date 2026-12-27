@@ -4,8 +4,19 @@ Released under the Apache License, Version 2.0.
 -/
 module
 
+public import MSS251.Defs.ConicalChallengeDefs
+public import MSS251.Defs.Basic
+public import MSS251.Defs.ConvexPartitions
 public import MSS251.Defs.TreeCert
 public import MSS251.Paper.Statements
+public import MSS251.Upstream.IsoperimetricBasic
+public import MSS251.Upstream.PrekopaLeindler
+public import MSS251.Upstream.BrunnMinkowski
+public import MSS251.Proofs.GaussianSlice
+public import MSS251.Proofs.RayFourthPow
+public import MSS251.Proofs.InverseProfiles
+public import MSS251.Proofs.ConicalFCP
+public import MSS251.Witness.ConicalFCPWitness
 public import MSS251.Witness.TreeCertWitness
 public import MSS251.Defs.CritMobius
 public import MSS251.Statements.CritMobius

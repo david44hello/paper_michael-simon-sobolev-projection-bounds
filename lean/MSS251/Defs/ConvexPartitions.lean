@@ -28,30 +28,11 @@ open MeasureTheory Set
 
 namespace MSS251
 
-/-- Centered isotropic Gaussian probability measure `γ_{d, σ}` on `ℝ^d` with covariance `σ² I_d`
-(product of `d` independent `N(0, σ²)` marginals pushed forward to `Euc d`). -/
-noncomputable def centeredGaussian (d : ℕ) (σ : ℝ) : Measure (Euc d) :=
-  (Measure.pi fun _ : Fin d => ProbabilityTheory.gaussianReal 0 ⟨σ ^ 2, sq_nonneg σ⟩).map
-    (WithLp.equiv 2 (Fin d → ℝ)).symm
-
-/-- Maximal parallel `n`-section volume `A_P(C) = sup_{b ∈ P⊥} μHE[n](C ∩ (b + P))`
-(`graph_capacity.tex:10–12`, `caps_hinges.tex:185`). -/
-noncomputable def maxParallelSection (n : ℕ) {d : ℕ}
-    (P : Submodule ℝ (Euc d)) (C : Set (Euc d)) : ℝ :=
-  sSup {v : ℝ | ∃ b : Euc d, b ∈ Pᗮ ∧
-    v = (μHE[n] (C ∩ ((fun x => b + x) '' (P : Set (Euc d))))).toReal}
-
 /-- Orthogonal projection `n`-volume `|Π_P(C)| = μHE[n](Π_P(C))` (`graph_capacity.tex:978`). -/
 noncomputable def projVolume (n : ℕ) {d : ℕ}
     (P : Submodule ℝ (Euc d)) (C : Set (Euc d)) : ℝ :=
   haveI : P.HasOrthogonalProjection := Submodule.HasOrthogonalProjection.ofCompleteSpace P
   (μHE[n] ((fun x : Euc d => ((P.orthogonalProjectionOnto x : P) : Euc d)) '' C)).toReal
-
-/-- Finite convex partition of a set `K ⊂ ℝ^d` up to Lebesgue-null overlaps. -/
-def IsFiniteConvexPartition {d : ℕ} (K : Set (Euc d)) {N : ℕ} (C : Fin N → Set (Euc d)) : Prop :=
-  (∀ i, IsClosed (C i) ∧ Convex ℝ (C i) ∧ C i ⊆ K) ∧
-  (⋃ i : Fin N, C i) = K ∧
-  (∀ i j : Fin N, i ≠ j → volume (C i ∩ C j) = 0)
 
 /-- `C` is cut out in `B^d` by finitely many half-spaces whose normals span dimension `≤ r`. -/
 def HasCuttingRankAtMost {d : ℕ} (r : ℕ) (C : Set (Euc d)) : Prop :=

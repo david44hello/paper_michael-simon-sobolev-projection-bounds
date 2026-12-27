@@ -4,6 +4,6 @@ module
 public import MSS251.Paper.Statements
 
 /-!
-Exports the proved compared theorem declared in `RegistryChallenge.lean` from
+Exports the six proved compared theorems declared in `RegistryChallenge.lean` from
 `MSS251.Paper.Statements`. Declares nothing itself.
 -/
